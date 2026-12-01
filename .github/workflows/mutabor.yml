@@ -6,6 +6,8 @@ on:
       server_group:
         description: "Страна: ge fr ee nl usa sw rusw lt ltu fl"
         default: "ge"
+  schedule:
+    - cron: '0 6 */2 * *'
 
 permissions:
   contents: write
