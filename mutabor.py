@@ -1,106 +1,113 @@
 #!/usr/bin/env python3
-"""Mutabor VPN (gates.mutabor-sec.ru): регистрация через temp-mail (mail.tm) + пробный доступ на 3 дня.
+"""Mutabor VPN (gates.mutabor-labs.top): акк через temp-mail → trial → ссылка подписки.
 
-Зависимости: только stdlib (python 3.8+).
-Использование: python3 mutabor.py   -> выводит email/пароль и статус активации триала.
+Многоуровневый фолбэк:
+  - почты: mail.tm → tempmail.plus → guerrillamail (см. mailprov.py)
+  - каждый круг (регистрация→код→verify→trial→ссылка) повторяется на следующем
+    провайдере, если предыдущий упал
+  - все HTTP-запросы к сайту с ретраями (сайт периодически рвёт соединение)
+
+Использование: python3 mutabor.py -> mutabor_account.json
 """
-import urllib.request, urllib.parse, urllib.error, http.cookiejar, json, random, string, time, re, sys
+import json, time, re, sys, urllib.request, urllib.error, urllib.parse, http.cookiejar
 
-BASE = "https://gates.mutabor-sec.ru"
-MAIL_API = "https://api.mail.tm"
-PREFERRED_GROUP = "ge"  # Германия; список групп: ge fr ee nl usa sw rusw lt ltu fl
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+import mailprov
 
-def mreq(url, data=None, headers=None, method=None):
-    h = {'Content-Type': 'application/json', 'Accept': 'application/json'}
-    h.update(headers or {})
-    r = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
-                               headers=h, method=method)
-    for attempt in range(3):
+BASE = "https://gates.mutabor-labs.top"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+GROUP = "ge"  # предпочтительная группа серверов
+
+
+def site_open(op, path, body=None, headers=None, timeout=40, tries=4):
+    """Запрос к сайту с ретраями (RemoteDisconnected/таймауты)."""
+    last = None
+    for i in range(tries):
         try:
-            with urllib.request.urlopen(r, timeout=20) as resp:
-                return resp.status, resp.read().decode()
+            h = {"User-Agent": UA}
+            h.update(headers or {})
+            r = urllib.request.Request(BASE + path, data=body, headers=h)
+            return op.open(r, timeout=timeout).read().decode(errors="replace")
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and attempt < 2:
-                time.sleep(3); continue
+            last = e
+            if e.code in (429, 500, 502, 503):
+                time.sleep(3 * (i + 1)); continue
             raise
+        except Exception as e:
+            last = e
+            time.sleep(3 * (i + 1))
+    raise last
 
-def sreq(opener, url, data=None, headers=None):
-    h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-    if data and isinstance(data, dict):
-        h["Content-Type"] = "application/x-www-form-urlencoded"
-    h.update(headers or {})
-    body = urllib.parse.urlencode(data).encode() if isinstance(data, dict) else (data.encode() if isinstance(data, str) else data)
-    r = urllib.request.Request(url, data=body, headers=h)
-    with opener.open(r, timeout=30) as resp:
-        return resp.status, resp.geturl(), resp.read().decode(errors="replace")
 
-def new_mailbox():
-    st, doms = mreq(f"{MAIL_API}/domains")
-    d = json.loads(doms)
-    members = d["hydra:member"] if isinstance(d, dict) else d
-    domain = members[0]["domain"]
-    login = "".join(random.choices(string.ascii_lowercase, k=2) + random.choices(string.digits + string.ascii_lowercase, k=8))
-    addr = f"{login}@{domain}"
-    mpwd = "Mx" + "".join(random.choices(string.ascii_letters + string.digits, k=12)) + "!1"
-    mreq(f"{MAIL_API}/accounts", {"address": addr, "password": mpwd})
-    return addr, mpwd
+def form(data):
+    return urllib.parse.urlencode(data).encode()
 
-def mail_token(addr, mpwd):
-    st, body = mreq(f"{MAIL_API}/token", {"address": addr, "password": mpwd})
-    return json.loads(body)["token"]
 
-def poll_code(token, timeout=120):
-    for _ in range(timeout // 4):
-        st, body = mreq(f"{MAIL_API}/messages", headers={"Authorization": "Bearer " + token})
-        items = json.loads(body)
-        items = items["hydra:member"] if isinstance(items, dict) else items
-        for m in items:
-            st, full = mreq(f"{MAIL_API}/messages/{m['id']}", headers={"Authorization": "Bearer " + token})
-            txt = json.loads(full).get("text") or ""
-            mobj = re.search(r"\b(\d{6})\b", txt)
-            if mobj:
-                return mobj.group(1)
-        time.sleep(4)
-    return None
-
-def main():
+def attempt(mb):
+    """Один полный круг на конкретном ящике. Возвращает dict или бросает исключение."""
     cj = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    pw = "Mtb" + mailprov._rand(10) + "!9"
 
-    addr, mpwd = new_mailbox()
-    pwd = "".join(random.choices(string.ascii_letters + string.digits, k=14)) + "!Aa1"
-    print(f"[mail] {addr}")
+    site_open(op, "/auth/register", form({"email": mb.email, "password": pw}),
+              {"Content-Type": "application/x-www-form-urlencoded"})
+    print(f"[register] код отправлен на {mb.email}")
 
-    st, url, html = sreq(op, f"{BASE}/auth/register", {"email": addr, "password": pwd})
-    if "code_sent" not in url:
-        print("register failed:", url); sys.exit(1)
-    print("[register] код отправлен")
-
-    tok = mail_token(addr, mpwd)
-    code = poll_code(tok)
-    if not code:
-        print("код не пришёл"); sys.exit(1)
+    code = mb.code(timeout=150)
     print(f"[code] {code}")
 
-    st, url, html = sreq(op, f"{BASE}/auth/verify", {"code": code})
-    if not url.endswith("/lk"):
-        print("verify failed:", url); sys.exit(1)
-    print("[verify] ок, в личном кабинете")
+    site_open(op, "/auth/verify", form({"code": code}),
+              {"Content-Type": "application/x-www-form-urlencoded"})
+    print("[verify] ок, личный кабинет")
 
-    st, url, body = sreq(op, f"{BASE}/api/account/trial", json.dumps({"server_group": PREFERRED_GROUP}),
-                         headers={"Content-Type": "application/json", "Accept": "application/json", "Referer": f"{BASE}/lk"})
-    print("[trial]", body[:200])
+    lk = site_open(op, "/lk")
+    groups = sorted(set(re.findall(r'data-server-group="([a-z0-9]+)"', lk)))
+    group = GROUP if GROUP in groups else (groups[0] if groups else GROUP)
 
-    # ссылка подписки VPN
-    st, url, html = sreq(op, f"{BASE}/lk")
-    m = re.search(r'id="subscriptionConfigField"[^>]*value="([^"]+)"', html)
-    sub_url = m.group(1) if m else None
-    print("[vpn-link]", sub_url)
+    resp = site_open(op, "/api/account/trial",
+                     json.dumps({"server_group": group}).encode(),
+                     {"Content-Type": "application/json", "Accept": "application/json",
+                      "Referer": BASE + "/lk"})
+    print(f"[trial] {resp[:200]}")
 
-    creds = {"email": addr, "mail_password": mpwd, "site_password": pwd, "verified": True, "subscription_url": sub_url}
+    lk = site_open(op, "/lk")
+    m = re.search(r'id="(?:subscriptionConfigField|paymentResultSubscriptionField)"[^>]*value="([^"]+)"', lk)
+    link = m.group(1) if m else None
+    if not link:
+        mm = re.search(r'value="(https://[a-z0-9.-]+/[A-Za-z0-9_-]{8,})"', lk)
+        link = mm.group(1) if mm else None
+    if not link:
+        mm = re.search(r'"(https://[a-z0-9.-]*(?:sub|lookup)[a-z0-9./-]*)"', lk)
+        link = mm.group(1) if mm else None
+    print(f"[vpn-link] {link}")
+    if not link:
+        raise RuntimeError("ссылка подписки не найдена в ЛК")
+
+    return {"email": mb.email, "mail_password": getattr(mb, "pw", ""),
+            "site_password": pw, "provider": mb.name,
+            "server_group": group, "subscription_url": link}
+
+
+def main():
+    errors = []
+    acc = None
+    for P in mailprov.PROVIDERS:
+        try:
+            print(f"=== провайдер: {P.name}")
+            mb = mailprov.create_mailbox(order=[P])
+            acc = attempt(mb)
+            break
+        except Exception as e:
+            print(f"[fail] {P.name}: {type(e).__name__}: {str(e)[:150]}")
+            errors.append(f"{P.name}: {e}")
+    if not acc:
+        print("[error] все провайдеры провалились: " + " | ".join(errors))
+        sys.exit(1)
+
     with open("mutabor_account.json", "w") as f:
-        json.dump(creds, f, indent=2)
-    print("[done] акк сохранён в mutabor_account.json:", json.dumps(creds, ensure_ascii=False))
+        json.dump(acc, f, ensure_ascii=False, indent=2)
+    print("[done] сохранено в mutabor_account.json")
+
 
 if __name__ == "__main__":
     main()
