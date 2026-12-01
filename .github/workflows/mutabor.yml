@@ -25,6 +25,19 @@ jobs:
       - name: Show account
         run: cat mutabor_account.json
 
+      - name: Publish password-protected page
+        env:
+          PAGE_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
+        run: python3 publish_page.py
+
+      - name: Commit page
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "mutabor-bot"
+          git add docs/index.html
+          git commit -m "update vpn page $(date -u +%F-%H%M)" || echo "no changes"
+          git push
+
       - name: Upload account
         if: always()
         uses: actions/upload-artifact@v4
