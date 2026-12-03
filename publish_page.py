@@ -3,7 +3,7 @@
 import json, hashlib, html, os, datetime, pathlib
 
 pwd = os.environ["PAGE_PASSWORD"]
-acc = json.load(open("mutabor_account.json"))
+acc = json.load(open("combined_account.json" if os.path.exists("combined_account.json") else "mutabor_account.json"))
 link = acc["subscription_url"]
 pwd_hash = hashlib.sha256(pwd.encode()).hexdigest()
 

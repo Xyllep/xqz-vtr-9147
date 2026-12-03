@@ -1,0 +1,50 @@
+name: VPN combined
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 */2 * *'
+
+permissions:
+  contents: write
+concurrency:
+  group: vpn-combined
+  cancel-in-progress: false
+
+jobs:
+  all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mutabor cycle
+        run: python3 mutabor.py
+
+      - name: Argent cycle
+        run: python3 argent.py
+
+      - name: Merge subscriptions
+        run: python3 merge_subs.py
+
+      - name: Show accounts
+        run: cat mutabor_account.json argent_account.json combined_account.json
+
+      - name: Publish password-protected page
+        env:
+          PAGE_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
+        run: python3 publish_page.py
+
+      - name: Commit page + sub
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "vpn-bot"
+          git add docs/ combined_account.json
+          git commit -m "update vpn sub $(date -u +%F-%H%M)" || echo "no changes"
+          git push
+
+      - name: Upload accounts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpn-accounts
+          path: "*_account.json"
