@@ -7,8 +7,11 @@
 """
 import json, base64, urllib.request, pathlib
 
+FIXED_HWID = "3f9a2c17e8b64d5291c0f7a4"
+
 def nodes_from_sub(url):
-    raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Happ/1.0"}), timeout=40).read().decode().strip()
+    req = urllib.request.Request(url, headers={"User-Agent": "Happ/1.14.2", "X-HWID": FIXED_HWID})
+    raw = urllib.request.urlopen(req, timeout=40).read().decode().strip()
     txt = raw
     try:
         txt = base64.b64decode(raw + "===").decode()
