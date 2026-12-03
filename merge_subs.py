@@ -1,47 +1,61 @@
 #!/usr/bin/env python3
-"""Склейка подписок argent + mutabor в одну: docs/sub.txt (base64 vless-список).
+"""Склейка подписок argent + mutabor в одну: docs/sub.txt.
 
-Читает subscription_url из argent_account.json и mutabor_account.json,
-декодирует обе, объединяет серверы (без дублей), кодирует обратно.
-Также пишет combined_account.json для publish_page.py.
+Провайдеры (remnawave) с фиксированным X-HWID отдают реальные серверы в виде
+sing-box конфигов (JSON-массив конфигов) или base64-списков vless-ссылок.
+Склейка: объединяем массивы конфигов (или строки) без дублей.
+Пишет combined_account.json для publish_page.py.
 """
 import json, base64, urllib.request, pathlib
 
 FIXED_HWID = "3f9a2c17e8b64d5291c0f7a4"
 
-def nodes_from_sub(url):
+def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Happ/1.14.2", "X-HWID": FIXED_HWID})
-    raw = urllib.request.urlopen(req, timeout=40).read().decode().strip()
-    txt = raw
+    raw = urllib.request.urlopen(req, timeout=60).read().decode().strip()
     try:
-        txt = base64.b64decode(raw + "===").decode()
+        return base64.b64decode(raw + "===").decode().strip()
     except Exception:
-        pass
-    return [l.strip() for l in txt.splitlines() if "://" in l]
+        return raw
 
-all_nodes, sources = [], []
+def nodes_from_sub(url):
+    txt = fetch(url)
+    if txt.lstrip().startswith("[") or txt.lstrip().startswith("{"):
+        arr = json.loads(txt)
+        if isinstance(arr, dict):
+            arr = [arr]
+        return ("json", arr)
+    return ("lines", [l.strip() for l in txt.splitlines() if "://" in l])
+
+merged_json, merged_lines, sources = [], [], []
 for f in ("argent_account.json", "mutabor_account.json"):
     try:
         url = json.load(open(f))["subscription_url"]
-        n = nodes_from_sub(url)
-        print(f"[merge] {f}: {len(n)} серверов")
+        kind, data = nodes_from_sub(url)
+        if kind == "json":
+            print(f"[merge] {f}: {len(data)} sing-box конфигов")
+            merged_json += data
+        else:
+            print(f"[merge] {f}: {len(data)} серверов")
+            merged_lines += data
         sources.append(f)
-        all_nodes += n
     except Exception as e:
         print(f"[merge] {f} пропущен: {type(e).__name__} {str(e)[:80]}")
 
-if not all_nodes:
-    raise SystemExit("[merge] ни одной подписки не получено")
-
-seen, uniq = set(), []
-for n in all_nodes:
-    if n not in seen:
-        seen.add(n)
-        uniq.append(n)
-
 pathlib.Path("docs").mkdir(exist_ok=True)
-b64 = base64.b64encode("\n".join(uniq).encode()).decode()
-pathlib.Path("docs/sub.txt").write_text(b64)
+if merged_json:
+    out = json.dumps(merged_json, ensure_ascii=False, separators=(",", ":"))
+    pathlib.Path("docs/sub.txt").write_text(out)
+    count = len(merged_json)
+else:
+    seen, uniq = set(), []
+    for n in merged_lines:
+        if n not in seen:
+            seen.add(n)
+            uniq.append(n)
+    pathlib.Path("docs/sub.txt").write_text(base64.b64encode("\n".join(uniq).encode()).decode())
+    count = len(uniq)
+
 json.dump({"subscription_url": "https://xyllep.github.io/xqz-vtr-9147/sub.txt",
-           "servers": len(uniq), "sources": sources}, open("combined_account.json", "w"))
-print(f"[merge] итог: {len(uniq)} уникальных серверов -> docs/sub.txt")
+           "configs": count, "sources": sources}, open("combined_account.json", "w"))
+print(f"[merge] итог: {count} конфигов -> docs/sub.txt")
