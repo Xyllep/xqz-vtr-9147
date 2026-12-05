@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стоматология на Арбатской — г. Коломна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-services: #f6f9fc;
+      --bg-reviews: #f8f8fa;
+      --bg-hover: #f8fafb;
+      --ink-primary: #0f1115;
+      --ink-body: #4b555e;
+      --ink-muted: #6b7681;
+      --ink-subtle: #6b7681;
+      --line: #e5e9ed;
+      --accent: #0e7490;
+      --accent-dark: #021929;
+      --accent-hover: #3397ad;
+      --glow: #67dce1;
+      --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1012px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--ink-body);
+    }
+
+    .header-meta-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .header-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-meta-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-phones {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .header-phone {
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--accent-hover);
+    }
+
+    .header-main {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-services);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: -0.36px;
+      color: var(--ink-primary);
+    }
+
+    .brand-name span {
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+      white-space: nowrap;
+    }
+
+    .pill-outline {
+      background: #ffffff;
+      color: var(--ink-primary);
+      border: 1px solid var(--line);
+    }
+
+    .pill-outline:hover {
+      background: var(--bg-hover);
+      border-color: #d5dce3;
+    }
+
+    .pill-teal {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+    }
+
+    .pill-teal:hover {
+      background: var(--accent-dark);
+    }
+
+    .pill-teal:active {
+      transform: scale(0.98);
+    }
+
+    .pill:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+    }
+
+    .hero {
+      padding-top: 96px;
+      padding-bottom: 92px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--glow);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+      filter: blur(90px);
+      transform: scale(1);
+      transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1), filter 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-glow.is-pre {
+      transform: scale(1.06);
+      filter: blur(110px);
+    }
+
+    .hero-glow-tr {
+      width: 420px;
+      height: 340px;
+      top: 24px;
+      right: -60px;
+    }
+
+    .hero-glow-bl {
+      width: 380px;
+      height: 320px;
+      bottom: 10px;
+      left: -80px;
+      opacity: 0.32;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 76px;
+      line-height: 82px;
+      letter-spacing: -1.4px;
+      color: var(--ink-primary);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 8px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+    }
+
+    .hero-line.is-pre {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+
+    .hero-sub-group {
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+    }
+
+    .hero-sub-group.is-pre {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-body);
+      max-width: 460px;
+    }
+
+    .hero-phone {
+      display: inline-block;
+      margin-top: 30px;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      transition: color 150ms ease;
+    }
+
+    .hero-phone:hover {
+      color: var(--accent-hover);
+    }
+
+    .hero-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Clinic Banner (Real Facade Photo + Frosted Booking Card) */
+    .clinic-band {
+      position: relative;
+      height: 540px;
+      border-radius: 20px 20px 18px 18px;
+      overflow: hidden;
+      background: var(--bg-services);
+      border: 1px solid var(--line);
+    }
+
+    .clinic-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 155%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: right 28%;
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .clinic-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 25, 41, 0.04) 0%, rgba(2, 25, 41, 0.32) 100%);
+      pointer-events: none;
+    }
+
+    .clinic-band.is-pre .clinic-photo {
+      transform: scale(1.04);
+    }
+
+    .booking-card {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 26px;
+      z-index: 2;
+      min-height: 236px;
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(14, 116, 144, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(2, 25, 41, 0.22);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      color: #ffffff;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms, opacity 600ms ease 200ms;
+    }
+
+    .clinic-band.is-pre .booking-card {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+
+    .booking-title {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .booking-phones {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    .booking-phone-main {
+      display: inline-block;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .booking-phone-alt {
+      display: inline-block;
+      font-size: 13px;
+      line-height: 22px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .booking-address {
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 18px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .booking-input {
+      height: 38px;
+      padding: 0 12px;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px 8px 0 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 18px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .booking-input::placeholder {
+      color: rgba(246, 249, 252, 0.82);
+    }
+
+    .booking-input:hover,
+    .booking-input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-bottom-color: #ffffff;
+      outline: none;
+    }
+
+    .booking-submit {
+      margin-top: 6px;
+      width: 100%;
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .booking-submit:hover {
+      background: #06314a;
+    }
+
+    .form-status {
+      font-size: 12.5px;
+      line-height: 17px;
+      min-height: 17px;
+      color: #ffffff;
+    }
+
+    .form-status-dark {
+      color: var(--accent);
+    }
+
+    /* Doctors Panel */
+    .doctors-section {
+      margin-top: 96px;
+    }
+
+    .doctors-panel {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 56px 52px 48px;
+      box-shadow: 0 18px 42px rgba(15, 17, 21, 0.04);
+      border: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--ink-primary);
+    }
+
+    .doctors-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .lead-doctor-visual {
+      height: 360px;
+      border-radius: 18px;
+      background: var(--bg-services);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+    }
+
+    .lead-doctor-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .doctors-panel.is-pre .lead-doctor-visual {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .lead-doctor-name {
+      margin-top: 18px;
+      font-size: 18px;
+      line-height: 23px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .lead-doctor-role {
+      margin-top: 4px;
+      font-size: 13.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+
+    .doctor-credentials {
+      margin-top: 14px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .doctor-credentials li {
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--ink-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .doctor-credentials li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .doctor-side-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doctor-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease;
+    }
+
+    .doctor-row:first-child {
+      padding-top: 0;
+    }
+
+    .doctor-row:last-child {
+      border-bottom: none;
+    }
+
+    .doctors-panel.is-pre .doctor-row {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .doctor-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-services);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doctor-row-name {
+      font-size: 14.5px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .doctor-row-role {
+      margin-top: 3px;
+      font-size: 12.5px;
+      line-height: 17px;
+      color: var(--ink-body);
+    }
+
+    .doctor-row-note {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 17px;
+      color: var(--ink-muted);
+    }
+
+    /* Licenses Strip & Scans */
+    .licenses-box {
+      margin-top: 24px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: var(--bg-services);
+      border: 1px solid var(--line);
+    }
+
+    .licenses-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+
+    .licenses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 20px;
+    }
+
+    .license-item {
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--ink-body);
+    }
+
+    .license-item strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .license-scans {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .license-scan-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .license-scan-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(14, 116, 144, 0.1);
+    }
+
+    .license-scan-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .license-scan-caption {
+      font-size: 11.5px;
+      line-height: 15px;
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    /* Clinic Photo Gallery */
+    .gallery-section {
+      margin-top: 78px;
+    }
+
+    .gallery-panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 52px;
+      box-shadow: 0 18px 42px rgba(15, 17, 21, 0.04);
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .gallery-subtitle {
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-muted);
+    }
+
+    .gallery-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-services);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px rgba(14, 116, 144, 0.12);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 400ms ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 12px 10px;
+      background: linear-gradient(180deg, rgba(2, 25, 41, 0) 0%, rgba(2, 25, 41, 0.72) 100%);
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    /* Services Panel */
+    .services-section {
+      margin-top: 78px;
+    }
+
+    .services-panel {
+      background: var(--bg-services);
+      border-radius: 24px;
+      padding: 56px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-glow {
+      position: absolute;
+      width: 340px;
+      height: 280px;
+      top: -90px;
+      right: -70px;
+      border-radius: 50%;
+      background: var(--glow);
+      filter: blur(85px);
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 800ms ease;
+    }
+
+    .services-panel.is-pre .services-glow {
+      opacity: 0;
+    }
+
+    .services-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 30px 26px;
+      box-shadow: 0 10px 28px rgba(14, 116, 144, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 270px;
+      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease;
+    }
+
+    .services-panel.is-pre .service-card {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-services);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .service-title {
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .service-desc {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+
+    .service-btn {
+      margin-top: 22px;
+      width: 100%;
+    }
+
+    /* Prices */
+    .prices-section {
+      margin-top: 112px;
+    }
+
+    .prices-heading {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 52px;
+      line-height: 58px;
+      letter-spacing: -1px;
+      text-align: center;
+      color: var(--ink-primary);
+      transition: letter-spacing 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .prices-section.is-pre .prices-heading {
+      letter-spacing: -0.2px;
+    }
+
+    .prices-subtitle {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    .price-table-wrap {
+      margin-top: 42px;
+      width: 100%;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .price-table th {
+      text-align: left;
+      padding: 22px 12px 10px;
+      font-size: 12.5px;
+      line-height: 17px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-table tr.price-cat-first th {
+      padding-top: 6px;
+    }
+
+    .price-table tbody tr.price-row {
+      border-bottom: 1px solid var(--line);
+      transition: background-color 160ms ease;
+    }
+
+    .price-table tbody tr.price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-table tbody tr.price-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .price-table tbody tr.price-row:hover .price-name {
+      color: var(--accent-hover);
+    }
+
+    .price-table td {
+      padding: 16px 12px;
+      vertical-align: middle;
+    }
+
+    .price-name {
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: color 160ms ease;
+    }
+
+    .price-note {
+      font-size: 12.5px;
+      line-height: 17px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .price-val {
+      text-align: right;
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    /* Reviews & Contact */
+    .reviews-contact-section {
+      margin-top: 96px;
+    }
+
+    .reviews-contact-block {
+      background: var(--bg-reviews);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .reviews-col {
+      padding: 48px 44px;
+    }
+
+    .reviews-list {
+      margin-top: 24px;
+    }
+
+    .review-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .review-item:first-child {
+      padding-top: 0;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--accent);
+    }
+
+    .review-text {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+
+    .review-meta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .review-author {
+      font-size: 12.5px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .review-date {
+      font-size: 12.5px;
+      line-height: 17px;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .contact-col {
+      padding: 48px 44px;
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .contact-lead {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+
+    .contact-form {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-primary);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .field-input:hover {
+      border-color: var(--accent);
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+      outline: none;
+    }
+
+    .contact-info-card {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+
+    .contact-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .contact-info-row svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-phones-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .contact-phones-list a {
+      color: var(--ink-primary);
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+
+    .contact-phones-list a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      padding: 26px 0 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-muted);
+    }
+
+    .footer-phones {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .footer-phones a:hover,
+    .footer-top:hover {
+      color: var(--accent-hover);
+    }
+
+    .footer-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 25, 41, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-modal.is-open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: 900px;
+      max-height: 90vh;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(2, 25, 41, 0.4);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: calc(90vh - 96px);
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lightbox-caption {
+      font-size: 13.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background: var(--bg-services);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-title {
+        font-size: 62px;
+        line-height: 68px;
+      }
+      .prices-heading {
+        font-size: 44px;
+        line-height: 48px;
+      }
+      .doctors-panel,
+      .services-panel,
+      .gallery-panel {
+        padding: 40px 32px;
+      }
+      .service-card {
+        padding: 22px 20px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-info-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .header-phones {
+        gap: 4px 12px;
+      }
+      .header-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .header-right {
+        width: 100%;
+      }
+      .nav-pills {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .pill-outline {
+        padding: 0 10px;
+      }
+      .hero {
+        padding-top: 48px;
+        padding-bottom: 52px;
+      }
+      .hero-title {
+        font-size: 42px;
+        line-height: 46px;
+        letter-spacing: -0.8px;
+      }
+      .hero-glow-tr,
+      .hero-glow-bl {
+        width: 240px;
+        height: 200px;
+      }
+      .clinic-band {
+        height: auto;
+        min-height: 440px;
+        padding-top: 170px;
+      }
+      .clinic-photo {
+        width: 185%;
+        height: 300px;
+        object-position: right 25%;
+      }
+      .booking-card {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin: 16px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+      .doctors-section,
+      .gallery-section,
+      .services-section,
+      .prices-section,
+      .reviews-contact-section {
+        margin-top: 56px;
+      }
+      .doctors-panel,
+      .services-panel,
+      .gallery-panel {
+        padding: 28px 18px;
+      }
+      .doctors-grid,
+      .services-grid,
+      .reviews-contact-block,
+      .licenses-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .license-scans {
+        grid-template-columns: 1fr;
+      }
+      .lead-doctor-visual {
+        height: 280px;
+      }
+      .reviews-col,
+      .contact-col {
+        padding: 28px 18px;
+      }
+      .contact-col {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      /* Mobile Adaptive Price Cards */
+      .price-table,
+      .price-table tbody {
+        display: block;
+        width: 100%;
+      }
+      .price-table tr {
+        display: block;
+        width: 100%;
+      }
+      .price-table tr:has(th),
+      .price-table tr.price-cat {
+        border: none;
+      }
+      .price-table th {
+        display: block;
+        width: 100%;
+        padding: 20px 0 10px;
+        margin-bottom: 10px;
+      }
+      .price-table tbody tr.price-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        align-items: baseline;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 14px rgba(15, 17, 21, 0.03);
+      }
+      .price-table tbody tr.price-row:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .price-table td {
+        display: block;
+        padding: 0;
+      }
+      .price-name {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .price-val {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--accent);
+      }
+      .price-note {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        white-space: normal;
+        margin-top: 2px;
+      }
+      .price-note:empty {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .is-pre {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="site-header" id="top">
+      <div class="header-info-bar">
+        <div class="header-meta-group">
+          <span class="header-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Московская обл., г. Коломна, ул. Арбатская д.13</span>
+          </span>
+          <span class="header-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 14"/>
+            </svg>
+            <span>Пн–Пт: 10:00–17:00, Сб–Вс: вых</span>
+          </span>
+        </div>
+        <div class="header-phones" aria-label="Телефоны клиники">
+          <a href="tel:+74966185771" class="header-phone">8-(496) 618-57-71</a>
+          <a href="tel:+79100020606" class="header-phone">8-(910) 002-06-06</a>
+          <a href="tel:+79032081513" class="header-phone">8-(903) 208-15-13</a>
+          <a href="tel:+79855720401" class="header-phone">8-(985) 572-04-01</a>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <a href="#top" class="brand" aria-label="Стоматология на Арбатской">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 3.5C5.2 3.5 3.5 5.6 3.5 8.5C3.5 11.4 4.8 14.2 5.7 17.5C6.2 19.3 7.2 20.5 8.4 20.5C9.5 20.5 10.2 19.2 10.8 17.5C11.2 16.3 12.8 16.3 13.2 17.5C13.8 19.2 14.5 20.5 15.6 20.5C16.8 20.5 17.8 19.3 18.3 17.5C19.2 14.2 20.5 11.4 20.5 8.5C20.5 5.6 18.8 3.5 16.5 3.5C14.8 3.5 13.5 4.4 12 4.4C10.5 4.4 9.2 3.5 7.5 3.5Z" fill="#0e7490"/>
+              <path d="M9 10.2C10.2 11.4 13.8 11.4 15 10.2" stroke="#e5e9ed" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">
+            <span>Стоматология</span>
+            <span>на Арбатской</span>
+          </span>
+        </a>
+
+        <div class="header-right">
+          <nav class="nav-pills" aria-label="Навигация">
+            <a href="#doctors" class="pill pill-outline">Врачи и лицензии</a>
+            <a href="#gallery" class="pill pill-outline">Фотогалерея</a>
+            <a href="#prices" class="pill pill-outline">Цены</a>
+            <a href="#contacts" class="pill pill-outline">Контакты</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-wrap">
+    <div class="container" style="position: relative;">
+      <div class="hero-glow hero-glow-tr" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-bl" aria-hidden="true"></div>
+
+      <section class="hero">
+        <h1 class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line">Стоматология</span></span>
+          <span class="hero-line-mask"><span class="hero-line">на Арбатской</span></span>
+          <span class="hero-line-mask"><span class="hero-line">в Коломне</span></span>
+        </h1>
+
+        <div class="hero-sub-group">
+          <p class="hero-lead">Высокое качество по доступным ценам</p>
+          <a href="tel:+74966185771" class="hero-phone">8-(496) 618-57-71</a>
+          <div class="hero-actions">
+            <a href="#booking" class="pill pill-teal">Записаться</a>
+            <a href="tel:+79100020606" class="pill pill-outline">8-(910) 002-06-06</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Clinic Facade Photo + Booking Card -->
+    <section class="clinic-band" id="booking" aria-label="Фасад клиники и онлайн-запись">
+      <img src="stoma-assets/slide-1.jpg" alt="Здание Стоматологии на Арбатской по адресу Московская обл., г. Коломна, ул. Арбатская д.13" class="clinic-photo">
+
+      <div class="booking-card">
+        <div>
+          <h2 class="booking-title">Запишитесь<br>онлайн</h2>
+          <div class="booking-phones">
+            <a href="tel:+74966185771" class="booking-phone-main">8-(496) 618-57-71</a>
+            <a href="tel:+79100020606" class="booking-phone-alt">8-(910) 002-06-06</a>
+            <a href="tel:+79032081513" class="booking-phone-alt">8-(903) 208-15-13</a>
+            <a href="tel:+79855720401" class="booking-phone-alt">8-(985) 572-04-01</a>
+          </div>
+          <p class="booking-address">Московская обл., г. Коломна, ул. Арбатская д.13 · Пн–Пт: 10:00–17:00</p>
+        </div>
+
+        <!-- TODO-BACKEND: подключить отправку заявки на серверный обработчик -->
+        <form class="booking-form" id="heroBookingForm" novalidate>
+          <input type="text" class="booking-input" name="name" placeholder="Ваше имя" aria-label="Ваше имя" required>
+          <input type="tel" class="booking-input" name="phone" placeholder="Ваш телефон" aria-label="Ваш телефон" required>
+          <button type="submit" class="pill booking-submit">Записаться на приём</button>
+          <div class="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Doctors & Licenses -->
+    <section class="doctors-section" id="doctors">
+      <div class="doctors-panel">
+        <h2 class="section-kicker">Наши специалисты</h2>
+
+        <div class="doctors-grid">
+          <div>
+            <div class="lead-doctor-visual">
+              <img src="stoma-assets/about.jpg" alt="Главный врач Кондукторов Александр Сергеевич" class="lead-doctor-photo">
+            </div>
+
+            <h3 class="lead-doctor-name">Кондукторов Александр Сергеевич</h3>
+            <p class="lead-doctor-role">Главный врач, стоматолог-ортопед · Стаж работы 15 лет</p>
+            <ul class="doctor-credentials">
+              <li>2005 год — окончил МОМК № 2 (Московский областной медицинский колледж) с отличием</li>
+              <li>2011 год — окончил РГМУ им. акад. И.П. Павлова (Рязанский государственный медицинский университет)</li>
+              <li>2014 год — диплом о профессиональной переподготовке «Стоматология хирургическая», РГМУ им. акад. И.П. Павлова</li>
+              <li>2015 год — диплом о профессиональной переподготовке «Стоматология ортопедическая», ГБОУ ВПО МГМСУ им. А.И. Евдокимова</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="doctor-side-list">
+              <div class="doctor-row">
+                <span class="doctor-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18"/>
+                    <path d="M7 8h10"/>
+                    <path d="M8 13h8"/>
+                    <path d="M9 18h6"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="doctor-row-name">Кондукторов Роман Сергеевич</div>
+                  <div class="doctor-row-role">Зубной техник</div>
+                  <div class="doctor-row-note">
+                    <span>Лицензия № 50-01-003214 от 08.02.2012</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Licenses -->
+            <div class="licenses-box" id="licenses">
+              <div class="licenses-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="2"/>
+                  <line x1="8" y1="8" x2="16" y2="8"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                  <line x1="8" y1="16" x2="12" y2="16"/>
+                </svg>
+                <span>Лицензии, реквизиты и документы</span>
+              </div>
+              <div class="licenses-grid">
+                <div class="license-item"><strong>ИП:</strong> Кондукторов А.С.</div>
+                <div class="license-item"><strong>ИНН:</strong> 502238439835</div>
+                <div class="license-item"><strong>ОГРН:</strong> 308502235400018</div>
+                <div class="license-item"><strong>Лицензия:</strong> № ЛО-50-01-008238 от 23.11.2016</div>
+              </div>
+
+              <div class="license-scans">
+                <button type="button" class="license-scan-card" data-lightbox-src="stoma-assets/sert1.jpg" data-lightbox-caption="Лицензия № ЛО-50-01-008238 от 23.11.2016 на осуществление медицинской деятельности">
+                  <img src="stoma-assets/sert1.jpg" alt="Скан лицензии № ЛО-50-01-008238 от 23.11.2016">
+                  <span class="license-scan-caption">Лицензия № ЛО-50-01-008238</span>
+                </button>
+                <button type="button" class="license-scan-card" data-lightbox-src="stoma-assets/sert2.jpg" data-lightbox-caption="Приложение № 1 к лицензии № ЛО-50-01-008238 (адрес осуществления деятельности и виды работ)">
+                  <img src="stoma-assets/sert2.jpg" alt="Скан приложения № 1 к лицензии № ЛО-50-01-008238">
+                  <span class="license-scan-caption">Приложение № 1 к лицензии</span>
+                </button>
+                <button type="button" class="license-scan-card" data-lightbox-src="stoma-assets/sert3.jpg" data-lightbox-caption="Санитарно-эпидемиологическое заключение № 50.06.06.000.М.000195.06.16 от 30.06.2016">
+                  <img src="stoma-assets/sert3.jpg" alt="Скан санитарно-эпидемиологического заключения от 30.06.2016">
+                  <span class="license-scan-caption">Сан.-эпид. заключение</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-panel">
+        <div class="gallery-header">
+          <h2 class="section-kicker">Фотогалерея клиники</h2>
+          <p class="gallery-subtitle">Кабинеты, оборудование и зона ожидания — нажмите на фото для увеличения</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery1.jpg" data-lightbox-caption="Лечебный кабинет и стоматологическая установка">
+            <img src="stoma-assets/gallery1.jpg" alt="Лечебный кабинет и стоматологическая установка">
+            <span class="gallery-caption">Стоматологический кабинет</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery6.jpg" data-lightbox-caption="Просторный кабинет с двумя рабочими местами">
+            <img src="stoma-assets/gallery6.jpg" alt="Просторный кабинет с двумя рабочими местами">
+            <span class="gallery-caption">Общий вид кабинета</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery5.jpg" data-lightbox-caption="Рабочее кресло и диагностическое оснащение">
+            <img src="stoma-assets/gallery5.jpg" alt="Рабочее кресло и диагностическое оснащение">
+            <span class="gallery-caption">Оснащение кабинета</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery2.jpg" data-lightbox-caption="Панель управления и стоматологические инструменты">
+            <img src="stoma-assets/gallery2.jpg" alt="Панель управления и стоматологические инструменты">
+            <span class="gallery-caption">Инструментальный блок</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery4.jpg" data-lightbox-caption="Лампа системы отбеливания Amazing White">
+            <img src="stoma-assets/gallery4.jpg" alt="Лампа системы отбеливания Amazing White">
+            <span class="gallery-caption">Лампа Amazing White</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery3.jpg" data-lightbox-caption="Аппарат отбеливания зубов Amazing White">
+            <img src="stoma-assets/gallery3.jpg" alt="Аппарат отбеливания зубов Amazing White">
+            <span class="gallery-caption">Система Amazing White</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery7.jpg" data-lightbox-caption="Холл, стойка администратора и аквариум">
+            <img src="stoma-assets/gallery7.jpg" alt="Холл, стойка администратора и аквариум">
+            <span class="gallery-caption">Холл и ресепшн</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery9.jpg" data-lightbox-caption="Уютная зона ожидания для пациентов">
+            <img src="stoma-assets/gallery9.jpg" alt="Уютная зона ожидания для пациентов">
+            <span class="gallery-caption">Зона ожидания</span>
+          </button>
+          <button type="button" class="gallery-card" data-lightbox-src="stoma-assets/gallery8.jpg" data-lightbox-caption="Талисман клиники в зоне ожидания">
+            <img src="stoma-assets/gallery8.jpg" alt="Талисман клиники в зоне ожидания">
+            <span class="gallery-caption">Гостеприимная атмосфера</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="services">
+      <div class="services-panel">
+        <div class="services-glow" aria-hidden="true"></div>
+        <h2 class="section-kicker">Услуги</h2>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" y1="9" x2="9.01" y2="9"/>
+                  <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Отбеливание зубов Amazing White</h3>
+              <p class="service-desc">Amazing White — система эффективного и безопасного отбеливания зубов на основе перекиси водорода различной концентрации с учётом состояния зубной эмали.</p>
+            </div>
+            <a href="#booking" class="pill pill-outline service-btn">Записаться</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 4h8a2 2 0 0 1 2 2v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2Z"/>
+                  <line x1="9" y1="15" x2="15" y2="15"/>
+                  <line x1="10" y1="18" x2="14" y2="18"/>
+                  <line x1="11" y1="21" x2="13" y2="21"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Зубопротезные услуги</h3>
+              <p class="service-desc">Восстановление тканей зуба, замещение утраченных зубов, восстановление структуры и функции зубочелюстного аппарата.</p>
+            </div>
+            <a href="#prices" class="pill pill-outline service-btn">Смотреть цены</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="19" x2="19" y2="4"/>
+                  <line x1="14" y1="5" x2="16" y2="7"/>
+                  <line x1="16" y1="3" x2="18" y2="5"/>
+                  <line x1="12" y1="7" x2="14" y2="9"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Профессиональная гигиена полости рта</h3>
+              <p class="service-desc">Комплекс процедур, направленных на оздоровление органов и тканей полости рта и профилактику стоматологических заболеваний.</p>
+            </div>
+            <a href="#booking" class="pill pill-outline service-btn">Записаться</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="prices-section" id="prices">
+      <h2 class="prices-heading">Цены на услуги</h2>
+      <p class="prices-subtitle">Актуальность цен уточняйте по телефону</p>
+
+      <div class="price-table-wrap" role="region" aria-label="Таблица цен на стоматологические услуги">
+        <table class="price-table">
+          <tbody>
+            <!-- Несъемное протезирование -->
+            <tr class="price-cat price-cat-first"><th colspan="3">Несъемное протезирование</th></tr>
+            <tr class="price-row">
+              <td class="price-name">Металлокерамика импорт</td>
+              <td class="price-note">10 дн.</td>
+              <td class="price-val">9 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Металлокерамика отечественная</td>
+              <td class="price-note">10 дн.</td>
+              <td class="price-val">6 500 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Коронка цельнолитая</td>
+              <td class="price-note"></td>
+              <td class="price-val">5 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Коронка штампованная с напылением</td>
+              <td class="price-note">7 дн.</td>
+              <td class="price-val">4 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Коронка пластмассовая</td>
+              <td class="price-note">7 дн.</td>
+              <td class="price-val">3 500 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Фасетка с напылением</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">4 200 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">С плазменным напылением</td>
+              <td class="price-note">21 дн.</td>
+              <td class="price-val">4 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">С циркониевым напылением</td>
+              <td class="price-note">21 дн.</td>
+              <td class="price-val">3 800 ₽</td>
+            </tr>
+
+            <!-- Съемное протезирование -->
+            <tr class="price-cat"><th colspan="3">Съемное протезирование</th></tr>
+            <tr class="price-row">
+              <td class="price-name">Полный протез (отеч. зубы)</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">17 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Частичный протез (3–7 зубов)</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">14 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Частичный протез (7+ зубов)</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">16 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Полный протез (импорт)</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">20 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Частичный протез (импорт)</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">15 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Починка базиса</td>
+              <td class="price-note">2 дн.</td>
+              <td class="price-val">1 500–1 800 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Приварка зуба</td>
+              <td class="price-note">+500 ₽ / каждый последующий зуб или кламмер</td>
+              <td class="price-val">1 500 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Перебазировка</td>
+              <td class="price-note">1 дн.</td>
+              <td class="price-val">1 500 ₽</td>
+            </tr>
+
+            <!-- Бюгельное протезирование -->
+            <tr class="price-cat"><th colspan="3">Бюгельное протезирование</th></tr>
+            <tr class="price-row">
+              <td class="price-name">Бюгельный протез простой</td>
+              <td class="price-note">14 дн.</td>
+              <td class="price-val">20 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">На огнеупорной модели</td>
+              <td class="price-note">21 дн.</td>
+              <td class="price-val">25 000 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Аттачмены</td>
+              <td class="price-note">крепления для бюгеля</td>
+              <td class="price-val">5 000 ₽</td>
+            </tr>
+
+            <!-- Прочее -->
+            <tr class="price-cat"><th colspan="3">Прочее</th></tr>
+            <tr class="price-row">
+              <td class="price-name">Снятие коронки</td>
+              <td class="price-note"></td>
+              <td class="price-val">500 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Анестезия импортная</td>
+              <td class="price-note"></td>
+              <td class="price-val">400 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Плакировка</td>
+              <td class="price-note"></td>
+              <td class="price-val">1 500 ₽</td>
+            </tr>
+            <tr class="price-row">
+              <td class="price-name">Консультация (более 10 минут)</td>
+              <td class="price-note"></td>
+              <td class="price-val">500 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reviews & Contact -->
+    <section class="reviews-contact-section" id="contacts">
+      <div class="reviews-contact-block">
+        <div class="reviews-col">
+          <h2 class="section-kicker">Отзывы</h2>
+
+          <div class="reviews-list">
+            <article class="review-item">
+              <div class="stars" aria-label="5 из 5 звёзд">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-text">«Замечательная стоматология. Всей душой признательна докторам Вашей стоматологии, лучшее лечение, и самое главное эффективное. Лечила зубки у Александра Сергеевича и у Анастасии, ни разу проблем не возникло! Спасибо Вам большое.»</p>
+              <div class="review-meta">
+                <span class="review-avatar" aria-hidden="true">А</span>
+                <span class="review-author">Анастасия Шевлягина</span>
+                <span class="review-date">9.12.2019</span>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div class="stars" aria-label="5 из 5 звёзд">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-text">«Хочу выразить слова благодарности самому лучшему врачу стоматологу Александру Сергеевичу! Золотые ручки и врач с большой буквы!»</p>
+              <div class="review-meta">
+                <span class="review-avatar" aria-hidden="true">А</span>
+                <span class="review-author">Аня</span>
+                <span class="review-date">1.11.2018</span>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div class="stars" aria-label="5 из 5 звёзд">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-text">«Выражаю свою благодарность Александру Сергеевичу и всему коллективу стоматологии. Желаю вам дальнейшего процветания и благодарных пациентов. Врач от Бога.»</p>
+              <div class="review-meta">
+                <span class="review-avatar" aria-hidden="true">К</span>
+                <span class="review-author">Кристина</span>
+                <span class="review-date">8.09.2018</span>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div class="stars" aria-label="5 из 5 звёзд">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="review-text">«Выражаю безграничную благодарность всему коллективу стоматологии на Арбатской! За приемлемую цену они сделали меня моложе, увереннее, достойнее!»</p>
+              <div class="review-meta">
+                <span class="review-avatar" aria-hidden="true">Т</span>
+                <span class="review-author">Татьяна</span>
+                <span class="review-date">26.04.2018</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="contact-col">
+          <div>
+            <h2 class="section-kicker">Оставьте заявку</h2>
+            <p class="contact-lead">и мы перезвоним Вам в ближайшее время</p>
+
+            <!-- TODO-BACKEND: подключить отправку заявки на серверный обработчик -->
+            <form class="contact-form" id="footerBookingForm" novalidate>
+              <input type="text" class="field-input" name="name" placeholder="Ваше имя" aria-label="Ваше имя" required>
+              <input type="tel" class="field-input" name="phone" placeholder="Ваш телефон" aria-label="Ваш телефон" required>
+              <button type="submit" class="pill pill-teal" style="width: 100%; margin-top: 4px;">Записаться на приём</button>
+              <div class="form-status form-status-dark" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Московская обл., г. Коломна, ул. Арбатская д.13</span>
+            </div>
+
+            <div class="contact-info-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15 14"/>
+              </svg>
+              <span>Пн–Пт 10:00–17:00, Сб–Вс выходной</span>
+            </div>
+
+            <div class="contact-info-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div class="contact-phones-list">
+                <a href="tel:+74966185771">8-(496) 618-57-71</a>
+                <a href="tel:+79100020606">8-(910) 002-06-06</a>
+                <a href="tel:+79032081513">8-(903) 208-15-13</a>
+                <a href="tel:+79855720401">8-(985) 572-04-01</a>
+              </div>
+            </div>
+
+            <div class="contact-info-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <polyline points="3 7 12 13 21 7"/>
+              </svg>
+              <a href="mailto:alexander.arbat13@yandex.ru">alexander.arbat13@yandex.ru</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>© Стоматология на Арбатской, г. Коломна</div>
+      <div class="footer-phones">
+        <a href="tel:+74966185771">8-(496) 618-57-71</a>
+        <a href="tel:+79100020606">8-(910) 002-06-06</a>
+        <a href="tel:+79032081513">8-(903) 208-15-13</a>
+        <a href="tel:+79855720401">8-(985) 572-04-01</a>
+      </div>
+      <a href="#top" class="footer-top">
+        <span>Наверх</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"/>
+          <polyline points="5 12 12 5 19 12"/>
+        </svg>
+      </a>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Gallery & License Scans -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!reduced) {
+          // Hero entrance
+          var heroLines = document.querySelectorAll('.hero-line');
+          var heroSub = document.querySelector('.hero-sub-group');
+          var glows = document.querySelectorAll('.hero-glow');
+
+          heroLines.forEach(function (el) { el.classList.add('is-pre'); });
+          if (heroSub) heroSub.classList.add('is-pre');
+          glows.forEach(function (el) { el.classList.add('is-pre'); });
+
+          requestAnimationFrame(function () {
+            glows.forEach(function (el) { el.classList.remove('is-pre'); });
+            heroLines.forEach(function (el, idx) {
+              setTimeout(function () { el.classList.remove('is-pre'); }, 60 + idx * 120);
+            });
+            setTimeout(function () {
+              if (heroSub) heroSub.classList.remove('is-pre');
+            }, 450);
+          });
+
+          // Scroll reveals
+          if ('IntersectionObserver' in window) {
+            var targets = document.querySelectorAll('.clinic-band, .doctors-panel, .services-panel, .prices-section');
+            targets.forEach(function (el) { el.classList.add('is-pre'); });
+
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.remove('is-pre');
+                  io.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.12 });
+
+            targets.forEach(function (el) { io.observe(el); });
+          }
+        }
+
+        // TODO-BACKEND: заменить локальную заглушку подтверждения на отправку формы (fetch/POST) на сервер клиники
+        function bindForm(id) {
+          var form = document.getElementById(id);
+          if (!form) return;
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = form.querySelector('input[name="name"]').value.trim();
+            var phone = form.querySelector('input[name="phone"]').value.trim();
+            var status = form.querySelector('.form-status');
+            if (!name || !phone) {
+              status.textContent = 'Пожалуйста, укажите имя и телефон.';
+              return;
+            }
+            status.textContent = 'Спасибо, ' + name + '! Мы перезвоним вам в ближайшее время.';
+            form.reset();
+          });
+        }
+        bindForm('heroBookingForm');
+        bindForm('footerBookingForm');
+
+        // Lightbox for clinic gallery & license scans
+        var modal = document.getElementById('lightboxModal');
+        var modalImg = document.getElementById('lightboxImg');
+        var modalCaption = document.getElementById('lightboxCaption');
+        var modalClose = document.getElementById('lightboxClose');
+
+        function openLightbox(src, caption) {
+          if (!modal || !modalImg) return;
+          modalImg.src = src;
+          modalImg.alt = caption || '';
+          modalCaption.textContent = caption || '';
+          modal.hidden = false;
+          modal.classList.add('is-open');
+          if (modalClose) modalClose.focus();
+        }
+
+        function closeLightbox() {
+          if (!modal) return;
+          modal.classList.remove('is-open');
+          modal.hidden = true;
+          if (modalImg) modalImg.src = '';
+        }
+
+        document.querySelectorAll('[data-lightbox-src]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openLightbox(btn.getAttribute('data-lightbox-src'), btn.getAttribute('data-lightbox-caption'));
+          });
+        });
+
+        if (modalClose) modalClose.addEventListener('click', closeLightbox);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeLightbox();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+            closeLightbox();
+          }
+        });
+      } catch (err) {
+        // Ensure content is always visible if script fails
+        document.querySelectorAll('.is-pre').forEach(function (el) {
+          el.classList.remove('is-pre');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
