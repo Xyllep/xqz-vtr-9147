@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хлебushko — Пекарня в Коломне</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #faf4e9;
+      --bg-brown: #743d24;
+      --bg-yellow: #ffe07a;
+      --bg-card: #fffaf0;
+      --ink-brown: #773e22;
+      --ink-apricot: #ffe3a3;
+      --btn-brown: #794025;
+      --btn-border: #d4c8b4;
+      --photo-bg: #eee6d7;
+      --card-shadow: 0 10px 40px #59493408;
+
+      --map-bg: #efefef;
+      --map-street: #666666;
+      --map-road-name: #999999;
+      --map-major-edge: #e3e3e3;
+      --map-minor-edge: #e8e8e8;
+      --map-river: #d4d4d4;
+      --map-water-label: #a6b8c2;
+      --map-dot: #555555;
+
+      --font-display: 'Nunito Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-brown);
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 25px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    .page-stack {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Icons */
+    .icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .icon-20 {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Logo */
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--font-body);
+      font-size: 38px;
+      line-height: 44px;
+      font-weight: 700;
+      letter-spacing: -1.52px;
+      white-space: nowrap;
+    }
+
+    .logo-wheat {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      transform: translateY(-9px);
+      margin: 0 1px;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .header-card {
+      background-color: var(--bg-brown);
+      color: var(--ink-apricot);
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 90px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-apricot);
+      padding: 8px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--ink-apricot);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-phone {
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 400;
+      color: var(--ink-apricot);
+      white-space: nowrap;
+    }
+
+    .header-telegram {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-apricot);
+      padding: 8px 0;
+      position: relative;
+    }
+
+    .header-telegram::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--ink-apricot);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .header-telegram:hover::after,
+    .header-telegram:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero */
+    .hero-card {
+      background-color: var(--bg-yellow);
+      color: var(--ink-brown);
+      padding: 44px 40px 48px;
+      min-height: 745px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 120px;
+      line-height: 120px;
+      font-weight: 900;
+      letter-spacing: -2.4px;
+      color: var(--ink-brown);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+
+    .hero-line-mask--indent {
+      padding-left: 20px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(40px);
+      opacity: 0;
+      animation: heroLineRise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-line--2 {
+      animation-delay: 120ms;
+    }
+
+    @keyframes heroLineRise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-offer {
+      margin: 34px 0 0;
+      font-size: 33px;
+      line-height: 41px;
+      font-weight: 400;
+      color: var(--ink-brown);
+      opacity: 0;
+      animation: heroFadeIn 400ms ease 300ms forwards;
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: heroFadeIn 400ms ease 300ms forwards;
+    }
+
+    @keyframes heroFadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 17px;
+      line-height: 21px;
+      font-weight: 400;
+      padding: 22px 28px;
+      border-radius: 16px;
+      transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn .btn-icon {
+      transition: transform 160ms ease;
+    }
+
+    .btn:hover .btn-icon,
+    .btn:focus-visible .btn-icon {
+      transform: translateX(4px);
+    }
+
+    .btn-primary {
+      background-color: var(--btn-brown);
+      border: 2px solid var(--btn-brown);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--btn-border);
+      color: var(--ink-brown);
+    }
+
+    .hero-mascot {
+      position: absolute;
+      right: 85px;
+      bottom: 0;
+      width: 390px;
+      height: 445px;
+      object-fit: contain;
+      object-position: bottom center;
+      z-index: 1;
+      pointer-events: none;
+      transform: translateY(60px);
+      opacity: 0;
+      animation: mascotRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+    }
+
+    @keyframes mascotRise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Full-width Collage Strip */
+    .full-bleed {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      overflow: hidden;
+    }
+
+    .collage-strip {
+      height: 230px;
+      padding: 0;
+    }
+
+    .collage-track {
+      display: flex;
+      gap: 24px;
+      transform: translateX(-216px);
+      will-change: transform;
+    }
+
+    .collage-item {
+      width: 277px;
+      height: 230px;
+      flex: 0 0 277px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--photo-bg);
+    }
+
+    .collage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: collageSettle 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .collage-item:nth-child(1) img { animation-delay: 700ms; }
+    .collage-item:nth-child(2) img { animation-delay: 760ms; }
+    .collage-item:nth-child(3) img { animation-delay: 820ms; }
+    .collage-item:nth-child(4) img { animation-delay: 880ms; }
+    .collage-item:nth-child(5) img { animation-delay: 940ms; }
+    .collage-item:nth-child(6) img { animation-delay: 1000ms; }
+
+    @keyframes collageSettle {
+      to {
+        transform: scale(1);
+      }
+    }
+
+    /* Menu Section */
+    .menu-section {
+      display: flex;
+      gap: 16px;
+      min-height: 685px;
+      align-items: stretch;
+    }
+
+    .menu-tabs-col {
+      flex: 0 0 31%;
+      background-color: var(--bg-card);
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+      padding: 70px 14px 24px;
+      position: relative;
+    }
+
+    .menu-tabs-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-tab-indicator {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 52px;
+      background-color: var(--bg-yellow);
+      border-radius: 22px;
+      pointer-events: none;
+      transition: transform 200ms ease-in-out, height 200ms ease-in-out;
+      z-index: 0;
+    }
+
+    .menu-tab {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      text-align: left;
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--ink-brown);
+      padding: 13px 18px;
+      border-radius: 22px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-catalog-card {
+      flex: 1;
+      background-color: var(--bg-card);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: 42px 38px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 400;
+      color: var(--ink-brown);
+      margin: 0;
+    }
+
+    .label-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--ink-brown);
+      flex-shrink: 0;
+    }
+
+    .catalog-sublabel {
+      margin-top: 18px;
+      display: flex;
+    }
+
+    .catalog-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .catalog-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .catalog-item-info {
+      flex: 0 0 53%;
+      padding-right: 10px;
+    }
+
+    .catalog-item-name {
+      font-size: 19px;
+      line-height: 24px;
+      font-weight: 700;
+      color: var(--ink-brown);
+    }
+
+    .catalog-item-note {
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-brown);
+      margin-top: 2px;
+    }
+
+    .catalog-item-price {
+      flex: 1;
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-brown);
+      transition: opacity 300ms ease;
+    }
+
+    /* Scroll reveal states */
+    .js-ready .catalog-list:not(.is-visible) .catalog-item-price {
+      opacity: 0;
+    }
+
+    .js-ready .catalog-list.is-visible .catalog-item-price {
+      opacity: 1;
+      transition-delay: 50ms;
+    }
+
+    /* Reviews Section */
+    .reviews-card {
+      background-color: var(--bg-card);
+      padding: 36px;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .reviews-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .reviews-title-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .reviews-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 94px;
+      line-height: 94px;
+      font-weight: 900;
+      letter-spacing: -1.88px;
+      color: var(--ink-brown);
+    }
+
+    .reviews-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-brown);
+    }
+
+    .reviews-subheader {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .reviews-prompt {
+      margin: 0;
+      font-size: 26px;
+      line-height: 34px;
+      font-weight: 400;
+      color: var(--ink-brown);
+    }
+
+    .reviews-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-brown);
+    }
+
+    .reviews-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .review-item {
+      background-color: var(--bg-card);
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+      padding: 32px;
+      min-height: 340px;
+      border: 1px solid #f2e8d6;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+    }
+
+    .js-ready .reviews-grid:not(.is-visible) .review-item {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+
+    .js-ready .reviews-grid.is-visible .review-item:nth-child(2) {
+      transition-delay: 100ms;
+    }
+
+    .review-author {
+      margin: 0;
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-brown);
+    }
+
+    .review-text {
+      margin: 12px 0 0;
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-brown);
+    }
+
+    /* Full-width Gallery Strip */
+    .gallery-strip {
+      height: 528px;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .gallery-item {
+      flex: 0 0 620px;
+      height: 528px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--photo-bg);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      clip-path: inset(0 0 0 0);
+    }
+
+    .js-ready .gallery-strip:not(.is-visible) .gallery-item img {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .js-ready .gallery-strip.is-visible .gallery-item:nth-child(2) img {
+      transition-delay: 90ms;
+    }
+
+    .js-ready .gallery-strip.is-visible .gallery-item:nth-child(3) img {
+      transition-delay: 180ms;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background-color: var(--bg-brown);
+      color: var(--ink-apricot);
+      padding: 40px 36px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-title {
+      margin: 10px 0 0;
+      font-family: var(--font-display);
+      font-size: 64px;
+      line-height: 67px;
+      font-weight: 900;
+      letter-spacing: -1.28px;
+      color: var(--ink-apricot);
+    }
+
+    .contact-address-short {
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--ink-apricot);
+    }
+
+    .contact-details {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-apricot);
+    }
+
+    .contact-icon-col {
+      width: 22px;
+      flex: 0 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .call-pill {
+      margin-top: 20px;
+      width: 100%;
+      background-color: var(--bg-page);
+      color: var(--bg-brown);
+      border-radius: 60px;
+      padding: 53px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      transition: background-color 200ms ease, transform 140ms ease;
+    }
+
+    .call-pill:hover,
+    .call-pill:focus-visible {
+      background-color: var(--bg-yellow);
+    }
+
+    .call-pill:active {
+      transform: translateY(2px);
+    }
+
+    .contact-map {
+      flex: 0 0 664px;
+      width: 664px;
+      height: 496px;
+      border-radius: 22px;
+      overflow: hidden;
+      background-color: var(--map-bg);
+      align-self: center;
+    }
+
+    .contact-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 24px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--ink-brown);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive: Tablet / ~1100px */
+    @media (max-width: 1180px) {
+      .header-left {
+        gap: 36px;
+      }
+
+      .hero-title {
+        font-size: 96px;
+        line-height: 98px;
+      }
+
+      .hero-mascot {
+        width: 320px;
+        height: 365px;
+        right: 32px;
+      }
+
+      .contact-title {
+        font-size: 52px;
+        line-height: 56px;
+      }
+
+      .contact-map {
+        flex: 0 0 460px;
+        width: 460px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .header-card {
+        flex-wrap: wrap;
+      }
+
+      .contact-card {
+        flex-direction: column;
+      }
+
+      .contact-map {
+        flex: none;
+        width: 100%;
+        height: 360px;
+      }
+    }
+
+    /* Responsive: Mobile <= 700px */
+    @media (max-width: 700px) {
+      .header-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .header-left {
+        display: contents;
+      }
+
+      .header-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 28px;
+        line-height: 32px;
+        letter-spacing: -1.1px;
+      }
+
+      .logo-wheat {
+        width: 14px;
+        height: 14px;
+        transform: translateY(-6px);
+      }
+
+      .header-phone {
+        font-size: 17px;
+        line-height: 22px;
+      }
+
+      .header-telegram {
+        display: none;
+      }
+
+      .header-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .nav-link {
+        font-size: 14px;
+        line-height: 20px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .header-right {
+        order: 1;
+        justify-content: flex-end;
+      }
+
+      /* Mobile header row layout */
+      .header-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "logo phone"
+          "nav nav";
+        align-items: center;
+      }
+
+      .header-card .logo {
+        grid-area: logo;
+      }
+
+      .header-right {
+        grid-area: phone;
+      }
+
+      .header-nav {
+        grid-area: nav;
+      }
+
+      /* Hero */
+      .hero-card {
+        padding: 28px 20px 0;
+        min-height: auto;
+      }
+
+      .hero-title {
+        font-size: 62px;
+        line-height: 64px;
+        letter-spacing: -1.24px;
+      }
+
+      .hero-line-mask--indent {
+        padding-left: 10px;
+      }
+
+      .hero-offer {
+        margin-top: 20px;
+        font-size: 22px;
+        line-height: 29px;
+      }
+
+      .hero-actions {
+        margin-top: 24px;
+        gap: 10px;
+      }
+
+      .btn {
+        font-size: 13px;
+        line-height: 18px;
+        padding: 14px 18px;
+        border-radius: 12px;
+        min-height: 44px;
+      }
+
+      .hero-mascot {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 230px;
+        height: 260px;
+        margin: 24px auto 0;
+      }
+
+      /* Collage */
+      .collage-strip {
+        height: auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 12px;
+      }
+
+      .collage-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .collage-track {
+        transform: none !important;
+        gap: 12px;
+        width: max-content;
+      }
+
+      .collage-item {
+        width: 180px;
+        height: 180px;
+        flex: 0 0 180px;
+      }
+
+      /* Menu */
+      .menu-section {
+        flex-direction: column;
+        min-height: auto;
+      }
+
+      .menu-tabs-col {
+        flex: none;
+        padding: 16px;
+      }
+
+      .menu-tabs-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .menu-tab-indicator {
+        display: none;
+      }
+
+      .menu-tab {
+        width: auto;
+        font-size: 12px;
+        line-height: 16px;
+        padding: 10px 14px;
+        min-height: 44px;
+        background-color: transparent;
+      }
+
+      .menu-tab.is-active {
+        background-color: var(--bg-yellow);
+      }
+
+      .menu-catalog-card {
+        padding: 24px 18px;
+      }
+
+      .catalog-item-info {
+        flex: 0 0 55%;
+      }
+
+      .catalog-item-name,
+      .catalog-item-note,
+      .catalog-item-price {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      /* Reviews */
+      .reviews-card {
+        padding: 24px 18px;
+      }
+
+      .reviews-title-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .reviews-title {
+        font-size: 48px;
+        line-height: 50px;
+        letter-spacing: -0.96px;
+      }
+
+      .reviews-prompt {
+        font-size: 20px;
+        line-height: 26px;
+      }
+
+      .reviews-count {
+        display: none;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .review-item {
+        min-height: auto;
+        padding: 22px;
+      }
+
+      .review-author,
+      .review-text {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      /* Gallery */
+      .gallery-strip {
+        height: auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 12px;
+      }
+
+      .gallery-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .gallery-track {
+        justify-content: flex-start;
+        width: max-content;
+      }
+
+      .gallery-item {
+        flex: 0 0 210px;
+        width: 210px;
+        height: 250px;
+      }
+
+      /* Contact */
+      .contact-card {
+        padding: 28px 20px;
+        gap: 24px;
+      }
+
+      .contact-title {
+        font-size: 42px;
+        line-height: 46px;
+        letter-spacing: -0.84px;
+      }
+
+      .contact-row {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      .call-pill {
+        padding: 28px 20px;
+      }
+
+      .contact-map {
+        height: 280px;
+      }
+
+      /* Footer */
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 150ms !important;
+      }
+
+      .hero-line,
+      .hero-offer,
+      .hero-actions,
+      .hero-mascot,
+      .collage-item img,
+      .catalog-item-price,
+      .review-item,
+      .gallery-item img {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-stack">
+    <!-- Header Card -->
+    <header class="card header-card">
+      <div class="header-left">
+        <a href="#" class="logo" aria-label="Хлебushko">
+          <span>Хлеб</span>
+          <svg class="logo-wheat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="22" x2="12" y2="4"/>
+            <path d="M12 16c-3 0-5-2-5-5 3 0 5 2 5 5z"/>
+            <path d="M12 16c3 0 5-2 5-5-3 0-5 2-5 5z"/>
+            <path d="M12 10c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4z"/>
+            <path d="M12 10c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z"/>
+          </svg>
+          <span>ushko</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#reviews" class="nav-link">Reviews</a>
+          <a href="#photos" class="nav-link">Photos</a>
+          <a href="#contacts" class="nav-link">Contacts</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a href="tel:88007707118" class="header-phone">8 800 770 71 18</a>
+        <a href="#contacts" class="header-telegram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Card -->
+    <section class="card hero-card" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <h1 id="hero-heading" class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line">Свежей</span></span>
+          <span class="hero-line-mask hero-line-mask--indent"><span class="hero-line hero-line--2">выпечки</span></span>
+        </h1>
+        <p class="hero-offer">У нас в Хлебushko<br>Пекарня в Коломне</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">
+            <span>What we bake</span>
+            <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </a>
+          <a href="#menu" class="btn btn-outline">
+            <span>Show menu</span>
+            <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <img
+        src="https://picsum.photos/seed/bakery-bun-mascot/390/445"
+        alt="cutout: sculpted glossy golden-brown bun character with upright ears, round eyes, broad smile and raised stubby arms"
+        class="hero-mascot"
+        width="390"
+        height="445"
+        data-img="1"
+      >
+    </section>
+
+    <!-- Collage Strip -->
+    <section class="full-bleed collage-strip" aria-label="Fresh bakery highlights">
+      <div class="collage-track" id="collage-track">
+        <div class="collage-item">
+          <img src="https://picsum.photos/seed/bakery-toasted-sandwich/277/230" alt="Sliced toasted sandwich with golden crust and pale filling" width="277" height="230" data-img="2">
+        </div>
+        <div class="collage-item">
+          <img src="https://picsum.photos/seed/bakery-croissants-tray/277/230" alt="Overhead croissants, chocolate roll and ring bun in white paper-lined trays" width="277" height="230" data-img="2">
+        </div>
+        <div class="collage-item">
+          <img src="https://picsum.photos/seed/bakery-layered-sweet/277/230" alt="Pale layered sweet drizzled with cream on a white plate beside red berry garnish" width="277" height="230" data-img="2">
+        </div>
+        <div class="collage-item">
+          <img src="https://picsum.photos/seed/bakery-chocolate-dessert/277/230" alt="Tall chocolate-drizzled dessert on a bright yellow plate with a fork" width="277" height="230" data-img="2">
+        </div>
+        <div class="collage-item">
+          <img src="https://picsum.photos/seed/bakery-seeded-buns/277/230" alt="Close-up of golden baked goods studded with seeds" width="277" height="230" data-img="2">
+        </div>
+        <div class="collage-item">
+          <img src="https://picsum.photos/seed/bakery-cocoa-pastry/277/230" alt="Pale creamy pastry dusted with cocoa on a yellow plate" width="277" height="230" data-img="2">
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section" aria-label="Bakery catalog">
+      <aside class="menu-tabs-col" aria-label="Menu categories">
+        <div class="menu-tabs-list" id="menu-tabs-list" role="tablist">
+          <div class="menu-tab-indicator" id="menu-tab-indicator" aria-hidden="true"></div>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="0">Bread</button>
+          <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" data-tab="1">Sweets</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="2">Drinks</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="3">Sandwiches</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="4">Cakes</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="5">Pizza</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="6">Savory pastries</button>
+        </div>
+      </aside>
+
+      <div class="menu-catalog-card">
+        <p class="section-label">
+          <span class="label-dot" aria-hidden="true"></span>
+          <span>What we do</span>
+        </p>
+        <h2 class="section-label catalog-sublabel">
+          <span class="label-dot" aria-hidden="true"></span>
+          <span>Catalog</span>
+        </h2>
+
+        <div class="catalog-list" id="catalog-list">
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Croissant with cheese</div>
+              <div class="catalog-item-note">with cheese</div>
+            </div>
+            <div class="catalog-item-price">from 150 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Sausage croissant</div>
+              <div class="catalog-item-note">with sausage</div>
+            </div>
+            <div class="catalog-item-price">from 150 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Cheesecake</div>
+              <div class="catalog-item-note">with apple filling</div>
+            </div>
+            <div class="catalog-item-price">from 180 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Cheese bagel</div>
+              <div class="catalog-item-note">with cheese</div>
+            </div>
+            <div class="catalog-item-price">from 120 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Coffee with cheese</div>
+              <div class="catalog-item-note">sweet</div>
+            </div>
+            <div class="catalog-item-price">from 100 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Coffee with jam</div>
+              <div class="catalog-item-note">with strawberry jam</div>
+            </div>
+            <div class="catalog-item-price">from 120 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Apple strudel</div>
+              <div class="catalog-item-note">warm</div>
+            </div>
+            <div class="catalog-item-price">from 160 rubles</div>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-item-info">
+              <div class="catalog-item-name">Cinnamon bun</div>
+              <div class="catalog-item-note">with cream cheese</div>
+            </div>
+            <div class="catalog-item-price">from 140 rubles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="card reviews-card" aria-labelledby="reviews-heading">
+      <div class="reviews-header">
+        <div class="reviews-title-wrap">
+          <svg class="reviews-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <h2 id="reviews-heading" class="reviews-title">Reviews</h2>
+        </div>
+
+        <div class="reviews-rating">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>4.2</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="reviews-subheader">
+        <p class="reviews-prompt">Share a few words about us</p>
+        <div class="reviews-count">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>7</span>
+        </div>
+      </div>
+
+      <div class="reviews-grid" id="reviews-grid">
+        <article class="review-item">
+          <h3 class="review-author">Traveler</h3>
+          <p class="review-text">The best bakery in town! The bread is always fresh and delicious. A must-try cheesecake and croissants. We also love the cozy atmosphere and kind staff. Highly recommend!</p>
+        </article>
+
+        <article class="review-item">
+          <h3 class="review-author">Sweet Tooth</h3>
+          <p class="review-text">Amazing pastries and delicious coffee. We always come here for breakfast. The pastries are fresh and delicious.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Full-width Gallery Strip -->
+    <section id="photos" class="full-bleed gallery-strip" aria-label="Bakery interior and food photos">
+      <div class="gallery-track">
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/bakery-shop-counter/620/528" alt="Smiling woman in a black cap, white apron and brown vest behind a wooden bakery counter lined with packaged breads" width="620" height="528" data-img="3">
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/bakery-gourmet-sandwich/620/528" alt="Close overhead view of a generous sandwich with cured meat, melted cheese, tomato, cucumber and herbs on a white plate" width="620" height="528" data-img="3">
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/bakery-chocolate-cake/620/528" alt="Tall iced chocolate cake slice with a berry on top on a yellow plate inside the bakery" width="620" height="528" data-img="3">
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Card -->
+    <section id="contacts" class="card contact-card" aria-labelledby="contact-heading">
+      <div class="contact-info">
+        <div class="logo" aria-label="Хлебushko">
+          <span>Хлеб</span>
+          <svg class="logo-wheat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="22" x2="12" y2="4"/>
+            <path d="M12 16c-3 0-5-2-5-5 3 0 5 2 5 5z"/>
+            <path d="M12 16c3 0 5-2 5-5-3 0-5 2-5 5z"/>
+            <path d="M12 10c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4z"/>
+            <path d="M12 10c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z"/>
+          </svg>
+          <span>ushko</span>
+        </div>
+
+        <h2 id="contact-heading" class="contact-title">Bakery in Kolomna</h2>
+
+        <p class="contact-address-short">Moscow Region, Kolomna,<br>Oktyabrskoy Revolyutsii Street, 362s1</p>
+
+        <ul class="contact-details">
+          <li class="contact-row">
+            <span class="contact-icon-col">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span>Moscow Region, Kolomna, Oktyabrskoy Revolyutsii Street, 362s1</span>
+          </li>
+
+          <li class="contact-row">
+            <span class="contact-icon-col">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </span>
+            <span>4.2 on Yandex Maps</span>
+          </li>
+
+          <li class="contact-row">
+            <span class="contact-icon-col">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span>Open, until 20:00</span>
+          </li>
+
+          <li class="contact-row">
+            <span class="contact-icon-col">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <a href="tel:88007707118">8 800 770 71 18</a>
+          </li>
+        </ul>
+
+        <a href="tel:88007707118" class="call-pill">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Call</span>
+        </a>
+      </div>
+
+      <div class="contact-map" role="img" aria-label="Greyscale street map of Kolomna showing Oktyabrskoy Revolyutsii Street 362s1">
+        <svg viewBox="0 0 664 496" xmlns="http://www.w3.org/2000/svg">
+          <rect width="664" height="496" fill="#efefef"/>
+
+          <!-- Building blocks -->
+          <g fill="#e2e2e2">
+            <rect x="34" y="210" width="46" height="28" rx="3"/>
+            <rect x="92" y="210" width="38" height="28" rx="3"/>
+            <rect x="40" y="256" width="54" height="36" rx="3"/>
+            <rect x="108" y="256" width="42" height="24" rx="3"/>
+            <rect x="220" y="138" width="56" height="32" rx="3"/>
+            <rect x="292" y="138" width="48" height="32" rx="3"/>
+            <rect x="224" y="190" width="44" height="42" rx="3"/>
+            <rect x="282" y="194" width="60" height="34" rx="3"/>
+            <rect x="378" y="150" width="52" height="38" rx="3"/>
+            <rect x="446" y="150" width="62" height="34" rx="3"/>
+            <rect x="380" y="206" width="40" height="26" rx="3"/>
+            <rect x="434" y="206" width="58" height="26" rx="3"/>
+            <rect x="224" y="302" width="66" height="36" rx="3"/>
+            <rect x="306" y="302" width="48" height="46" rx="3"/>
+            <rect x="382" y="306" width="56" height="34" rx="3"/>
+            <rect x="454" y="310" width="46" height="40" rx="3"/>
+            <rect x="230" y="366" width="54" height="32" rx="3"/>
+            <rect x="302" y="370" width="64" height="30" rx="3"/>
+            <rect x="526" y="218" width="48" height="36" rx="3"/>
+            <rect x="556" y="312" width="54" height="38" rx="3"/>
+          </g>
+
+          <!-- River Klyazma -->
+          <path d="M -20 148 C 60 112, 130 78, 224 38 C 266 20, 310 2, 354 -14" fill="none" stroke="#d4d4d4" stroke-width="34" stroke-linecap="round"/>
+
+          <!-- Minor roads -->
+          <g fill="none" stroke="#e8e8e8" stroke-width="8" stroke-linecap="round">
+            <line x1="0" y1="186" x2="664" y2="186"/>
+            <line x1="0" y1="354" x2="664" y2="354"/>
+            <line x1="364" y1="0" x2="364" y2="496"/>
+            <line x1="518" y1="100" x2="518" y2="496"/>
+          </g>
+          <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+            <line x1="0" y1="186" x2="664" y2="186"/>
+            <line x1="0" y1="354" x2="664" y2="354"/>
+            <line x1="364" y1="0" x2="364" y2="496"/>
+            <line x1="518" y1="100" x2="518" y2="496"/>
+          </g>
+
+          <!-- Major roads -->
+          <g fill="none" stroke="#e3e3e3" stroke-width="18" stroke-linecap="round">
+            <line x1="184" y1="0" x2="184" y2="496"/>
+            <line x1="0" y1="274" x2="664" y2="274"/>
+            <line x1="452" y1="0" x2="646" y2="496"/>
+          </g>
+          <g fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round">
+            <line x1="184" y1="0" x2="184" y2="496"/>
+            <line x1="0" y1="274" x2="664" y2="274"/>
+            <line x1="452" y1="0" x2="646" y2="496"/>
+          </g>
+
+          <!-- Labels -->
+          <text x="86" y="108" fill="#a6b8c2" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" transform="rotate(-24 86 108)">Клязьма</text>
+          <text x="36" y="54" fill="#666666" font-family="DM Sans, sans-serif" font-size="13">Яковлевский р-н</text>
+          <text x="64" y="168" fill="#666666" font-family="DM Sans, sans-serif" font-size="13">Раменский р-н</text>
+
+          <text x="174" y="420" fill="#999999" font-family="DM Sans, sans-serif" font-size="12" transform="rotate(-90 174 420)">Московское ш.</text>
+          <text x="236" y="268" fill="#666666" font-family="DM Sans, sans-serif" font-size="12">ул. Октябрьской революции</text>
+          <text x="530" y="218" fill="#999999" font-family="DM Sans, sans-serif" font-size="12" transform="rotate(68 530 218)">ул. Гагарина</text>
+
+          <!-- Location dot -->
+          <circle cx="408" cy="274" r="10" fill="#555555" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© 2025</span>
+      <div class="footer-links">
+        <a href="#contacts">Terms of use</a>
+        <a href="#contacts">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        document.documentElement.classList.add('js-ready');
+      }
+
+      // Menu tab sliding indicator
+      try {
+        const tabsList = document.getElementById('menu-tabs-list');
+        const indicator = document.getElementById('menu-tab-indicator');
+        const tabs = tabsList ? Array.from(tabsList.querySelectorAll('.menu-tab')) : [];
+        let activeTab = tabs.find(t => t.classList.contains('is-active')) || tabs[0];
+
+        function positionIndicator(target) {
+          if (!indicator || !target) return;
+          indicator.style.transform = 'translateY(' + target.offsetTop + 'px)';
+          indicator.style.height = target.offsetHeight + 'px';
+        }
+
+        if (activeTab) {
+          positionIndicator(activeTab);
+        }
+
+        tabs.forEach(tab => {
+          tab.addEventListener('mouseenter', () => positionIndicator(tab));
+          tab.addEventListener('focus', () => positionIndicator(tab));
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+            activeTab = tab;
+            positionIndicator(tab);
+          });
+        });
+
+        if (tabsList) {
+          tabsList.addEventListener('mouseleave', () => positionIndicator(activeTab));
+        }
+
+        window.addEventListener('resize', () => positionIndicator(activeTab));
+      } catch (e) {}
+
+      // Scroll-driven collage shift and section reveals
+      if (!reducedMotion) {
+        try {
+          const revealTargets = [
+            document.getElementById('catalog-list'),
+            document.getElementById('reviews-grid'),
+            document.getElementById('photos')
+          ].filter(Boolean);
+
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.15 });
+
+            revealTargets.forEach(el => observer.observe(el));
+          } else {
+            revealTargets.forEach(el => el.classList.add('is-visible'));
+          }
+
+          // Collage horizontal scroll-linked parallax (~40px left)
+          const collageStrip = document.querySelector('.collage-strip');
+          const collageTrack = document.getElementById('collage-track');
+          if (collageStrip && collageTrack) {
+            let ticking = false;
+            function updateCollage() {
+              ticking = false;
+              if (window.innerWidth <= 700) return;
+              const rect = collageStrip.getBoundingClientRect();
+              const vh = window.innerHeight || 800;
+              const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+              const shift = -216 - progress * 40;
+              collageTrack.style.transform = 'translateX(' + shift.toFixed(2) + 'px)';
+            }
+
+            window.addEventListener('scroll', () => {
+              if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateCollage);
+              }
+            }, { passive: true });
+            updateCollage();
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

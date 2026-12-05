@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be to Be Motors — Автосервис, автотехцентр, шиномонтаж в Коломне</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Roboto+Condensed:wght@900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #18181b;
+      --bg-card: #28282b;
+      --bg-map: #242426;
+      --ink-bright: #f5f5f5;
+      --ink-white: #ffffff;
+      --ink-body: #aaaaaa;
+      --ink-dim: #999999;
+      --ink-muted: #888888;
+      --ink-wordmark: #333333;
+      --orange-btn: #ea580c;
+      --orange-btn-bottom: #dd4f09;
+      --orange-btn-bright: #ff7a26;
+      --orange-emblem: #eb580c;
+      --orange-bar: #e55a12;
+      --orange-icon: #bd672e;
+      --orange-star: #b26930;
+      --rule-hero: #202023;
+      --rule-reviews: #222222;
+      --border-review: #555555;
+      --dot-inactive: #3a3a3d;
+      --map-line: #666666;
+      --photo-workshop-bg: #2b2b2c;
+      --photo-gallery-bg: #272729;
+      --gutter: 32px;
+      --font-display: 'Roboto Condensed', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+      --font-emblem: 'Arimo', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px var(--gutter);
+      gap: 28px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--orange-emblem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: emblemLightUp 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .header-emblem span {
+      font-family: var(--font-emblem);
+      font-weight: 700;
+      font-size: 27px;
+      line-height: 1;
+      letter-spacing: -2.2px;
+      color: var(--ink-white);
+      transform: translateX(-1px);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-bright);
+    }
+
+    .nav-link::after,
+    .phone-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--orange-btn);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .phone-link:hover::after,
+    .phone-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .phone-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-white);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone-link::after {
+      bottom: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px var(--gutter) 50px;
+    }
+
+    .hero-emblem {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-body);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 50px;
+      animation: heroGhostFade 900ms ease 300ms both;
+    }
+
+    .hero-emblem span {
+      font-family: var(--font-emblem);
+      font-weight: 700;
+      font-size: 140px;
+      line-height: 1;
+      letter-spacing: -11px;
+      color: var(--ink-body);
+      transform: translateX(-4px);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 150px;
+      line-height: 138px;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+      margin-bottom: 50px;
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-line--first {
+      animation: headlineReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    }
+
+    .hero-line--second {
+      color: var(--ink-dim);
+      padding-left: 80px;
+      animation: headlineReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+    }
+
+    .hero-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-hero);
+      margin-bottom: 50px;
+    }
+
+    .hero-pitch {
+      max-width: 330px;
+      animation: fadeOnly 400ms ease 700ms both;
+    }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--ink-body);
+    }
+
+    .hero-pitch .kicker {
+      margin-bottom: 20px;
+    }
+
+    .hero-pitch p {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-body);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Orange buttons */
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--orange-btn) 0%, var(--orange-btn-bottom) 100%);
+      color: var(--ink-white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+
+    .btn-orange--hero {
+      height: 42px;
+      padding: 13px 20px;
+      background: linear-gradient(180deg, var(--orange-btn-bright) 0%, var(--orange-btn) 55%, var(--orange-btn-bottom) 100%);
+    }
+
+    .btn-orange--call {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      background: linear-gradient(180deg, var(--orange-btn-bright) 0%, var(--orange-btn) 55%, var(--orange-btn-bottom) 100%);
+    }
+
+    .btn-orange:hover,
+    .btn-orange:focus-visible {
+      background: linear-gradient(180deg, var(--orange-btn-bright) 0%, var(--orange-btn) 100%);
+      outline: none;
+    }
+
+    .btn-orange:active {
+      transform: translateY(1px);
+    }
+
+    .btn-orange--call svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--ink-white);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 46px;
+      line-height: 46px;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+    }
+
+    .section-head {
+      padding: 0 var(--gutter);
+      margin-bottom: 52px;
+    }
+
+    .section-head .kicker {
+      margin-top: 18px;
+    }
+
+    /* Services Rail */
+    .services-section {
+      padding: 50px 0;
+      overflow: hidden;
+    }
+
+    .services-rail {
+      display: flex;
+      gap: 32px;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+      width: max-content;
+    }
+
+    .service-card {
+      width: 310px;
+      min-height: 334px;
+      background-color: var(--bg-card);
+      border-radius: 5px;
+      padding: 24px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card .icon-wrap {
+      width: 30px;
+      height: 30px;
+      color: var(--orange-icon);
+      margin-bottom: 20px;
+      transition: color 180ms ease;
+    }
+
+    .service-card .icon-wrap svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .service-bar {
+      width: 100%;
+      height: 5px;
+      background-color: var(--orange-bar);
+      margin-bottom: 18px;
+      transform-origin: left center;
+      transition: height 180ms ease;
+    }
+
+    .service-card:hover .service-bar {
+      height: 7px;
+    }
+
+    .service-card:hover .icon-wrap {
+      color: var(--orange-btn);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 22px;
+      letter-spacing: -0.3px;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    /* Workshop Photograph */
+    .workshop-band {
+      width: 100%;
+      height: 547px;
+      background-color: var(--photo-workshop-bg);
+      overflow: hidden;
+    }
+
+    .workshop-band img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      will-change: transform;
+    }
+
+    /* Catalog */
+    .catalog-section {
+      padding: 50px var(--gutter);
+    }
+
+    .catalog-section .section-head {
+      padding: 0;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 28px;
+      row-gap: 48px;
+    }
+
+    .catalog-item .icon-wrap {
+      width: 30px;
+      height: 30px;
+      color: var(--orange-icon);
+      margin-bottom: 12px;
+    }
+
+    .catalog-item .icon-wrap svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .catalog-item .card-title {
+      margin-bottom: 5px;
+    }
+
+    .catalog-item p {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+
+    /* Reviews Rail */
+    .reviews-section {
+      border-top: 1px solid var(--rule-reviews);
+      padding: 50px 0;
+      overflow: hidden;
+    }
+
+    .reviews-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      margin-bottom: 52px;
+      gap: 20px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-bright);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--orange-star);
+    }
+
+    .stars svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    .reviews-viewport {
+      overflow: hidden;
+      padding-left: var(--gutter);
+    }
+
+    .reviews-rail {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .review-card {
+      width: 410px;
+      min-height: 262px;
+      border: 1px solid var(--border-review);
+      border-radius: 5px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .review-card .stars {
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .review-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .review-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 36px var(--gutter) 0;
+    }
+
+    .review-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 0;
+      background-color: var(--dot-inactive);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 180ms ease;
+    }
+
+    .review-dot.is-active {
+      background-color: var(--orange-btn);
+    }
+
+    /* Gallery */
+    .gallery-band {
+      width: 100%;
+      height: 734px;
+      background-color: var(--photo-gallery-bg);
+      overflow: hidden;
+    }
+
+    .gallery-band img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Contacts */
+    .contacts-section {
+      padding: 50px var(--gutter) 100px;
+    }
+
+    .contacts-section .section-title {
+      margin-bottom: 50px;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-address {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-bright);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 38px;
+    }
+
+    .contact-buttons svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-body);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-phones {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Dark Map Panel */
+    .map-panel {
+      position: relative;
+      height: 360px;
+      background-color: var(--bg-map);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .map-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-label {
+      position: absolute;
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .map-label--city {
+      top: 34px;
+      left: 38px;
+    }
+
+    .map-label--district {
+      top: 96px;
+      left: 92px;
+    }
+
+    .map-label--street {
+      right: 52px;
+      bottom: 62px;
+      color: var(--ink-bright);
+    }
+
+    .map-pin {
+      position: absolute;
+      right: 98px;
+      bottom: 84px;
+      width: 30px;
+      height: 38px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 55px var(--gutter) 25px;
+      overflow: hidden;
+    }
+
+    .footer-wordmark-wrap {
+      position: relative;
+      margin-bottom: 50px;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 260px;
+      line-height: 0.88;
+      letter-spacing: -9px;
+      color: var(--ink-wordmark);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .footer-emblem {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-wordmark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .footer-emblem span {
+      font-family: var(--font-emblem);
+      font-weight: 700;
+      font-size: 164px;
+      line-height: 1;
+      letter-spacing: -13px;
+      color: var(--ink-wordmark);
+      transform: translateX(-5px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-bright);
+    }
+
+    .footer-legal {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll Reveal States (applied via JS only when supported) */
+    .js-ready .reveal-rail {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+
+    .js-ready .reveal-rail.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .reveal-bar {
+      transform: scaleX(0);
+    }
+
+    .js-ready .reveal-rail.is-visible .reveal-bar {
+      transform: scaleX(1);
+      transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, height 180ms ease;
+    }
+
+    .js-ready .catalog-icon-reveal {
+      opacity: 0.25;
+      transition: opacity 300ms ease;
+    }
+
+    .js-ready .catalog-icon-reveal.is-visible {
+      opacity: 1;
+    }
+
+    .js-ready .footer-emblem {
+      opacity: 0;
+      transition: opacity 800ms ease;
+    }
+
+    .js-ready .footer-emblem.is-visible {
+      opacity: 1;
+    }
+
+    /* Keyframes */
+    @keyframes emblemLightUp {
+      from {
+        transform: scale(0.9);
+        filter: brightness(0.45);
+      }
+      to {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes headlineReveal {
+      from {
+        transform: translateY(105%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroGhostFade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeOnly {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Media Queries */
+    @media (max-width: 1100px) {
+      .hero-title {
+        font-size: 112px;
+        line-height: 104px;
+      }
+      .footer-wordmark {
+        font-size: 190px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-title {
+        font-size: 84px;
+        line-height: 80px;
+      }
+      .hero-line--second {
+        padding-left: 40px;
+      }
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      html {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      .site-header {
+        flex-wrap: wrap;
+        row-gap: 16px;
+      }
+
+      .header-left {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      .header-nav {
+        width: 100%;
+        margin-top: 20px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        min-height: 44px;
+      }
+
+      .phone-link {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .hero-emblem {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 32px;
+      }
+
+      .hero-emblem span {
+        font-size: 70px;
+        letter-spacing: -5.5px;
+      }
+
+      .hero-title {
+        font-size: 51px;
+        line-height: 50px;
+        letter-spacing: -1px;
+        margin-bottom: 32px;
+      }
+
+      .hero-line--second {
+        padding-left: 0;
+      }
+
+      .hero-rule {
+        display: none;
+      }
+
+      .hero-pitch {
+        max-width: 100%;
+      }
+
+      .hero-pitch p,
+      .service-card p,
+      .catalog-item p {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      .btn-orange {
+        min-height: 44px;
+      }
+
+      .btn-orange--call {
+        width: 44px;
+        height: 44px;
+      }
+
+      .section-title {
+        font-size: 34px;
+        line-height: 36px;
+      }
+
+      .services-rail {
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+      }
+
+      .service-card {
+        width: 100%;
+        min-height: auto;
+      }
+
+      .workshop-band {
+        height: 250px;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 32px;
+      }
+
+      .reviews-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .reviews-viewport {
+        padding-right: var(--gutter);
+      }
+
+      .reviews-rail {
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+        transform: none !important;
+      }
+
+      .review-card {
+        width: 100%;
+        min-height: 220px;
+      }
+
+      .review-dots {
+        display: none;
+      }
+
+      .gallery-band {
+        height: 360px;
+      }
+
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-panel {
+        height: 280px;
+      }
+
+      .footer-wordmark {
+        font-size: 60px;
+        letter-spacing: -2px;
+      }
+
+      .footer-emblem {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .btn-orange {
+        transition: background 150ms ease !important;
+      }
+      .js-ready .reveal-rail,
+      .js-ready .reveal-bar,
+      .js-ready .catalog-icon-reveal,
+      .js-ready .footer-emblem {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .workshop-band img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="#top" class="header-emblem" aria-label="Be to Be Motors">
+        <span>b2b</span>
+      </a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#about" class="nav-link">О нас</a>
+        <a href="#catalog" class="nav-link">Каталог</a>
+        <a href="#reviews" class="nav-link">Отзывы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+    </div>
+    <a href="tel:+79057875707" class="phone-link">+7 905 787 57 07</a>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-emblem" aria-hidden="true">
+        <span>b2b</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-line-wrap"><span class="hero-line hero-line--first">АВТОСЕРВИС, АВТОТЕХЦЕНТР,</span></span>
+        <span class="hero-line-wrap"><span class="hero-line hero-line--second">ШИНОМОНТАЖ</span></span>
+      </h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <div class="hero-pitch">
+        <div class="kicker">BE TO BE MOTORS • КОЛОМНА</div>
+        <p>Официальный автосервис, автотехцентр и шиномонтаж в Коломне. Базовое сервисное обслуживание, балансировка, хранение шин, доставка, оплата картой и Wi-fi.</p>
+        <div class="hero-actions">
+          <a href="#contacts" class="btn-orange btn-orange--hero">Как доехать</a>
+          <a href="tel:+79057875707" class="btn-orange btn-orange--call" aria-label="Позвонить +7 905 787 57 07">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Rail -->
+    <section id="about" class="services-section">
+      <div class="section-head">
+        <h2 class="section-title">О НАС</h2>
+        <div class="kicker">ЧТО МЫ ПРЕДЛАГАЕМ</div>
+      </div>
+      <div class="services-rail">
+        <article class="service-card reveal-rail">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 17h14v-5l-2-5H7l-2 5v5z"/>
+              <circle cx="7.5" cy="17" r="1.5"/>
+              <circle cx="16.5" cy="17" r="1.5"/>
+              <line x1="6" y1="12" x2="18" y2="12"/>
+            </svg>
+          </div>
+          <div class="service-bar reveal-bar"></div>
+          <h3 class="card-title">ОФИЦИАЛЬНЫЙ АВТОСЕРВИС</h3>
+          <p>Базовое сервисное обслуживание автомобилей в Коломне на Заставной улице, 26.</p>
+        </article>
+
+        <article class="service-card reveal-rail">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="3" x2="12" y2="8"/>
+              <line x1="12" y1="16" x2="12" y2="21"/>
+              <line x1="3" y1="12" x2="8" y2="12"/>
+              <line x1="16" y1="12" x2="21" y2="12"/>
+            </svg>
+          </div>
+          <div class="service-bar reveal-bar"></div>
+          <h3 class="card-title">ШИНОМОНТАЖ</h3>
+          <p>Шиномонтаж, балансировка колес и сезонное хранение шин.</p>
+        </article>
+
+        <article class="service-card reveal-rail">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="2"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <line x1="7" y1="14" x2="11" y2="14"/>
+            </svg>
+          </div>
+          <div class="service-bar reveal-bar"></div>
+          <h3 class="card-title">СЕРВИС И УДОБСТВО</h3>
+          <p>Оплата картой, Wi-fi для клиентов и доставка.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Workshop Photograph -->
+    <div class="workshop-band">
+      <img src="https://picsum.photos/seed/be-to-be-workshop/1440/547" alt="Механик в темной футболке работает над открытым моторным отсеком серебристого автомобиля в темном автосервисе" data-img="1" width="1440" height="547">
+    </div>
+
+    <!-- Catalog -->
+    <section id="catalog" class="catalog-section">
+      <div class="section-head">
+        <h2 class="section-title">КАТАЛОГ</h2>
+        <div class="kicker">НАПРАВЛЕНИЯ И ВОЗМОЖНОСТИ</div>
+      </div>
+      <div class="catalog-grid">
+        <article class="catalog-item">
+          <div class="icon-wrap catalog-icon-reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="3.5"/>
+              <line x1="12" y1="3" x2="12" y2="8.5"/>
+              <line x1="12" y1="15.5" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 class="card-title">ШИНОМОНТАЖ</h3>
+          <p>Профессиональный шиномонтаж в автотехцентре Be to Be Motors.</p>
+        </article>
+
+        <article class="catalog-item">
+          <div class="icon-wrap catalog-icon-reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"/>
+              <line x1="12" y1="12" x2="16" y2="8"/>
+              <circle cx="12" cy="12" r="1.5"/>
+              <line x1="6" y1="12" x2="8" y2="12"/>
+              <line x1="16" y1="12" x2="18" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="card-title">БАЛАНСИРОВКА</h3>
+          <p>Балансировка колес при сезонной и плановой замене резины.</p>
+        </article>
+
+        <article class="catalog-item">
+          <div class="icon-wrap catalog-icon-reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="5" rx="1"/>
+              <rect x="4" y="10" width="16" height="5" rx="1"/>
+              <rect x="4" y="16" width="16" height="4" rx="1"/>
+            </svg>
+          </div>
+          <h3 class="card-title">ХРАНЕНИЕ ШИН</h3>
+          <p>Услуга хранения шин в автосервисе.</p>
+        </article>
+
+        <article class="catalog-item">
+          <div class="icon-wrap catalog-icon-reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.2-2.2 1.4-3z"/>
+            </svg>
+          </div>
+          <h3 class="card-title">БАЗОВОЕ СЕРВИСНОЕ ОБСЛУЖИВАНИЕ</h3>
+          <p>Официальный автосервис и автотехцентр.</p>
+        </article>
+
+        <article class="catalog-item">
+          <div class="icon-wrap catalog-icon-reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="7" width="13" height="10" rx="1"/>
+              <path d="M16 10h3l2 3v4h-5v-7z"/>
+              <circle cx="7.5" cy="18" r="1.5"/>
+              <circle cx="17.5" cy="18" r="1.5"/>
+            </svg>
+          </div>
+          <h3 class="card-title">ДОСТАВКА</h3>
+          <p>Услуга доставки для клиентов автосервиса.</p>
+        </article>
+
+        <article class="catalog-item">
+          <div class="icon-wrap catalog-icon-reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.5a10 10 0 0 1 14 0"/>
+              <path d="M8.5 16a5.5 5.5 0 0 1 7 0"/>
+              <circle cx="12" cy="19" r="1"/>
+            </svg>
+          </div>
+          <h3 class="card-title">ОПЛАТА КАРТОЙ И WI-FI</h3>
+          <p>Безналичная оплата картой и доступ к Wi-fi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reviews Rail -->
+    <section id="reviews" class="reviews-section">
+      <div class="reviews-head">
+        <h2 class="section-title">ОТЗЫВЫ</h2>
+        <div class="rating-badge" aria-label="Рейтинг 4.9 на Яндекс Картах, 82 отзыва">
+          <span>4.9 на Яндекс Картах • 82 отзыва</span>
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="reviews-viewport">
+        <div class="reviews-rail" id="reviewsRail">
+          <article class="review-card reveal-rail">
+            <div class="stars" aria-label="5 из 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="review-text">Рукастые ребята и отзывчивые.</p>
+            <div class="review-meta">
+              <span>Павел Иванов</span>
+              <span>24 февраля</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal-rail">
+            <div class="stars" aria-label="5 из 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="review-text">У меня была небольшая неисправность, быстро устранили. Приветливые ребята. Все хорошо!</p>
+            <div class="review-meta">
+              <span>Маргарита Быстрова</span>
+              <span>24 сентября</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal-rail">
+            <div class="stars" aria-label="5 из 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="review-text">Отличная детейлинг студия , ребята профессионалы знающие и любящие свое дело. Отдала машину для замены чехлов и химчистку. Все сделали идеально.</p>
+            <div class="review-meta">
+              <span>Елена Текучева</span>
+              <span>15 ноября</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal-rail">
+            <div class="stars" aria-label="5 из 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="review-text">Perfect</p>
+            <div class="review-meta">
+              <span>Алексей</span>
+              <span>22 марта</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="review-dots" role="tablist" aria-label="Страницы отзывов">
+        <button type="button" class="review-dot is-active" data-slide="0" aria-label="Отзывы, страница 1" aria-selected="true"></button>
+        <button type="button" class="review-dot" data-slide="1" aria-label="Отзывы, страница 2" aria-selected="false"></button>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <div class="gallery-band">
+      <img src="https://picsum.photos/seed/be-to-be-tyre-gallery/1440/734" alt="Мастер шиномонтажа держит черную шину рядом с серебристым внедорожником в светлом зале" data-img="2" width="1440" height="734">
+    </div>
+
+    <!-- Contacts -->
+    <section id="contacts" class="contacts-section">
+      <h2 class="section-title">КОНТАКТЫ</h2>
+      <div class="contacts-grid">
+        <div>
+          <p class="contact-address">Московская область, Коломна, Заставная улица, 26</p>
+          <div class="contact-buttons">
+            <a href="https://t.me/+79057875707" target="_blank" rel="noopener noreferrer" class="btn-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z"/>
+                <line x1="10" y1="13" x2="21" y2="3"/>
+              </svg>
+              <span>Написать в Telegram</span>
+            </a>
+            <a href="https://wa.me/79057875707" target="_blank" rel="noopener noreferrer" class="btn-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1.1-3.3A8.5 8.5 0 1 1 20 11.5z"/>
+              </svg>
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+          <div class="contact-label">ТЕЛЕФОН</div>
+          <div class="contact-phones">
+            <a href="tel:+79057875707" class="phone-link">+7 905 787 57 07</a>
+          </div>
+        </div>
+
+        <div class="map-panel" role="img" aria-label="Схема расположения: Московская область, Коломна, Заставная улица, 26">
+          <svg class="map-lines" viewBox="0 0 680 360" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="#666666" stroke-opacity="0.15" stroke-width="1.5">
+              <line x1="0" y1="70" x2="680" y2="145"/>
+              <line x1="0" y1="210" x2="680" y2="180"/>
+              <line x1="110" y1="0" x2="210" y2="360"/>
+              <line x1="360" y1="0" x2="290" y2="360"/>
+              <line x1="540" y1="0" x2="495" y2="360"/>
+              <line x1="0" y1="310" x2="680" y2="265"/>
+            </g>
+          </svg>
+          <span class="map-label map-label--city">Коломна</span>
+          <span class="map-label map-label--district">Московская область</span>
+          <span class="map-label map-label--street">Заставная улица, 26</span>
+          <svg class="map-pin" viewBox="0 0 30 38" aria-hidden="true">
+            <path d="M15 0C6.72 0 0 6.72 0 15c0 10.5 15 23 15 23s15-12.5 15-23C30 6.72 23.28 0 15 0z" fill="#eb580c"/>
+            <circle cx="15" cy="14" r="5" fill="#18181b"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wordmark-wrap">
+      <div class="footer-wordmark" aria-hidden="true">Be to Be Motors</div>
+      <div class="footer-emblem" aria-hidden="true">
+        <span>b2b</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="#contacts">Правовая информация</a>
+        <a href="#contacts">Политика конфиденциальности</a>
+      </div>
+      <div class="footer-legal">
+        Кулешова Кристина Михайловна • ОГРНИП: 311502202500052 • ИНН: 502238300537
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('js-ready');
+
+          var observeGroup = function (selector, staggerMs) {
+            var els = document.querySelectorAll(selector);
+            if (!els.length) return;
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  var idx = Array.prototype.indexOf.call(els, entry.target);
+                  entry.target.style.transitionDelay = (idx * staggerMs) + 'ms';
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.15 });
+            els.forEach(function (el) { io.observe(el); });
+          };
+
+          observeGroup('.services-rail .reveal-rail', 90);
+          observeGroup('.reviews-rail .reveal-rail', 90);
+          observeGroup('.catalog-icon-reveal', 60);
+          observeGroup('.footer-emblem', 0);
+
+          // Workshop photograph subtle scroll settle from 1.04 to 1.00
+          var workshopBand = document.querySelector('.workshop-band');
+          var workshopImg = workshopBand && workshopBand.querySelector('img');
+          if (workshopBand && workshopImg) {
+            var updateWorkshop = function () {
+              var rect = workshopBand.getBoundingClientRect();
+              var vh = window.innerHeight || 800;
+              var progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+              var scale = 1.04 - progress * 0.04;
+              workshopImg.style.transform = 'scale(' + scale.toFixed(4) + ')';
+            };
+            updateWorkshop();
+            window.addEventListener('scroll', updateWorkshop, { passive: true });
+          }
+        }
+
+        // Reviews rail pagination dots
+        var rail = document.getElementById('reviewsRail');
+        var dots = document.querySelectorAll('.review-dot');
+        if (rail && dots.length) {
+          dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+              var slide = Number(dot.getAttribute('data-slide')) || 0;
+              rail.style.transform = slide === 0 ? 'translateX(0)' : 'translateX(-442px)';
+              dots.forEach(function (d) {
+                var active = d === dot;
+                d.classList.toggle('is-active', active);
+                d.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+            });
+          });
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-ready');
+      }
+    })();
+  </script>
+</body>
+</html>

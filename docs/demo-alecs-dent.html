@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alecs-Dent — Городская стоматологическая поликлиника, г. Коломна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-footer: #f3f3f3;
+      --bg-photo: #dddddd;
+      --bg-hero: #d9d9d9;
+      --ink: #222222;
+      --ink-muted: #333333;
+      --ink-black: #000000;
+      --accent: #0E7490;
+      --line: #eeeeee;
+      --review-bg: #126781;
+      --container: 1230px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background-color: var(--bg-page);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Section rule device */
+    .section-rule-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .section-square {
+      width: 14px;
+      height: 14px;
+      background-color: var(--accent);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .section-line {
+      height: 1px;
+      background-color: var(--accent);
+      margin-left: 6px;
+      flex-grow: 1;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-visible .section-line,
+    .section-line.drawn {
+      transform: scaleX(1);
+    }
+
+    .section-heading {
+      margin: 20px 0 0 0;
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.4px;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 400ms ease-out 250ms;
+    }
+
+    .reveal-visible .section-heading {
+      opacity: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 742px;
+      background-color: var(--bg-hero);
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: heroSettle 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0.18) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes heroSettle {
+      from { transform: scale(1.04); }
+      to { transform: scale(1); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 32px 50px 25px;
+    }
+
+    .hero-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-tile {
+      background-color: var(--ink-muted);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 5px 10px;
+      border-radius: 5px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-menu {
+      position: absolute;
+      top: 32px;
+      left: 158px;
+      padding-left: 28px;
+      border-left: 1px solid rgba(255, 255, 255, 0.27);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-menu a {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 27px;
+      color: #ffffff;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 150ms ease;
+      opacity: 0;
+      animation: menuFade 300ms ease-out forwards;
+    }
+
+    .hero-menu a:nth-child(1) { animation-delay: 80ms; color: var(--ink-muted); background: rgba(255,255,255,0.88); padding: 0 10px; border-radius: 4px; }
+    .hero-menu a:nth-child(2) { animation-delay: 130ms; }
+    .hero-menu a:nth-child(3) { animation-delay: 180ms; }
+    .hero-menu a:nth-child(4) { animation-delay: 230ms; }
+    .hero-menu a:nth-child(5) { animation-delay: 280ms; }
+    .hero-menu a:nth-child(6) { animation-delay: 330ms; }
+
+    .hero-menu a:hover {
+      color: var(--ink-muted);
+    }
+
+    @keyframes menuFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-promise-wrap {
+      position: absolute;
+      top: 50%;
+      left: calc(158px + 16.3%);
+      transform: translateY(-50%);
+      max-width: 680px;
+      padding-left: 15px;
+    }
+
+    .hero-promise-rule {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: rgba(255, 255, 255, 0.47);
+      transform-origin: top center;
+      transform: scaleY(0);
+      animation: promiseRule 500ms ease-out 250ms forwards;
+    }
+
+    @keyframes promiseRule {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    .hero-promise-line-wrap {
+      overflow: hidden;
+    }
+
+    .hero-promise-line {
+      margin: 0;
+      font-size: 58px;
+      font-weight: 300;
+      line-height: 66px;
+      letter-spacing: -0.35px;
+      color: #ffffff;
+      transform: translateY(105%);
+      animation: lineUncover 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-promise-line-wrap:nth-child(2) .hero-promise-line {
+      animation-delay: 350ms;
+    }
+
+    .hero-promise-line-wrap:nth-child(3) .hero-promise-line {
+      animation-delay: 470ms;
+    }
+
+    @keyframes lineUncover {
+      from { transform: translateY(105%); }
+      to { transform: translateY(0); }
+    }
+
+    .hero-cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      opacity: 0;
+      animation: menuFade 500ms ease-out 700ms forwards;
+    }
+
+    .btn-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 16px;
+      background-color: var(--ink-black);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 300;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, transform 120ms ease, color 160ms ease;
+    }
+
+    .btn-phone:hover {
+      background-color: var(--ink-muted);
+      color: #ffffff;
+    }
+
+    .btn-phone:active {
+      transform: translateY(1px);
+    }
+
+    .hero-copyright {
+      position: absolute;
+      right: 50px;
+      bottom: 25px;
+      font-size: 13px;
+      font-weight: 300;
+      color: #ffffff;
+    }
+
+    /* SERVICES */
+    .services-section {
+      padding-top: 90px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 79px;
+      align-items: start;
+    }
+
+    .services-heading {
+      margin-top: 18px;
+    }
+
+    .services-list {
+      list-style: none;
+      margin: 35px 0 0 0;
+      padding: 0;
+    }
+
+    .services-list li {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 42px;
+      letter-spacing: -0.65px;
+      color: var(--ink);
+    }
+
+    .services-photo {
+      width: 100%;
+      height: 448px;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: var(--bg-photo);
+    }
+
+    /* PRICES */
+    .prices-section {
+      padding-top: 110px;
+      padding-bottom: 140px;
+    }
+
+    .prices-lead {
+      margin: 20px 0 0 0;
+      max-width: 890px;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 26px;
+      color: var(--ink);
+    }
+
+    .prices-columns {
+      margin-top: 65px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .price-col {
+      opacity: 0;
+      transition: opacity 400ms ease-out;
+    }
+
+    .price-col.right-col {
+      transition-delay: 150ms;
+    }
+
+    .reveal-visible .price-col {
+      opacity: 1;
+    }
+
+    .price-table-card {
+      border-radius: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 30px;
+    }
+
+    .price-table {
+      width: 100%;
+      min-width: 460px;
+      border-collapse: collapse;
+    }
+
+    .price-table th {
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 18px 12px 30px 10px;
+    }
+
+    .price-table td {
+      border-top: 1px solid var(--line);
+      padding: 7px 12px 7px 10px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 21px;
+      color: var(--ink);
+      vertical-align: top;
+      transition: background-color 120ms ease;
+    }
+
+    .price-table tr:hover td {
+      background-color: var(--bg-footer);
+    }
+
+    .price-table td.sub-row {
+      padding-left: 25px;
+    }
+
+    .price-table td.price-val {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    /* TREATMENTS GALLERY */
+    .treatments-section {
+      padding-top: 0;
+    }
+
+    .treatments-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .treatment-card {
+      position: relative;
+      height: 280px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--bg-photo);
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+    }
+
+    .reveal-visible .treatment-card:nth-child(1) { transform: translateY(0); opacity: 1; transition-delay: 0ms; }
+    .reveal-visible .treatment-card:nth-child(2) { transform: translateY(0); opacity: 1; transition-delay: 90ms; }
+    .reveal-visible .treatment-card:nth-child(3) { transform: translateY(0); opacity: 1; transition-delay: 180ms; }
+
+    .treatment-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 240ms ease;
+    }
+
+    .treatment-card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Reviews overlay on 3rd card */
+    .reviews-overlay {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 240px;
+      background-color: rgba(18, 103, 129, 0.92);
+      border-radius: 10px;
+      padding: 16px;
+      color: #ffffff;
+      opacity: 0;
+      transition: opacity 400ms ease 380ms;
+    }
+
+    .reveal-visible .reviews-overlay {
+      opacity: 1;
+    }
+
+    .reviews-prompt {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 18px;
+      color: var(--line);
+    }
+
+    .reviews-quote {
+      margin: 8px 0 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 18px;
+      color: #ffffff;
+      min-height: 54px;
+    }
+
+    .reviews-arrows {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .review-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background-color: transparent;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .review-arrow-btn.active-btn,
+    .review-arrow-btn:hover {
+      background-color: var(--ink-muted);
+      border-color: var(--ink-muted);
+    }
+
+    .reviews-meta {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #ffffff;
+    }
+
+    .reviews-dots {
+      margin-top: 14px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .review-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      background-color: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .review-dot.active {
+      background-color: #ffffff;
+    }
+
+    /* ABOUT */
+    .about-section {
+      padding-top: 110px;
+      padding-bottom: 110px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 79px;
+      align-items: start;
+    }
+
+    .about-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-photos img {
+      width: 100%;
+      height: 253px;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: var(--bg-photo);
+    }
+
+    .about-text p {
+      margin: 20px 0 0 0;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 27px;
+      color: var(--ink);
+    }
+
+    .about-text p:first-of-type {
+      margin-top: 24px;
+    }
+
+    /* NEWS */
+    .news-section {
+      padding-bottom: 110px;
+    }
+
+    .news-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .news-header-left {
+      flex-grow: 1;
+      max-width: 70%;
+    }
+
+    .news-all-link {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--ink);
+      white-space: nowrap;
+      margin-left: 20px;
+    }
+
+    .news-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 174px 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .news-item + .news-item {
+      margin-top: 30px;
+    }
+
+    .news-date {
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    .news-title {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 34px;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .news-body {
+      margin: 15px 0 0 0;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 26px;
+      color: var(--ink);
+    }
+
+    .news-photo-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      height: 350px;
+      background-color: var(--bg-photo);
+    }
+
+    .news-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-visible .news-photo {
+      transform: scale(1);
+    }
+
+    /* CONTACTS */
+    .contacts-section {
+      padding-bottom: 110px;
+    }
+
+    .contacts-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-card {
+      background-color: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 330px;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .contact-map {
+      width: 250px;
+      height: 330px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #f7f7f7;
+    }
+
+    .contact-district {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 27px;
+      color: var(--ink);
+    }
+
+    .contact-street {
+      margin: 4px 0 0 0;
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 27px;
+      color: var(--accent);
+    }
+
+    .contact-label {
+      margin: 30px 0 6px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .contact-label.phones-label {
+      margin-top: 40px;
+    }
+
+    .contact-value {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 25px;
+      color: var(--ink);
+    }
+
+    .contact-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .extra-contacts {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--bg-footer);
+      padding: 80px 50px 0;
+      overflow: hidden;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-wordmark {
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .footer-notes {
+      margin-top: 65px;
+      max-width: 750px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 25px;
+      color: var(--ink);
+    }
+
+    .footer-notes p {
+      margin: 0;
+    }
+
+    .footer-strip-wrap {
+      margin-top: 45px;
+      overflow: hidden;
+      height: 210px;
+    }
+
+    .footer-strip {
+      font-size: 260px;
+      font-weight: 300;
+      line-height: 260px;
+      letter-spacing: -8px;
+      color: var(--ink);
+      white-space: nowrap;
+      margin-left: -150px;
+      transform: translateY(40px);
+      will-change: transform;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .container {
+        padding-left: 35px;
+        padding-right: 35px;
+      }
+      .services-grid {
+        grid-template-columns: 38% 1fr;
+        gap: 40px;
+      }
+      .services-list li {
+        font-size: 28px;
+        line-height: 38px;
+      }
+      .reviews-overlay {
+        right: 20px;
+      }
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+      .contact-map {
+        width: 100%;
+      }
+      .footer-strip {
+        font-size: 210px;
+        line-height: 210px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        height: 650px;
+      }
+      .hero-inner {
+        padding: 24px 20px;
+      }
+      .hero-menu {
+        position: static;
+        margin-top: 20px;
+        padding-left: 0;
+        border-left: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+      }
+      .hero-menu a {
+        font-size: 14px;
+        line-height: 20px;
+        min-height: 44px;
+      }
+      .hero-promise-wrap {
+        left: 25px;
+        right: 20px;
+        top: 56%;
+      }
+      .hero-promise-line {
+        font-size: 38px;
+        line-height: 44px;
+      }
+      .hero-copyright {
+        right: 20px;
+        bottom: 16px;
+      }
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .section-heading {
+        font-size: 29px;
+      }
+      .services-grid,
+      .prices-columns,
+      .treatments-grid,
+      .about-grid,
+      .news-grid,
+      .contacts-grid,
+      .footer-notes {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .services-photo {
+        height: 260px;
+      }
+      .treatment-card {
+        height: 200px;
+      }
+      .about-photos img {
+        height: 200px;
+      }
+      .news-photo-wrap {
+        height: 260px;
+      }
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .prices-lead,
+      .about-text p,
+      .news-body {
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .price-table td {
+        font-size: 14px;
+      }
+      .reviews-overlay {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-top: 12px;
+      }
+      .treatment-card:nth-child(3) {
+        height: auto;
+        overflow: visible;
+        background: transparent;
+      }
+      .treatment-card:nth-child(3) img {
+        height: 200px;
+        border-radius: 10px;
+      }
+      .site-footer {
+        padding: 50px 20px 0;
+      }
+      .footer-strip-wrap {
+        height: 90px;
+      }
+      .footer-strip {
+        font-size: 100px;
+        line-height: 100px;
+        margin-left: -40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+      }
+      .section-line {
+        transform: scaleX(1) !important;
+      }
+      .section-heading,
+      .price-col,
+      .treatment-card,
+      .reviews-overlay,
+      .hero-menu a,
+      .hero-cta-row {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-bg,
+      .news-photo,
+      .hero-promise-line,
+      .hero-promise-rule,
+      .footer-strip {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="hero-bg" src="http://alecs-dent.ru/1.jpg" data-img="0" alt="Вход в стоматологическую клинику Alecs-Dent в Коломне">
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <a href="#top" class="hero-logo" aria-label="Alecs-Dent">
+        <svg width="50" height="62" viewBox="0 0 50 62" fill="none" aria-hidden="true">
+          <path d="M36 4V26C36 19.5 30.8 16 24.5 16C15.5 16 9 23.2 9 33C9 40.5 12.2 46.5 15.2 54.5C16.5 58 20.5 58 22 54.2L25 46.5L28 54.2C29.5 58 33.5 58 34.8 54.5C37.8 46.5 41 40.5 41 33V4H36ZM25 39C20.6 39 17 35.4 17 31C17 26.6 20.6 23 25 23C29.4 23 33 26.6 33 31C33 35.4 29.4 39 25 39Z" fill="#0E7490"/>
+        </svg>
+        <span class="logo-tile">Alecs</span>
+      </a>
+
+      <nav class="hero-menu" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#prices">Цены</a>
+        <a href="#treatments">Лечение</a>
+        <a href="#about">О клинике</a>
+        <a href="#news">Новости</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="hero-promise-wrap">
+        <div class="hero-promise-rule"></div>
+        <div class="hero-promise-line-wrap">
+          <h1 class="hero-promise-line">Надежная стоматология</h1>
+        </div>
+        <div class="hero-promise-line-wrap">
+          <p class="hero-promise-line">для вашего здоровья</p>
+        </div>
+        <div class="hero-cta-row">
+          <a href="tel:+74966188267" class="btn-phone">Позвонить: 8 (496) 618-82-67</a>
+        </div>
+      </div>
+
+      <div class="hero-copyright">© 2024 Alecs-Dent</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SERVICES -->
+    <section id="services" class="services-section container reveal-block">
+      <div class="services-grid">
+        <div>
+          <div class="section-rule-wrap">
+            <span class="section-square"></span>
+            <span class="section-line"></span>
+          </div>
+          <h2 class="section-heading services-heading">Стоматологические<br>услуги для всей семьи</h2>
+          <ul class="services-list">
+            <li>Лечение кариеса</li>
+            <li>Протезирование</li>
+            <li>Имплантация</li>
+            <li>Лечение зубов</li>
+            <li>Лечение десен</li>
+            <li>Установка виниров</li>
+            <li>Удаление зубов</li>
+            <li>Хирургия</li>
+          </ul>
+        </div>
+        <div>
+          <img class="services-photo" src="http://alecs-dent.ru/3.jpg" data-img="1" alt="Регистратура и коридор клиники Alecs-Dent">
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section id="prices" class="prices-section container reveal-block">
+      <div class="section-rule-wrap">
+        <span class="section-square"></span>
+        <span class="section-line"></span>
+      </div>
+      <h2 class="section-heading">Цены на стоматологические услуги</h2>
+      <p class="prices-lead">Цены, указанные в прейскуранте, являются фиксированными. Стоимость лечения определяется индивидуально после осмотра врачом.</p>
+
+      <div class="prices-columns">
+        <!-- LEFT COLUMN -->
+        <div class="price-col left-col">
+          <div class="price-table-card">
+            <table class="price-table">
+              <thead>
+                <tr><th colspan="2">1. Диагностика</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1.1. Прием (осмотр, консультация) врача-стоматолога первичный</td><td class="price-val">500</td></tr>
+                <tr><td>1.2. Прием (осмотр, консультация) врача-стоматолога повторный</td><td class="price-val">300</td></tr>
+                <tr><td>1.3. Осмотр (пальпация) слизистой оболочки полости рта, языка, губ</td><td class="price-val">300</td></tr>
+                <tr><td>1.4. Рентгенография зубов (1 снимок)</td><td class="price-val">300</td></tr>
+                <tr><td>1.5. Рентгенография челюсти (1 снимок)</td><td class="price-val">300</td></tr>
+                <tr><td>1.6. Рентгенологическое обследование зубов, челюстей</td><td class="price-val">300</td></tr>
+                <tr><td>1.7. Ортопантограмма (компьютерная)</td><td class="price-val">300</td></tr>
+                <tr><td>1.8. Прицельный снимок (компьютерный)</td><td class="price-val">300</td></tr>
+                <tr><td>1.9. Стоматологический статус</td><td class="price-val">200</td></tr>
+                <tr><td>1.11. Консультация врача-стоматолога-ортодонта</td><td class="price-val">550</td></tr>
+                <tr><td>1.12. Фторирование</td><td class="price-val">200</td></tr>
+                <tr><td>1.13. Снимок (1 шт.)</td><td class="price-val">400</td></tr>
+                <tr><td>1.14. Консультация специалиста</td><td class="price-val">500</td></tr>
+                <tr><td>1.17. Opalescence Endo Kit (1 зуб)</td><td class="price-val">3 000</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">2. Медикаментозная терапия (анестезия)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2.1. Lidocain 10%</td><td class="price-val">300</td></tr>
+                <tr><td>2.2. Анестезия аппликационная</td><td class="price-val">300</td></tr>
+                <tr><td>2.3. Введение анестетиков (Ubistesin, Ultracain, Scandonest, Articain inibsa, Septanest)</td><td class="price-val">700</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">3. Лечение заболеваний твердых тканей зуба, пульпы, периодонта</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>3.1. Пломбировочный материал</td><td class="price-val">400</td></tr>
+                <tr><td>3.2. Установка временной пломбы</td><td class="price-val">300</td></tr>
+                <tr><td>3.3. Лечение кариеса зуба</td><td class="price-val">500</td></tr>
+                <tr><td>3.4. Снятие старой пломбы</td><td class="price-val">400</td></tr>
+                <tr><td>3.5. Временная пломба</td><td class="price-val">150</td></tr>
+                <tr><td>3.6. Лечебная прокладка</td><td class="price-val">600</td></tr>
+                <tr><td>3.7. Герметизация фиссур</td><td class="price-val">700</td></tr>
+                <tr><td>3.8. Эндодонтическое лечение</td><td class="price-val">1 600</td></tr>
+                <tr><td>3.10. а) Metapex</td><td class="price-val">600</td></tr>
+                <tr><td class="sub-row">б) Forfenan</td><td class="price-val">600</td></tr>
+                <tr><td>3.11. Наложение повязки</td><td class="price-val">700</td></tr>
+                <tr><td>3.13. Временное закрытие зуба</td><td class="price-val">1 000</td></tr>
+                <tr><td>3.14. Временная коронка</td><td class="price-val">1 100</td></tr>
+                <tr><td>3.18. Полировка пломбы (1 зуб)</td><td class="price-val">300</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="price-table-card">
+            <table class="price-table">
+              <thead>
+                <tr><th colspan="2">4. Реставрация зубов композитными материалами</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>4.1. Filtek Supreme XT / Z 500</td><td class="price-val">2 800</td></tr>
+                <tr><td>4.2. Estelite Sigma Quick</td><td class="price-val">2 800</td></tr>
+                <tr><td>4.3. EsFlow</td><td class="price-val">2 800</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">5. Лечение заболеваний тканей, окружающих зуб</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>5.1. Кюретаж (закрытый)</td><td class="price-val">500</td></tr>
+                <tr><td>5.2. Кюретаж (1 зуб)</td><td class="price-val">500</td></tr>
+                <tr><td>5.3.1. Шинирование (!)</td><td class="price-val">6 000</td></tr>
+                <tr><td>5.9. Пародонтологическая повязка</td><td class="price-val">700</td></tr>
+                <tr><td>5.10. Комплексная обработка</td><td class="price-val">1 300</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">6. Хирургические операции в полости рта</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>6.2. Удаление зуба простое</td><td class="price-val">3 000</td></tr>
+                <tr><td>6.3. Удаление зуба сложное</td><td class="price-val">10 000</td></tr>
+                <tr><td>6.4. Удаление ретинированного зуба</td><td class="price-val">3 000</td></tr>
+                <tr><td>6.5. Удаление многокорневого зуба</td><td class="price-val">4 000</td></tr>
+                <tr><td>6.6. Удаление зуба с переломом корня</td><td class="price-val">5 000</td></tr>
+                <tr><td>6.7. Ушивание</td><td class="price-val">1 200</td></tr>
+                <tr><td>6.8. Надрез слизистой оболочки</td><td class="price-val">1 500</td></tr>
+                <tr><td>6.11. Вскрытие абсцесса / флюса</td><td class="price-val">5 000</td></tr>
+                <tr><td>6.13. Вскрытие кисты</td><td class="price-val">4 000</td></tr>
+                <tr><td>6.14. Удаление гранулемы, кисты</td><td class="price-val">4 000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="price-col right-col">
+          <div class="price-table-card">
+            <table class="price-table">
+              <thead>
+                <tr><th colspan="2">7. Протезирование</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>7.2. Коронка (металлокерамика)</td><td class="price-val">700</td></tr>
+                <tr><td>7.6. Съемный протез</td><td class="price-val">3 000</td></tr>
+                <tr><td>7.7. Съемный протез: частичный / полный</td><td class="price-val">4 000 / 5 000</td></tr>
+                <tr><td>7.8. Бюгельный протез</td><td class="price-val">4 500</td></tr>
+                <tr><td>7.9. Несъемный протез</td><td class="price-val">4 500</td></tr>
+                <tr><td>7.10. Винир</td><td class="price-val">3 000</td></tr>
+                <tr><td>7.11. Накладка</td><td class="price-val">3 000</td></tr>
+                <tr><td>7.16. Штифт золотой</td><td class="price-val">25 000</td></tr>
+                <tr><td>7.17. Штифт платиновый</td><td class="price-val">25 000</td></tr>
+                <tr><td>7.18. Штифт титановый</td><td class="price-val">2 000</td></tr>
+                <tr><td>7.19. Штифт палладиевый</td><td class="price-val">45 000</td></tr>
+                <tr><td>7.21. Штифт платино-золотой</td><td class="price-val">40 000</td></tr>
+                <tr><td>7.22. Штифт платино-палладиево-золотой</td><td class="price-val">60 000</td></tr>
+                <tr><td>7.23. Штифт титан-платина</td><td class="price-val">11 000</td></tr>
+                <tr><td>7.24. Штифт титан-золото</td><td class="price-val">11 000</td></tr>
+                <tr><td class="sub-row">3-слойный</td><td class="price-val">15 000</td></tr>
+                <tr><td class="sub-row">3-слойный с керамикой</td><td class="price-val">18 000</td></tr>
+                <tr><td class="sub-row">5-слойный</td><td class="price-val">25 000</td></tr>
+                <tr><td>7.29. Протез (6 зубов)</td><td class="price-val">10 000</td></tr>
+                <tr><td>7.30. Протез (6 зубов, сложный)</td><td class="price-val">12 000</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">8. Имплантация</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>8.2. Установка имплантата (Osstem)</td><td class="price-val">65 000</td></tr>
+                <tr><td>8.3. Установка имплантата (Straumann)</td><td class="price-val">130 000</td></tr>
+                <tr><td>8.4. Установка имплантата (Nobel Biocare)</td><td class="price-val">160 000</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">9. Эстетическая реставрация</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>9.1. Estelite Sigma Quick</td><td class="price-val">5 000 – 7 000</td></tr>
+                <tr><td>9.2. Estelite Sigma Quick (сложная)</td><td class="price-val">7 000</td></tr>
+                <tr><td>9.3. Filtek Supreme Z 550</td><td class="price-val">5 000 – 7 000</td></tr>
+                <tr><td>9.4. Filtek Supreme Z 550 (сложная)</td><td class="price-val">5 000 – 7 000</td></tr>
+                <tr><td>9.5. Полировка</td><td class="price-val">350</td></tr>
+              </tbody>
+              <thead>
+                <tr><th colspan="2">10. Дополнительные услуги</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>10.1. Прицельный снимок</td><td class="price-val">500</td></tr>
+                <tr><td>10.2. Пломбирование</td><td class="price-val">700</td></tr>
+                <tr><td>10.7. Endomethasone N</td><td class="price-val">600</td></tr>
+                <tr><td>10.8. AH-Plus, Vioseal</td><td class="price-val">600</td></tr>
+                <tr><td>10.10. Filtek</td><td class="price-val">2 650</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TREATMENTS -->
+    <section id="treatments" class="treatments-section container reveal-block">
+      <div class="section-rule-wrap">
+        <span class="section-square"></span>
+        <span class="section-line"></span>
+      </div>
+      <h2 class="section-heading">Виды лечения</h2>
+
+      <div class="treatments-grid">
+        <div class="treatment-card">
+          <img src="http://alecs-dent.ru/Pic/10.jpg" data-img="2" alt="Стоматологическое лечение в кабинете">
+        </div>
+        <div class="treatment-card">
+          <img src="http://alecs-dent.ru/Pic/11.jpg" data-img="2" alt="Стоматологическое кресло и оборудование">
+        </div>
+        <div class="treatment-card">
+          <img src="http://alecs-dent.ru/Pic/13.jpg" data-img="2" alt="Информационный стенд о лечении зубов">
+          <div class="reviews-overlay" aria-live="polite">
+            <p class="reviews-prompt">Отзывы пациентов:</p>
+            <p class="reviews-quote" id="reviewQuote">5 лет лечусь в этой клинике. Все устраивает, врачи внимательные, цены доступные. Рекомендую!</p>
+            <div class="reviews-arrows">
+              <button type="button" class="review-arrow-btn active-btn" id="prevReview" aria-label="Предыдущий отзыв">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="review-arrow-btn" id="nextReview" aria-label="Следующий отзыв">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div class="reviews-meta">
+              <span>‹ Пред. | След. ›</span>
+              <span id="reviewCounter">1 / 5</span>
+            </div>
+            <div class="reviews-dots" id="reviewDots">
+              <button type="button" class="review-dot active" data-idx="0" aria-label="Отзыв 1"></button>
+              <button type="button" class="review-dot" data-idx="1" aria-label="Отзыв 2"></button>
+              <button type="button" class="review-dot" data-idx="2" aria-label="Отзыв 3"></button>
+              <button type="button" class="review-dot" data-idx="3" aria-label="Отзыв 4"></button>
+              <button type="button" class="review-dot" data-idx="4" aria-label="Отзыв 5"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section container reveal-block">
+      <div class="about-grid">
+        <div class="about-photos">
+          <img src="http://alecs-dent.ru/Pic/fs.jpg" data-img="3" alt="Фасад клиники Alecs-Dent">
+          <img src="http://alecs-dent.ru/Pic/13_2.jpg" data-img="4" alt="Холл ожидания клиники Alecs-Dent">
+          <img src="http://alecs-dent.ru/Pic/8.jpg" data-img="5" alt="Лечебный кабинет Alecs-Dent">
+        </div>
+        <div class="about-text">
+          <div class="section-rule-wrap">
+            <span class="section-square"></span>
+            <span class="section-line"></span>
+          </div>
+          <h2 class="section-heading">О клинике</h2>
+          <p>Муниципальное бюджетное учреждение здравоохранения «Городская стоматологическая поликлиника» (далее - МБУЗ «ГСП») является правопреемником бывшего муниципального учреждения здравоохранения «Городская стоматологическая поликлиника» (далее - МУЗ «ГСП»), действовавшего с 2006 г.</p>
+          <p>В соответствии с муниципальной программой «Развитие здравоохранения» на 2013-2015 гг. в МУЗ «ГСП» были проведены ремонтно-восстановительные работы, приобретено новое диагностическое, лечебное, хозяйственное оборудование. Также в МУЗ «ГСП» были внесены изменения в устав, в том числе в наименовании учреждения, в целях приведения в соответствие с законодательством Российской Федерации. В связи с изменениями, внесенными в Устав, муниципальному учреждению здравоохранения «Городская стоматологическая поликлиника» присвоен статус бюджетного, с 01.06.2013 МУЗ «ГСП» переименован в МБУЗ «ГСП».</p>
+          <p>В соответствии с постановлением администрации г. Коломны от 11.12.2014 № 1526 МБУЗ «ГСП» передано в ведение Департамента здравоохранения Московской области.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="news-section container reveal-block">
+      <div class="news-header-row">
+        <div class="news-header-left">
+          <div class="section-rule-wrap">
+            <span class="section-square"></span>
+            <span class="section-line"></span>
+          </div>
+          <h2 class="section-heading">Новости</h2>
+        </div>
+        <a href="#news" class="news-all-link">Все новости</a>
+      </div>
+
+      <div class="news-grid">
+        <div>
+          <article class="news-item">
+            <div class="news-date">01.07.2025</div>
+            <div>
+              <h3 class="news-title">Проведены диагностические работы</h3>
+              <p class="news-body">В соответствии с муниципальным заданием на оказание муниципальных бесплатных медицинских услуг (работ) по профилактике, диагностике, лечению, санации, реабилитации, специальной медицинской реабилитации, наблюдению за течением заболеваний (муниципальная программа «Развитие здравоохранения Московской области»), утвержденным постановлением администрации городского округа Коломна Московской области на 2025 год и плановый период 2026 и 2027 годов.</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date">01.07.2025</div>
+            <div>
+              <h3 class="news-title">Напомним, что с 01.07.2025 вступает в силу:</h3>
+              <p class="news-body">Обновленный прейскурант на платные стоматологические услуги, действующий с 01.07.2025 г. Ознакомиться с полным перечнем услуг и фиксированными ценами можно в разделе «Цены» на нашем сайте или в регистратуре клиники.</p>
+            </div>
+          </article>
+        </div>
+        <div class="news-photo-wrap">
+          <img class="news-photo" src="http://alecs-dent.ru/Pic/10.jpg" data-img="6" alt="Врач-стоматолог на приеме с пациентом">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" class="contacts-section container reveal-block">
+      <div class="section-rule-wrap">
+        <span class="section-square"></span>
+        <span class="section-line"></span>
+      </div>
+      <h2 class="section-heading">Контакты</h2>
+
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <div class="contact-map">
+            <svg width="250" height="330" viewBox="0 0 250 330" fill="none" aria-label="Карта Коломны, ул. Дзержинского, д. 4">
+              <rect width="250" height="330" fill="#f7f7f7"/>
+              <path d="M0 70 Q90 50 180 95 T250 85" stroke="#f88383" stroke-width="10" fill="none"/>
+              <path d="M20 0 L45 330 M110 0 L105 330 M190 0 L215 330 M0 140 L250 130 M0 230 L250 245" stroke="#e2e2e2" stroke-width="4"/>
+              <path d="M0 190 L250 110" stroke="#fca5a5" stroke-width="5"/>
+              <text x="130" y="165" fill="#252525" font-size="14" font-weight="500" font-family="Roboto, sans-serif">Коломна</text>
+              <text x="55" y="128" fill="#555555" font-size="9" font-family="Roboto, sans-serif">ул. Дзержинского</text>
+              <text x="140" y="220" fill="#444444" font-size="9" font-family="Roboto, sans-serif">Щурово</text>
+              <g transform="translate(95, 118)" filter="drop-shadow(0 2px 3px rgba(0,0,0,0.25))">
+                <path d="M14.5 0C6.5 0 0 6.5 0 14.5C0 25.4 14.5 36 14.5 36C14.5 36 29 25.4 29 14.5C29 6.5 22.5 0 14.5 0Z" fill="#0086b3" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="14.5" cy="14.5" r="4.5" fill="#ffffff"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-district">Центральный район</p>
+            <p class="contact-street">г. Коломна, ул. Дзержинского, д. 4</p>
+
+            <p class="contact-label phones-label">Телефоны:</p>
+            <p class="contact-value">8 (496) 618-82-67</p>
+            <p class="contact-value">8 (909) 153-76-00</p>
+            <p class="contact-value">8 (925) 163-27-80</p>
+
+            <p class="contact-label">Время работы:</p>
+            <p class="contact-value">Пн.-Пт. 09.00-19.00</p>
+            <p class="contact-value">Сб. 09.00-15.00</p>
+
+            <div class="contact-actions">
+              <a href="mailto:alecs-dent@mail.ru" class="btn-phone">Написать</a>
+              <a href="tel:+74966188267" class="btn-phone">Позвонить</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-map">
+            <svg width="250" height="330" viewBox="0 0 250 330" fill="none" aria-label="Карта филиалов в Коломне">
+              <rect width="250" height="330" fill="#f7f7f7"/>
+              <path d="M0 60 Q110 85 250 45" stroke="#f88383" stroke-width="10" fill="none"/>
+              <path d="M35 0 L30 330 M125 0 L135 330 M205 0 L195 330 M0 120 L250 135 M0 240 L250 225" stroke="#e2e2e2" stroke-width="4"/>
+              <path d="M15 280 L240 140" stroke="#fca5a5" stroke-width="5"/>
+              <text x="110" y="110" fill="#777777" font-size="10" font-family="Roboto, sans-serif">Южный район</text>
+              <circle cx="70" cy="185" r="11" fill="#1976d2"/>
+              <text x="67" y="189" fill="#ffffff" font-size="11" font-weight="700" font-family="Roboto, sans-serif">1</text>
+              <circle cx="145" cy="215" r="11" fill="#1976d2"/>
+              <text x="142" y="219" fill="#ffffff" font-size="11" font-weight="700" font-family="Roboto, sans-serif">2</text>
+              <circle cx="190" cy="155" r="11" fill="#1976d2"/>
+              <text x="187" y="159" fill="#ffffff" font-size="11" font-weight="700" font-family="Roboto, sans-serif">3</text>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-district">Южный район</p>
+            <p class="contact-street">г. Коломна, ул. Смирнова, д. 14</p>
+
+            <p class="contact-label phones-label">Телефоны:</p>
+            <p class="contact-value">8 (496) 618-82-67</p>
+            <p class="contact-value">8 (909) 153-76-00</p>
+            <p class="contact-value">8 (925) 163-27-80</p>
+
+            <p class="contact-label">Время работы:</p>
+            <p class="contact-value">Пн.-Пт. 09.00-19.00</p>
+            <p class="contact-value">Сб. 09.00-15.00</p>
+
+            <div class="contact-actions">
+              <a href="mailto:alecs-dent@mail.ru" class="btn-phone">Написать</a>
+              <a href="tel:+74966188267" class="btn-phone">Позвонить</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="extra-contacts">
+        <div>
+          <strong>Электронная почта:</strong><br>
+          <a href="mailto:alecs-dent@mail.ru">alecs-dent@mail.ru</a><br>
+          <a href="mailto:minzdrav@mosreg.ru">minzdrav@mosreg.ru</a>
+        </div>
+        <div>
+          <strong>Контролирующие организации:</strong><br>
+          8(495) 586-10-78, 8(495) 611-47-74
+        </div>
+        <div>
+          <strong>Росздравнадзор / Роспотребнадзор:</strong><br>
+          8(495) 698-45-38, 8(496) 612-81-58
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg width="42" height="52" viewBox="0 0 50 62" fill="none" aria-hidden="true">
+          <path d="M36 4V26C36 19.5 30.8 16 24.5 16C15.5 16 9 23.2 9 33C9 40.5 12.2 46.5 15.2 54.5C16.5 58 20.5 58 22 54.2L25 46.5L28 54.2C29.5 58 33.5 58 34.8 54.5C37.8 46.5 41 40.5 41 33V4H36ZM25 39C20.6 39 17 35.4 17 31C17 26.6 20.6 23 25 23C29.4 23 33 26.6 33 31C33 35.4 29.4 39 25 39Z" fill="#0E7490"/>
+        </svg>
+        <span class="footer-wordmark">Alecs-Dent</span>
+      </div>
+      <div class="footer-copy">© 2024 Alecs-Dent</div>
+    </div>
+
+    <div class="footer-notes">
+      <p>Медицинские услуги оказываются в соответствии с лицензией ЛО-50-01-004901, выданной 11.12.2013 Департаментом здравоохранения Московской области (рег. номер записи в реестре лицензий 0001526 от 11.12.2013)</p>
+      <p>МБУЗ «Городская стоматологическая поликлиника»<br>140406, Московская обл., г. Коломна, ул. Дзержинского, д.4<br>ИНН 5019022221, КПП 501901001</p>
+    </div>
+
+    <div class="footer-strip-wrap">
+      <div class="footer-strip" id="footerStrip" aria-hidden="true">Alecs-Dent Alecs-Dent</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var blocks = document.querySelectorAll('.reveal-block');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          blocks.forEach(function (b) { observer.observe(b); });
+        } else {
+          blocks.forEach(function (b) { b.classList.add('reveal-visible'); });
+        }
+
+        // Reviews switcher
+        var reviews = [
+          "5 лет лечусь в этой клинике. Все устраивает, врачи внимательные, цены доступные. Рекомендую!",
+          "Была на приеме в августе. Записалась на консультацию и осталась очень довольна. Спасибо!",
+          "В 2017 г. удаляла 2 зуба мудрости и 3 зуба лечила. Все прошло без боли и осложнений.",
+          "Огромное спасибо персоналу клиники за профессионализм и чуткое отношение к пациентам.",
+          "Лечимся всей семьей уже много лет. Всегда чисто, аккуратно и по делу."
+        ];
+        var current = 0;
+        var quoteEl = document.getElementById('reviewQuote');
+        var counterEl = document.getElementById('reviewCounter');
+        var dots = document.querySelectorAll('.review-dot');
+
+        function renderReview(idx) {
+          current = (idx + reviews.length) % reviews.length;
+          if (quoteEl) quoteEl.textContent = reviews[current];
+          if (counterEl) counterEl.textContent = (current + 1) + ' / ' + reviews.length;
+          dots.forEach(function (d, i) {
+            d.classList.toggle('active', i === current);
+          });
+        }
+
+        var prevBtn = document.getElementById('prevReview');
+        var nextBtn = document.getElementById('nextReview');
+        if (prevBtn) prevBtn.addEventListener('click', function () { renderReview(current - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { renderReview(current + 1); });
+        dots.forEach(function (d) {
+          d.addEventListener('click', function () {
+            renderReview(parseInt(d.getAttribute('data-idx'), 10) || 0);
+          });
+        });
+
+        // Footer strip scroll parallax (last 300px)
+        var strip = document.getElementById('footerStrip');
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (strip && !reduced) {
+          window.addEventListener('scroll', function () {
+            var scrollBottom = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+            var progress = Math.max(0, Math.min(1, 1 - scrollBottom / 300));
+            var y = 40 * (1 - progress);
+            strip.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+          }, { passive: true });
+        }
+      } catch (e) {
+        document.querySelectorAll('.reveal-block').forEach(function (b) {
+          b.classList.add('reveal-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

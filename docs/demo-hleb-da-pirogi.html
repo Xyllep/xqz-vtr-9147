@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хлеб да пироги — Кафе, Кондитерская, Быстрое питание в Коломне</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Gelasio:wght@400&family=Inter:wght@300;400&family=Pinyon+Script&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #fff9ee;
+      --bg-row: #fffaf0;
+      --bg-pill: #fffaf1;
+      --bg-card: #f4f0e6;
+      --bg-arrow: #f5f1e7;
+      --ink: #24231e;
+      --ink-hero: #fff9ee;
+      --ink-muted: #6f6c62;
+      --ink-placeholder: #999999;
+      --accent: #9A3412;
+      --white: #ffffff;
+
+      --img-hero: #51483b;
+      --img-coffee: #655347;
+      --img-espresso: #675344;
+      --img-portrait: #806b54;
+      --img-banner: #514034;
+      --img-terrace: #7b6d55;
+      --img-review: #e8e3d7;
+
+      --font-serif: 'Gelasio', Georgia, serif;
+      --font-script: 'Pinyon Script', cursive;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Arimo', sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+
+      --radius-card: 24px;
+      --radius-review: 22px;
+      --radius-pill: 20px;
+      --radius-photo: 18px;
+      --radius-coffee: 8px;
+
+      --col-width: 1070px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.4;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--col-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .label--contacts {
+      font-size: 13px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 64px;
+      line-height: 64px;
+      letter-spacing: -3px;
+      color: var(--ink);
+    }
+
+    .script-word {
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: 70px;
+      line-height: 1;
+      letter-spacing: -2px;
+      display: inline-block;
+      vertical-align: baseline;
+    }
+
+    .body-copy {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 25px;
+      color: var(--ink);
+    }
+
+    /* Pill buttons */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 12px 25px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-pill);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.2;
+      transition: background-color 180ms ease, transform 120ms ease;
+    }
+
+    .pill:hover {
+      background-color: var(--bg-card);
+    }
+
+    .pill:active {
+      transform: scale(0.98);
+    }
+
+    .pill--dark {
+      background-color: var(--ink);
+      color: var(--bg-paper);
+    }
+
+    .pill--dark:hover {
+      background-color: var(--accent);
+    }
+
+    .pill--accent {
+      background-color: var(--accent);
+      color: var(--bg-paper);
+    }
+
+    .pill--accent:hover {
+      background-color: #7c2d12;
+    }
+
+    /* Script reveal animation */
+    .script-write {
+      display: inline-block;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .script-write.is-visible {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 725px;
+      background-color: var(--img-hero);
+      overflow: hidden;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.05);
+      transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero.is-loaded .hero__img {
+      transform: scale(1);
+    }
+
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(36, 35, 30, 0.56) 0%,
+        rgba(36, 35, 30, 0.38) 50%,
+        rgba(36, 35, 30, 0.48) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .hero__subtitle-block {
+      position: absolute;
+      left: 27%;
+      top: 20%;
+      max-width: 470px;
+      opacity: 0;
+      transition: opacity 500ms ease 700ms;
+    }
+
+    .hero.is-loaded .hero__subtitle-block {
+      opacity: 1;
+    }
+
+    .hero__subtitle {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 29px;
+      letter-spacing: -1.4px;
+      color: var(--ink-hero);
+    }
+
+    .hero__meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero__rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 249, 238, 0.16);
+      backdrop-filter: blur(6px);
+      color: var(--ink-hero);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .hero__rating svg {
+      width: 16px;
+      height: 16px;
+      color: #f59e0b;
+      fill: #f59e0b;
+    }
+
+    .hero__title {
+      position: absolute;
+      left: 51%;
+      top: 17%;
+      color: var(--ink-hero);
+    }
+
+    .hero__title-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero__title-serif {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 148px;
+      line-height: 148px;
+      letter-spacing: -6px;
+      transform: translateY(105%);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+    }
+
+    .hero.is-loaded .hero__title-serif {
+      transform: translateY(0);
+    }
+
+    .hero__title-script {
+      display: block;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: 156px;
+      line-height: 1;
+      letter-spacing: -6px;
+      margin-left: 40px;
+      margin-top: -12px;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1) 350ms;
+    }
+
+    .hero.is-loaded .hero__title-script {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    /* ==================== INTRO ==================== */
+    .intro {
+      padding-top: 45px;
+      padding-bottom: 40px;
+    }
+
+    .intro__heading {
+      margin-top: 32px;
+    }
+
+    .intro__copy {
+      margin-top: 48px;
+      max-width: 740px;
+    }
+
+    .intro__photo-wrap {
+      margin-top: 40px;
+      width: 100%;
+      height: 578px;
+      border-radius: var(--radius-coffee);
+      background-color: var(--img-coffee);
+      overflow: hidden;
+    }
+
+    .intro__photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==================== COFFEE BAND ==================== */
+    .coffee-band {
+      position: relative;
+      width: 100%;
+      height: 510px;
+      background-color: var(--img-espresso);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .coffee-band__img {
+      position: absolute;
+      top: -12%;
+      left: 0;
+      width: 100%;
+      height: 124%;
+      object-fit: cover;
+      will-change: transform;
+    }
+
+    .coffee-band__scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(36, 35, 30, 0.46);
+    }
+
+    .coffee-band__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+      color: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .coffee-band__heading {
+      color: var(--bg-paper);
+    }
+
+    .coffee-band__copy {
+      margin-top: 48px;
+      max-width: 440px;
+      color: var(--bg-paper);
+    }
+
+    .coffee-band__action {
+      margin-top: 40px;
+    }
+
+    /* ==================== CARDS STACK ==================== */
+    .cards-stack {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 32px;
+    }
+
+    /* Services card */
+    .services-card {
+      min-height: 620px;
+      padding: 80px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .services-card__heading {
+      margin-top: 32px;
+    }
+
+    .services-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 77px;
+      padding: 16px 23px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-row);
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 29px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 500ms ease,
+        transform 500ms ease,
+        background-color 200ms ease;
+    }
+
+    .service-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-row:hover {
+      background-color: var(--bg-card);
+    }
+
+    .service-row__arrow {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--ink);
+      transition: transform 200ms ease;
+    }
+
+    .service-row:hover .service-row__arrow {
+      transform: translateX(6px);
+    }
+
+    /* Cozy place card */
+    .cozy-card {
+      margin-top: 32px;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .cozy-card__media {
+      flex: 0 0 41%;
+      height: 576px;
+      border-radius: var(--radius-card);
+      background-color: var(--img-portrait);
+      overflow: hidden;
+    }
+
+    .cozy-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cozy-card__body {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .cozy-card__heading {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cozy-card__copy {
+      margin-top: 48px;
+      max-width: 460px;
+    }
+
+    .cozy-card__action {
+      margin-top: 40px;
+    }
+
+    /* Feature pair */
+    .feature-pair {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      min-height: 310px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .feature-card__copy {
+      margin-top: 24px;
+    }
+
+    .feature-card__action {
+      margin-top: 32px;
+    }
+
+    /* Reviews card */
+    .reviews-card {
+      margin-top: 36px;
+      padding: 40px 32px 34px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .reviews-card__sub {
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .reviews-controls {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-arrow);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, transform 120ms ease;
+    }
+
+    .review-arrow-btn:hover {
+      background-color: var(--bg-row);
+    }
+
+    .review-arrow-btn:active {
+      transform: scale(0.95);
+    }
+
+    .review-arrow-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .reviews-viewport {
+      margin-top: 32px;
+      margin-right: -32px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      text-align: left;
+    }
+
+    .reviews-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 16px;
+      padding-right: 32px;
+      transform: translateX(40px);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+    }
+
+    .reviews-track.is-visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .review-item {
+      flex: 0 0 342px;
+      min-height: 382px;
+      background-color: var(--bg-row);
+      border-radius: var(--radius-review);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-item__photo {
+      width: 100%;
+      height: 184px;
+      border-radius: var(--radius-photo);
+      background-color: var(--img-review);
+      object-fit: cover;
+    }
+
+    .review-item__text {
+      margin-top: 24px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .review-item__author {
+      margin-top: 28px;
+    }
+
+    .review-item__name {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .review-item__date {
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .reviews-card__footer {
+      margin-top: 32px;
+    }
+
+    /* Contacts card */
+    .contacts-card {
+      margin-top: 32px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .contacts-card__heading {
+      margin-top: 34px;
+    }
+
+    .contacts-card__actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .map-box {
+      position: relative;
+      margin-top: 32px;
+      width: 100%;
+      height: 480px;
+      border-radius: var(--radius-pill);
+      background-color: #e7e5e5;
+      overflow: hidden;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-search {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 220px;
+      height: 36px;
+      border-radius: 18px;
+      background-color: var(--white);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-placeholder);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .map-search svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== VISIT BANNER ==================== */
+    .visit-banner {
+      position: relative;
+      width: 100%;
+      height: 470px;
+      background-color: var(--img-banner);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: center;
+      padding-top: 48px;
+    }
+
+    .visit-banner__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visit-banner__scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(36, 35, 30, 0.52);
+    }
+
+    .visit-banner__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+      color: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .visit-banner__heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 66px;
+      line-height: 1.05;
+      letter-spacing: -3px;
+      color: var(--bg-paper);
+    }
+
+    .visit-banner__copy {
+      margin-top: 32px;
+      max-width: 450px;
+      color: var(--bg-paper);
+    }
+
+    .visit-banner__action {
+      margin-top: 40px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      background-color: var(--img-terrace);
+      color: var(--white);
+      overflow: hidden;
+      padding: 34px 0 32px;
+    }
+
+    .footer__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(36, 35, 30, 0.58) 0%,
+        rgba(36, 35, 30, 0.72) 100%
+      );
+    }
+
+    .footer__inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1.55fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer__label {
+      color: var(--white);
+      opacity: 0.85;
+    }
+
+    .footer__address {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 29px;
+      line-height: 29px;
+      letter-spacing: -1.5px;
+      color: var(--white);
+    }
+
+    .footer__phone {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .footer__center {
+      text-align: center;
+    }
+
+    .footer__brand {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 31px;
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    .footer__tagline {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 18px;
+      color: var(--white);
+      opacity: 0.92;
+    }
+
+    .footer__copyright {
+      margin-top: 38px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--white);
+      opacity: 0.78;
+    }
+
+    .footer__menu {
+      text-align: center;
+    }
+
+    .footer__nav {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer__link {
+      position: relative;
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 21px;
+      color: var(--white);
+    }
+
+    .footer__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--white);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .footer__link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1140px) {
+      .container {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      .hero__title-serif {
+        font-size: 110px;
+        line-height: 110px;
+        letter-spacing: -4px;
+      }
+
+      .hero__title-script {
+        font-size: 118px;
+        letter-spacing: -4px;
+      }
+
+      .hero__subtitle {
+        font-size: 25px;
+        line-height: 26px;
+      }
+
+      .services-card {
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero__subtitle-block {
+        left: 8%;
+      }
+
+      .hero__title {
+        left: 44%;
+      }
+
+      .cozy-card {
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .section-heading,
+      .visit-banner__heading {
+        font-size: 42px;
+        line-height: 44px;
+        letter-spacing: -1.8px;
+      }
+
+      .script-word {
+        font-size: 48px;
+        letter-spacing: -1px;
+      }
+
+      .body-copy {
+        font-size: 16px;
+        line-height: 23px;
+      }
+
+      .hero {
+        height: 560px;
+      }
+
+      .hero__title {
+        left: 16px;
+        top: 32px;
+        right: 16px;
+      }
+
+      .hero__title-serif {
+        font-size: 68px;
+        line-height: 68px;
+        letter-spacing: -2.5px;
+      }
+
+      .hero__title-script {
+        font-size: 76px;
+        margin-left: 16px;
+        letter-spacing: -2px;
+      }
+
+      .hero__subtitle-block {
+        left: 16px;
+        right: 16px;
+        top: auto;
+        bottom: 26px;
+      }
+
+      .hero__subtitle {
+        font-size: 22px;
+        line-height: 26px;
+      }
+
+      .intro__photo-wrap {
+        height: 320px;
+      }
+
+      .services-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 40px 20px;
+        gap: 32px;
+      }
+
+      .service-row {
+        font-size: 22px;
+        min-height: 60px;
+      }
+
+      .cozy-card {
+        flex-direction: column;
+        min-height: auto;
+        padding: 20px;
+        gap: 28px;
+      }
+
+      .cozy-card__media {
+        width: 100%;
+        flex: none;
+        height: 420px;
+      }
+
+      .feature-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        min-height: auto;
+        padding: 24px;
+      }
+
+      .reviews-card {
+        padding: 32px 20px 28px;
+      }
+
+      .reviews-viewport {
+        margin-right: -20px;
+      }
+
+      .review-item {
+        flex: 0 0 280px;
+        padding: 22px;
+      }
+
+      .contacts-card {
+        padding: 24px 16px;
+      }
+
+      .map-box {
+        height: 340px;
+      }
+
+      .visit-banner {
+        height: 420px;
+      }
+
+      .footer__inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .footer__menu {
+        grid-column: 1 / -1;
+      }
+
+      .footer__nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .footer__address {
+        font-size: 22px;
+        line-height: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero__img,
+      .hero__title-serif,
+      .hero__title-script,
+      .hero__subtitle-block,
+      .script-write,
+      .service-row,
+      .reviews-track {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+      }
+
+      .pill,
+      .footer__link::after {
+        transition-duration: 150ms;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="hero">
+    <div class="hero__media">
+      <img
+        class="hero__img"
+        src="https://picsum.photos/seed/bakery-hero-interior/1440/725"
+        data-img="0"
+        alt="Тёплый интерьер кафе «Хлеб да пироги» с выпечкой и чашкой кофе"
+      >
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__subtitle-block">
+        <p class="hero__subtitle">Кафе, Кондитерская,<br>Быстрое питание</p>
+        <div class="hero__meta">
+          <a href="tel:+79104247366" class="pill pill--accent">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            +7 910 424 73 66
+          </a>
+          <span class="hero__rating" aria-label="Рейтинг 5.0 на Яндекс Картах, 224 отзыва">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            5.0 на Яндекс Картах · 224 отзыва
+          </span>
+        </div>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__title-line">
+          <span class="hero__title-serif">Хлеб да</span>
+        </span>
+        <span class="hero__title-script">пироги</span>
+      </h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== INTRO ==================== -->
+    <section class="intro container" id="about-intro">
+      <p class="label">КОНТАКТЫ</p>
+      <h2 class="section-heading intro__heading">
+        Хлеб да<br><span class="script-word script-write">пироги</span>
+      </h2>
+      <p class="body-copy intro__copy">
+        «Хлеб да пироги» — уютное кафе, кондитерская и быстрое питание в Коломне на улице Зайцева, 52. Свежая выпечка, домашние пироги, кофе с собой, самовывоз и доставка продуктов — всё для тёплого перерыва и хорошего настроения на весь день.
+      </p>
+      <div class="intro__photo-wrap">
+        <img
+          class="intro__photo"
+          src="https://picsum.photos/seed/bakery-coffee-cup/1070/578"
+          data-img="1"
+          alt="Чашка свежесваренного кофе на деревянном столике"
+        >
+      </div>
+    </section>
+
+    <!-- ==================== COFFEE BAND ==================== -->
+    <section class="coffee-band" id="coffee-band">
+      <img
+        class="coffee-band__img"
+        id="parallax-espresso"
+        src="https://picsum.photos/seed/bakery-espresso-pour/1440/510"
+        data-img="2"
+        alt="Приготовление свежего эспрессо и кофе с молоком"
+      >
+      <div class="coffee-band__scrim"></div>
+      <div class="coffee-band__content">
+        <h2 class="section-heading coffee-band__heading">
+          Свежий <span class="script-word script-write">кофе</span>
+        </h2>
+        <p class="body-copy coffee-band__copy">
+          Утром, в обед, вечером — свежий аромат кофе сопровождает Вас в течение дня. Возьмите чашечку кофе с собой или оформите доставку.
+        </p>
+        <div class="coffee-band__action">
+          <a href="tel:+79104247366" class="pill">Заказать доставку</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CARDS STACK ==================== -->
+    <div class="cards-stack container">
+
+      <!-- Services card -->
+      <section class="card services-card" id="catalog">
+        <div>
+          <p class="label">МЫ ПРЕДЛАГАЕМ</p>
+          <h2 class="section-heading services-card__heading">
+            Всегда<br>приятно<br>вместе
+          </h2>
+        </div>
+
+        <div>
+          <p class="label">ФОРМАТЫ И УСЛУГИ</p>
+          <ul class="services-list" id="services-list">
+            <li>
+              <a href="#contacts" class="service-row">
+                <span>Доставка продуктов</span>
+                <svg class="service-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#contacts" class="service-row">
+                <span>Самовывоз</span>
+                <svg class="service-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#contacts" class="service-row">
+                <span>Оплата картой</span>
+                <svg class="service-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#contacts" class="service-row">
+                <span>Парковка</span>
+                <svg class="service-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#contacts" class="service-row">
+                <span>Кофе с собой</span>
+                <svg class="service-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Cozy place card -->
+      <section class="card cozy-card" id="about">
+        <div class="cozy-card__media">
+          <img
+            class="cozy-card__img"
+            src="https://picsum.photos/seed/bakery-counter-portrait/440/576"
+            data-img="3"
+            alt="Доброжелательная атмосфера за стойкой кафе «Хлеб да пироги»"
+          >
+        </div>
+        <div class="cozy-card__body">
+          <p class="label">О НАС</p>
+          <h2 class="section-heading cozy-card__heading">
+            <span class="script-word script-write">Уютное</span>
+            <span>место</span>
+          </h2>
+          <p class="body-copy cozy-card__copy">
+            Уютная атмосфера, вкусная свежая выпечка, доброжелательный персонал и быстрое обслуживание. Заходите по пути — и настроение на день станет отличным.
+          </p>
+          <div class="cozy-card__action">
+            <a href="#contacts" class="pill">Как доехать</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature pair -->
+      <section class="feature-pair" aria-label="Особенности заведения">
+        <article class="feature-card">
+          <div>
+            <h3 class="section-heading">Кафе и<br>выпечка</h3>
+            <p class="body-copy feature-card__copy">
+              Свежая выпечка, кондитерская и быстрое питание в одном месте — удобно зайти перекусить или взять с собой.
+            </p>
+          </div>
+          <div class="feature-card__action">
+            <a href="tel:+79104247366" class="pill">Позвонить</a>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <h3 class="section-heading">Кофе<br>с собой</h3>
+            <p class="body-copy feature-card__copy">
+              Удобный самовывоз, оплата картой, парковка рядом и доставка продуктов по Коломне.
+            </p>
+          </div>
+          <div class="feature-card__action">
+            <a href="#contacts" class="pill">Подробнее</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Reviews card -->
+      <section class="card reviews-card" id="reviews">
+        <h2 class="section-heading">Отзывы</h2>
+        <p class="reviews-card__sub">Рейтинг 5.0 на Яндекс Картах · 224 отзыва</p>
+
+        <div class="reviews-controls">
+          <button type="button" class="review-arrow-btn" id="rev-prev" aria-label="Предыдущий отзыв">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <button type="button" class="review-arrow-btn" id="rev-next" aria-label="Следующий отзыв">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="reviews-viewport" id="reviews-viewport">
+          <div class="reviews-track" id="reviews-track">
+            <article class="review-item">
+              <div>
+                <img
+                  class="review-item__photo"
+                  src="https://picsum.photos/seed/bakery-review-1/342/184"
+                  data-img="4"
+                  alt="Атмосфера в кафе «Хлеб да пироги»"
+                >
+                <p class="review-item__text">
+                  хорошее место, очень вкусно, всем советую! продавщица очень добрая
+                </p>
+              </div>
+              <div class="review-item__author">
+                <p class="review-item__name">Search69</p>
+                <p class="review-item__date">4 декабря</p>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div>
+                <img
+                  class="review-item__photo"
+                  src="https://picsum.photos/seed/bakery-review-2/342/184"
+                  data-img="5"
+                  alt="Свежая выпечка и блюда в кафе"
+                >
+                <p class="review-item__text">
+                  Отличное заведение, всем советую! Первый раз зашел так и не смог забыть, вкус сосиски! Так же приятные сотрудники и классная атмосфера.
+                </p>
+              </div>
+              <div class="review-item__author">
+                <p class="review-item__name">Илюха Лепченков</p>
+                <p class="review-item__date">4 декабря</p>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div>
+                <img
+                  class="review-item__photo"
+                  src="https://picsum.photos/seed/bakery-review-3/342/184"
+                  data-img="6"
+                  alt="Гостья кафе за столиком"
+                >
+                <p class="review-item__text">
+                  Очень вкусная выпечка, продавщица очень добрая и вежливая
+                </p>
+              </div>
+              <div class="review-item__author">
+                <p class="review-item__name">Rusedd .</p>
+                <p class="review-item__date">4 декабря</p>
+              </div>
+            </article>
+
+            <article class="review-item">
+              <div>
+                <img
+                  class="review-item__photo"
+                  src="https://picsum.photos/seed/bakery-review-1/342/184"
+                  data-img="4"
+                  alt="Уютное кафе на улице Зайцева"
+                >
+                <p class="review-item__text">
+                  Прекрасное заведение, обслуживание хорошее. Зашла по пути настроение на день теперь отличное. Очень вкусно! 😋
+                </p>
+              </div>
+              <div class="review-item__author">
+                <p class="review-item__name">Аня Крихтенкова</p>
+                <p class="review-item__date">28 ноября</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="reviews-card__footer">
+          <a href="#contacts" class="pill pill--dark">Показать ещё</a>
+        </div>
+      </section>
+
+      <!-- Contacts card -->
+      <section class="card contacts-card" id="contacts">
+        <p class="label label--contacts">КОНТАКТЫ</p>
+        <h2 class="section-heading contacts-card__heading">Как<br>доехать</h2>
+        <div class="contacts-card__actions">
+          <a href="tel:+79104247366" class="pill pill--dark">+7 910 424 73 66</a>
+          <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="pill">Подписаться на VK</a>
+        </div>
+
+        <div class="map-box" role="img" aria-label="Карта проезда: Московская область, Коломна, улица Зайцева, 52">
+          <svg class="map-svg" viewBox="0 0 1010 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1010" height="480" fill="#e7e5e5"/>
+            <!-- River band across top -->
+            <path d="M-20,62 C180,38 340,94 540,70 C740,46 880,82 1030,52 L1030,104 C880,134 740,96 540,122 C340,148 180,92 -20,116 Z" fill="#f7f7f7"/>
+            <!-- Minor blocks -->
+            <rect x="210" y="150" width="90" height="65" rx="6" fill="#dcdad9"/>
+            <rect x="330" y="140" width="110" height="75" rx="6" fill="#dcdad9"/>
+            <rect x="470" y="160" width="120" height="80" rx="6" fill="#dcdad9"/>
+            <rect x="640" y="135" width="95" height="70" rx="6" fill="#dcdad9"/>
+            <rect x="220" y="255" width="105" height="85" rx="6" fill="#dcdad9"/>
+            <rect x="360" y="275" width="125" height="90" rx="6" fill="#dcdad9"/>
+            <rect x="530" y="280" width="115" height="75" rx="6" fill="#dcdad9"/>
+            <rect x="690" y="260" width="130" height="95" rx="6" fill="#dcdad9"/>
+            <!-- Highway M-3 on left -->
+            <path d="M135,-10 L118,490" stroke="#eeeeee" stroke-width="26" fill="none"/>
+            <path d="M135,-10 L118,490" stroke="#f1efef" stroke-width="20" fill="none"/>
+            <!-- Main arterial streets -->
+            <path d="M-10,230 L1020,210" stroke="#ffffff" stroke-width="12" fill="none"/>
+            <path d="M330,-10 L365,490" stroke="#ffffff" stroke-width="14" fill="none"/>
+            <path d="M610,-10 L585,490" stroke="#ffffff" stroke-width="10" fill="none"/>
+            <path d="M-10,385 L1020,350" stroke="#ffffff" stroke-width="8" fill="none"/>
+            <!-- Minor streets -->
+            <path d="M210,130 L210,420" stroke="#dcdad9" stroke-width="4" fill="none"/>
+            <path d="M465,110 L465,430" stroke="#dcdad9" stroke-width="4" fill="none"/>
+            <path d="M760,100 L785,450" stroke="#dcdad9" stroke-width="4" fill="none"/>
+            <!-- Highway shields -->
+            <rect x="108" y="138" width="32" height="18" rx="4" fill="#ffffff" stroke="#dcdad9"/>
+            <text x="124" y="151" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="10" fill="#444444">М-3</text>
+            <rect x="102" y="318" width="36" height="18" rx="4" fill="#ffffff" stroke="#dcdad9"/>
+            <text x="120" y="331" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="10" fill="#444444">R158</text>
+            <!-- Route numbers -->
+            <text x="278" y="226" font-family="Roboto Mono, monospace" font-size="10" fill="#444444">106</text>
+            <text x="512" y="217" font-family="Roboto Mono, monospace" font-size="10" fill="#444444">107</text>
+            <text x="720" y="212" font-family="Roboto Mono, monospace" font-size="10" fill="#444444">108</text>
+            <!-- Place names -->
+            <text x="352" y="340" font-family="Arimo, sans-serif" font-size="12" fill="#666666" transform="rotate(-86 352 340)">Коломна</text>
+            <text x="242" y="132" font-family="Arimo, sans-serif" font-size="12" fill="#666666">Привольное</text>
+            <text x="648" y="124" font-family="Arimo, sans-serif" font-size="12" fill="#666666">Воскресенское</text>
+            <text x="805" y="185" font-family="Arimo, sans-serif" font-size="12" fill="#666666">Медведиково</text>
+            <text x="485" y="405" font-family="Arimo, sans-serif" font-size="12" fill="#666666">Козлово</text>
+            <text x="745" y="405" font-family="Arimo, sans-serif" font-size="12" fill="#666666">Александровка</text>
+            <!-- Location pin -->
+            <circle cx="342" cy="108" r="14" fill="#222222" stroke="#ffffff" stroke-width="6"/>
+            <text x="366" y="112" font-family="Arimo, sans-serif" font-size="13" font-weight="600" fill="#24231e">ул. Зайцева, 52</text>
+          </svg>
+
+          <div class="map-search" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Коломна, Зайцева, 52</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VISIT BANNER ==================== -->
+    <section class="visit-banner" id="visit-banner">
+      <img
+        class="visit-banner__img"
+        src="https://picsum.photos/seed/bakery-visit-banner/1440/470"
+        data-img="7"
+        alt="Кофе на деревянной стойке в кафе «Хлеб да пироги»"
+      >
+      <div class="visit-banner__scrim"></div>
+      <div class="visit-banner__content">
+        <h2 class="visit-banner__heading">
+          Загляните <span class="script-word script-write">к нам</span>
+        </h2>
+        <p class="body-copy visit-banner__copy">
+          Мы находимся по адресу: Московская область, Коломна, улица Зайцева, 52. Будем рады видеть Вас каждый день.
+        </p>
+        <div class="visit-banner__action">
+          <a href="tel:+79104247366" class="pill">+7 910 424 73 66</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <img
+      class="footer__img"
+      src="https://picsum.photos/seed/bakery-terrace-dusk/1440/420"
+      data-img="8"
+      alt="Вечерняя терраса кафе с тёплым освещением"
+    >
+    <div class="footer__scrim"></div>
+
+    <div class="container footer__inner">
+      <div>
+        <p class="label footer__label">АДРЕС</p>
+        <p class="footer__address">
+          Московская область,<br>
+          Коломна, улица<br>
+          Зайцева, 52
+        </p>
+        <a href="tel:+79104247366" class="footer__phone">+7 910 424 73 66</a>
+      </div>
+
+      <div class="footer__center">
+        <p class="footer__brand">Хлеб да пироги</p>
+        <p class="footer__tagline">Кафе, Кондитерская, Быстрое питание</p>
+        <p class="footer__copyright">© Хлеб да пироги, Коломна</p>
+      </div>
+
+      <div class="footer__menu">
+        <p class="label footer__label">МЕНЮ</p>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#top" class="footer__link">Наверх</a>
+          <a href="#contacts" class="footer__link">Как доехать</a>
+          <a href="#about" class="footer__link">О нас</a>
+          <a href="#catalog" class="footer__link">Каталог</a>
+          <a href="#reviews" class="footer__link">Отзывы</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Hero entrance on load
+      const hero = document.getElementById('hero');
+      if (hero) {
+        if (reducedMotion) {
+          hero.classList.add('is-loaded');
+        } else {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('is-loaded');
+            });
+          });
+        }
+      }
+
+      // 2. Scroll reveals for script words, service rows, and review track
+      const scriptWords = document.querySelectorAll('.script-write');
+      const serviceRows = document.querySelectorAll('.service-row');
+      const reviewsTrack = document.getElementById('reviews-track');
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        scriptWords.forEach((el) => el.classList.add('is-visible'));
+        serviceRows.forEach((el) => el.classList.add('is-visible'));
+        if (reviewsTrack) reviewsTrack.classList.add('is-visible');
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const target = entry.target;
+
+              if (target.id === 'services-list') {
+                serviceRows.forEach((row, idx) => {
+                  setTimeout(() => row.classList.add('is-visible'), idx * 70);
+                });
+              } else {
+                target.classList.add('is-visible');
+              }
+              io.unobserve(target);
+            });
+          },
+          { threshold: 0.2 }
+        );
+
+        scriptWords.forEach((el) => io.observe(el));
+        const servicesList = document.getElementById('services-list');
+        if (servicesList) io.observe(servicesList);
+        if (reviewsTrack) io.observe(reviewsTrack);
+      }
+
+      // 3. Subtle scroll parallax on the espresso band
+      const coffeeBand = document.getElementById('coffee-band');
+      const espressoImg = document.getElementById('parallax-espresso');
+
+      if (!reducedMotion && coffeeBand && espressoImg) {
+        let ticking = false;
+        const updateParallax = () => {
+          ticking = false;
+          const rect = coffeeBand.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (rect.bottom < 0 || rect.top > vh) return;
+          const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const offset = Math.max(-45, Math.min(45, progress * 55));
+          espressoImg.style.transform = `translate3d(0, ${offset}px, 0)`;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true }
+        );
+        updateParallax();
+      }
+
+      // 4. Reviews carousel arrows (358px per step)
+      const viewport = document.getElementById('reviews-viewport');
+      const prevBtn = document.getElementById('rev-prev');
+      const nextBtn = document.getElementById('rev-next');
+
+      if (viewport && prevBtn && nextBtn) {
+        const step = 358;
+        prevBtn.addEventListener('click', () => {
+          viewport.scrollBy({ left: -step, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+          viewport.scrollBy({ left: step, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

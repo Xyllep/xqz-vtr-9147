@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto life — Автосервис, автотехцентр в Коломне</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #18181b;
+      --bg-light: #ffffff;
+      --bg-card: #161619;
+      --bg-hero-fallback: #b8b7b2;
+      --ink-dark: #eeeeee;
+      --ink-light: #171719;
+      --ink-black: #111111;
+      --ink-pure-black: #000000;
+      --muted-1: #aaaaaa;
+      --muted-2: #bbbbbb;
+      --muted-3: #999999;
+      --tile-catalog: #c8c6c2;
+      --tile-gallery: #27272a;
+      --tile-contact: #bbbbbb;
+      --accent-orange: #EA580C;
+      --accent-submit: #e95b0c;
+      --accent-star: #e8580b;
+      --accent-wa: #2cbf4c;
+      --accent-emergency: #e53935;
+      --line-light: #dddddd;
+      --line-table: #e9e9e9;
+      --line-card: #eeeeee;
+      --line-field: #151515;
+      --line-chip: #666666;
+      --map-bg: #f6f5f7;
+      --map-road: #ffffff;
+      --map-casing: #e8e8e8;
+      --map-highway: #e25364;
+      --map-river: #3d8fe0;
+      --map-label: #222222;
+      --map-pin: #1d9bf0;
+      --map-scale: #cccccc;
+      --side-margin: 31px;
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-dark);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .band-inner {
+      width: 100%;
+      padding-left: var(--side-margin);
+      padding-right: var(--side-margin);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 790px;
+      background-color: var(--bg-hero-fallback);
+      overflow: hidden;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      animation: heroSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(24, 24, 27, 0.78) 0%,
+        rgba(24, 24, 27, 0.62) 48%,
+        rgba(24, 24, 27, 0.42) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(24, 24, 27, 0.68) 0%,
+        rgba(24, 24, 27, 0.18) 32%,
+        rgba(24, 24, 27, 0.45) 100%
+      );
+      pointer-events: none;
+    }
+
+    @keyframes heroSettle {
+      from { transform: scale(1.04); }
+      to { transform: scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 32px var(--side-margin) 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      width: 100%;
+      opacity: 0;
+      animation: fadeIn 400ms ease-out 300ms forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .logo {
+      font-size: 40px;
+      line-height: 40px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -2px;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-address {
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .header-phones {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .phone-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      line-height: 1.5;
+      min-height: 30px;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .phone-muted {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--muted-1);
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 46px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--ink-dark);
+      padding-bottom: 4px;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 1px;
+      background-color: var(--line-light);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: drawUnderline 250ms ease-out forwards;
+    }
+
+    .nav-link:nth-child(1)::after { animation-delay: 520ms; }
+    .nav-link:nth-child(2)::after { animation-delay: 580ms; }
+    .nav-link:nth-child(3)::after { animation-delay: 640ms; }
+    .nav-link:nth-child(4)::after { animation-delay: 700ms; }
+
+    @keyframes drawUnderline {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      animation: none;
+      transform: scaleX(1);
+      animation: retractRedraw 220ms ease-out forwards;
+    }
+
+    @keyframes retractRedraw {
+      0% { transform-origin: right center; transform: scaleX(1); }
+      49% { transform-origin: right center; transform: scaleX(0); }
+      50% { transform-origin: left center; transform: scaleX(0); }
+      100% { transform-origin: left center; transform: scaleX(1); }
+    }
+
+    /* Hero Headline */
+    .hero-headline {
+      margin-top: 108px;
+      font-size: 46px;
+      line-height: 47px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--ink-dark);
+    }
+
+    .headline-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .headline-line {
+      display: block;
+      transform: translateY(105%);
+      animation: uncoverLine 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .headline-mask:nth-child(1) .headline-line { animation-delay: 120ms; }
+    .headline-mask:nth-child(2) .headline-line { animation-delay: 210ms; }
+
+    @keyframes uncoverLine {
+      from { transform: translateY(105%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Hero Form */
+    .hero-form-wrap {
+      margin-top: 25px;
+      width: 630px;
+      max-width: 100%;
+      margin-left: calc(54% - 630px);
+      opacity: 0;
+      animation: fadeIn 400ms ease-out 300ms forwards;
+    }
+
+    .hero-form-title {
+      font-size: 46px;
+      line-height: 46px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .field-input,
+    .field-select {
+      height: 46px;
+      width: 100%;
+      background-color: rgba(24, 24, 27, 0.65);
+      border: 1px solid var(--line-field);
+      border-radius: 3px;
+      padding: 0 12px;
+      font-size: 20px;
+      color: var(--ink-dark);
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--muted-1);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--accent-orange);
+    }
+
+    .service-select-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-light);
+      color: var(--ink-pure-black);
+      font-size: 16px;
+      line-height: 20px;
+      padding: 5px 10px;
+      border-radius: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 350px;
+      max-width: 100%;
+    }
+
+    .field-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .field-select option {
+      background-color: var(--bg-dark);
+      color: var(--ink-dark);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--ink-dark);
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-submit {
+      margin-top: 25px;
+      margin-bottom: 20px;
+      width: 100%;
+      height: 46px;
+      background-color: var(--ink-black);
+      color: var(--accent-submit);
+      border: none;
+      border-radius: 3px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #27272a;
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .form-status {
+      min-height: 24px;
+      font-size: 16px;
+      color: var(--ink-dark);
+    }
+
+    /* ================= CATALOG ================= */
+    .catalog-band {
+      background-color: var(--bg-light);
+      color: var(--ink-light);
+      padding-top: 32px;
+      padding-bottom: 63px;
+    }
+
+    .section-heading {
+      font-size: 46px;
+      line-height: 46px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .catalog-band .section-heading {
+      color: var(--ink-light);
+      margin-bottom: 24px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .catalog-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-tile {
+      position: relative;
+      width: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .catalog-tile {
+      height: 210px;
+      background-color: var(--tile-catalog);
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms ease;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.03);
+    }
+
+    .tile-reveal {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tile-reveal.is-visible {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .catalog-chip {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-light);
+      color: var(--ink-light);
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 400;
+      padding: 5px 8px;
+    }
+
+    .catalog-chip svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-orange);
+      flex-shrink: 0;
+    }
+
+    .service-rows {
+      margin-top: 18px;
+      list-style: none;
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+
+    .service-rows.is-visible {
+      opacity: 1;
+    }
+
+    .service-row {
+      border-top: 1px solid var(--line-table);
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 18px 0;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--ink-light);
+      cursor: default;
+    }
+
+    .service-row span {
+      display: inline-block;
+      transition: transform 180ms ease;
+    }
+
+    .service-row:hover span {
+      transform: translateX(4px);
+    }
+
+    /* ================= PRICES ================= */
+    .prices-band {
+      background-color: var(--bg-light);
+      color: var(--ink-light);
+      padding-top: 32px;
+      padding-bottom: 65px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 27px;
+      align-items: start;
+    }
+
+    .prices-left .section-heading {
+      color: var(--ink-light);
+      margin-bottom: 24px;
+    }
+
+    .prices-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--ink-light);
+    }
+
+    .prices-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .prices-table {
+      width: 100%;
+      min-width: 340px;
+      border-collapse: collapse;
+      font-size: 20px;
+      color: var(--ink-light);
+      text-align: left;
+    }
+
+    .prices-table tr {
+      position: relative;
+    }
+
+    .prices-table td {
+      padding: 18px 20px;
+      vertical-align: middle;
+      border-bottom: 1px solid transparent;
+      position: relative;
+    }
+
+    .prices-table tr::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--line-table);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .prices-table.is-visible tr::after {
+      transform: scaleX(1);
+    }
+
+    .prices-table.is-visible tr:nth-child(1)::after { transition-delay: 0ms; }
+    .prices-table.is-visible tr:nth-child(2)::after { transition-delay: 70ms; }
+    .prices-table.is-visible tr:nth-child(3)::after { transition-delay: 140ms; }
+    .prices-table.is-visible tr:nth-child(4)::after { transition-delay: 210ms; }
+
+    .price-figure-lg {
+      font-size: 38px;
+      line-height: 48px;
+      font-weight: 400;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 400ms ease 180ms, transform 400ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    }
+
+    .prices-table.is-visible .price-figure-lg {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= GALLERY ================= */
+    .gallery-band {
+      background-color: var(--bg-dark);
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 20px;
+      row-gap: 22px;
+    }
+
+    .gallery-tile {
+      height: 208px;
+      background-color: var(--tile-gallery);
+    }
+
+    /* ================= ABOUT ================= */
+    .about-band {
+      background-color: var(--bg-light);
+      color: var(--ink-light);
+      padding-top: 32px;
+      padding-bottom: 32px;
+      min-height: 410px;
+    }
+
+    .about-col {
+      margin-left: 33%;
+      max-width: 820px;
+    }
+
+    .about-col .section-heading {
+      color: var(--ink-light);
+      margin-bottom: 24px;
+    }
+
+    .about-col p {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink-light);
+    }
+
+    .about-col p + p {
+      margin-top: 24px;
+    }
+
+    /* ================= REVIEWS ================= */
+    .reviews-band {
+      background-color: var(--bg-dark);
+      color: var(--ink-dark);
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    .rating-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 20px;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+    }
+
+    .rating-muted {
+      color: var(--muted-2);
+    }
+
+    .reviews-band .section-heading {
+      color: var(--ink-dark);
+      margin-bottom: 32px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line-card);
+      border-radius: 5px;
+      padding: 24px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .review-card.is-visible {
+      opacity: 1;
+    }
+
+    .review-name {
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .review-role {
+      margin-top: 8px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--muted-1);
+    }
+
+    .review-text {
+      margin-top: 12px;
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--ink-dark);
+      flex: 1;
+    }
+
+    .review-date {
+      margin-top: 16px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--ink-dark);
+      text-align: right;
+    }
+
+    .btn-more {
+      margin-top: 24px;
+      background: transparent;
+      border: none;
+      color: var(--ink-dark);
+      font-size: 20px;
+      line-height: 1.4;
+      min-height: 44px;
+      padding: 8px 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .btn-more:hover {
+      color: var(--accent-orange);
+    }
+
+    /* ================= CONTACTS ================= */
+    .contacts-band {
+      background-color: var(--bg-light);
+      color: var(--ink-light);
+      padding-top: 32px;
+      padding-bottom: 64px;
+    }
+
+    .contacts-band .section-heading {
+      color: var(--ink-light);
+      margin-bottom: 24px;
+    }
+
+    .contacts-phones {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 420px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink-light);
+    }
+
+    .contacts-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+    }
+
+    .contacts-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      color: var(--ink-light);
+    }
+
+    .btn-reveal-phone {
+      background: transparent;
+      border: 1px solid var(--line-chip);
+      border-radius: 3px;
+      color: var(--ink-light);
+      font-size: 16px;
+      padding: 6px 12px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .btn-reveal-phone:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .contacts-gallery {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .contact-tile {
+      height: 205px;
+      background-color: var(--tile-contact);
+    }
+
+    /* Map */
+    .map-section {
+      position: relative;
+      margin-top: 20px;
+      width: 100%;
+      height: 585px;
+      background-color: var(--map-bg);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 500ms ease;
+    }
+
+    .map-section.is-visible {
+      opacity: 1;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-pin-anim {
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 420ms, opacity 300ms ease 420ms;
+    }
+
+    .map-section.is-visible .map-pin-anim {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .map-overlay {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: calc(100% - 60px);
+    }
+
+    .map-chip {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-light);
+      color: var(--ink-black);
+      border: 1px solid var(--line-chip);
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .map-address-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.92);
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 16px;
+      line-height: 20px;
+      color: var(--ink-light);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--ink-dark);
+      padding-top: 65px;
+      padding-bottom: 30px;
+      min-height: 225px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-credit {
+      font-size: 13px;
+      line-height: 16px;
+      color: var(--muted-2);
+    }
+
+    .footer-credit a {
+      color: var(--muted-3);
+      text-decoration: underline;
+    }
+
+    .footer-metro {
+      margin-top: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--ink-dark);
+    }
+
+    .metro-badge {
+      width: 24px;
+      height: 24px;
+      background-color: var(--ink-black);
+      color: var(--bg-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Icons */
+    .icon-glyph {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1200px) {
+      .hero-form-wrap {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .logo {
+        font-size: 28px;
+        line-height: 28px;
+      }
+
+      .site-header {
+        gap: 20px;
+      }
+
+      .header-address,
+      .phone-line,
+      .nav-link {
+        font-size: 16px;
+      }
+
+      .site-nav {
+        gap: 20px;
+      }
+
+      .hero-form-wrap {
+        width: 54%;
+        min-width: 460px;
+        margin-left: 0;
+      }
+
+      .section-heading,
+      .hero-form-title {
+        font-size: 38px;
+        line-height: 40px;
+      }
+
+      .catalog-grid,
+      .gallery-grid {
+        gap: 14px;
+      }
+
+      .catalog-tile,
+      .gallery-tile {
+        height: 180px;
+      }
+
+      .review-card {
+        padding: 18px;
+      }
+
+      .review-name {
+        font-size: 24px;
+        line-height: 30px;
+      }
+
+      .prices-list,
+      .prices-table {
+        font-size: 16px;
+      }
+
+      .price-figure-lg {
+        font-size: 28px;
+        line-height: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contacts-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-col {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --side-margin: 20px;
+      }
+
+      .site-header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .header-address,
+      .header-phones {
+        display: none;
+      }
+
+      .site-nav {
+        justify-content: flex-end;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 900px;
+      }
+
+      .hero-headline {
+        margin-top: 72px;
+        font-size: 38px;
+        line-height: 40px;
+      }
+
+      .hero-form-wrap {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .service-select-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .select-wrap {
+        width: 100%;
+      }
+
+      .catalog-grid,
+      .gallery-grid,
+      .reviews-grid,
+      .contacts-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .prices-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-name {
+        font-size: 22px;
+        line-height: 28px;
+      }
+
+      .review-card {
+        min-height: 260px;
+      }
+
+      .map-section {
+        height: 400px;
+      }
+
+      .map-overlay {
+        top: 16px;
+        left: 16px;
+        max-width: calc(100% - 32px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .hero-bg img {
+        transform: none;
+      }
+
+      .headline-line {
+        transform: none;
+      }
+
+      .site-header,
+      .hero-form-wrap,
+      .service-rows,
+      .review-card,
+      .map-section,
+      .map-pin-anim,
+      .price-figure-lg {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .tile-reveal {
+        clip-path: none !important;
+      }
+
+      .prices-table tr::after {
+        transform: scaleX(1) !important;
+      }
+
+      .nav-link::after {
+        transform: scaleX(1) !important;
+      }
+
+      .btn-submit {
+        transition: background-color 150ms ease !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img
+        src="https://picsum.photos/seed/autolife-garage-hero/1440/790"
+        alt="Интерьер автосервиса Auto life в Коломне: посты обслуживания, светлые ворота и рабочая зона"
+        data-img="0"
+        width="1440"
+        height="790"
+      >
+    </div>
+
+    <div class="hero-content">
+      <header class="site-header">
+        <a href="#top" class="logo">Auto life</a>
+
+        <div class="header-address">
+          <div>Московская область</div>
+          <div>г. Коломна, Репинский район</div>
+          <div>п. Воскресенское</div>
+        </div>
+
+        <div class="header-phones">
+          <a href="tel:+79151328355" class="phone-line mono">+7 915 132 83 55</a>
+          <a href="tel:+79151328355" class="phone-line mono">
+            <svg class="icon-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#e53935"/>
+              <path d="M8.5 7.5c.4-.4 1-.4 1.4 0l1.4 1.4c.4.4.4 1 0 1.4l-.8.8a8 8 0 0 0 2.4 2.4l.8-.8c.4-.4 1-.4 1.4 0l1.4 1.4c.4.4.4 1 0 1.4l-.8.8c-.9.9-2.4 1-3.6.3a13.5 13.5 0 0 1-4.7-4.7c-.7-1.2-.6-2.7.3-3.6l.8-.8z" fill="#ffffff"/>
+            </svg>
+            +79151328355
+          </a>
+          <a href="tel:84861460689" class="phone-muted mono">84861460689</a>
+          <span class="phone-muted mono">+7 915 132 ** **</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="#about" class="nav-link">О нас</a>
+          <a href="#catalog" class="nav-link">Каталог</a>
+          <a href="#reviews" class="nav-link">Отзывы</a>
+          <a href="#contacts" class="nav-link">Контакты</a>
+        </nav>
+      </header>
+
+      <h1 class="hero-headline">
+        <span class="headline-mask"><span class="headline-line">Auto service,</span></span>
+        <span class="headline-mask"><span class="headline-line">auto repair</span></span>
+      </h1>
+
+      <div class="hero-form-wrap">
+        <h2 class="hero-form-title">Оставить заявку</h2>
+        <form id="booking-form" novalidate>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="client-name" class="field-label">Имя</label>
+              <input id="client-name" name="name" type="text" class="field-input" placeholder="Ваше имя" required>
+            </div>
+            <div class="field-group">
+              <label for="client-phone" class="field-label">Телефон</label>
+              <input id="client-phone" name="phone" type="tel" class="field-input mono" placeholder="Ваш телефон" required>
+            </div>
+          </div>
+
+          <div class="service-select-row">
+            <label for="client-service" class="chip-label">Услуги</label>
+            <div class="select-wrap">
+              <select id="client-service" name="service" class="field-select">
+                <option value="">Выберите услугу</option>
+                <option value="Кузовной ремонт">Кузовной ремонт</option>
+                <option value="Автозапчасти">Автозапчасти</option>
+                <option value="Шиномонтаж">Шиномонтаж</option>
+                <option value="Сервис">Сервис</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Submit</button>
+          <div id="form-status" class="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog-band" id="catalog">
+    <div class="band-inner">
+      <h2 class="section-heading">Каталог</h2>
+
+      <div class="catalog-grid">
+        <article class="catalog-card">
+          <div class="photo-tile catalog-tile tile-reveal" data-delay="0">
+            <img
+              src="https://picsum.photos/seed/autolife-body-repair/340/210"
+              alt="Открытый багажник автомобиля в зоне кузовного ремонта"
+              data-img="1"
+              width="340"
+              height="210"
+            >
+            <div class="catalog-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2-2 2.2-2.2z"/>
+              </svg>
+              <span>Кузовной ремонт</span>
+            </div>
+          </div>
+          <ul class="service-rows">
+            <li class="service-row"><span>Восстановление геометрии кузова</span></li>
+            <li class="service-row"><span>Сварочные работы</span></li>
+            <li class="service-row"><span>Правка вмятин</span></li>
+          </ul>
+        </article>
+
+        <article class="catalog-card">
+          <div class="photo-tile catalog-tile tile-reveal" data-delay="80">
+            <img
+              src="https://picsum.photos/seed/autolife-autoparts/340/210"
+              alt="Задняя часть автомобиля и оптика — подбор автозапчастей"
+              data-img="1"
+              width="340"
+              height="210"
+            >
+            <div class="catalog-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 .9-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5.9H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1z"/>
+              </svg>
+              <span>Автозапчасти</span>
+            </div>
+          </div>
+          <ul class="service-rows">
+            <li class="service-row"><span>Запчасти для легковых автомобилей</span></li>
+            <li class="service-row"><span>Запчасти для коммерческого транспорта</span></li>
+          </ul>
+        </article>
+
+        <article class="catalog-card">
+          <div class="photo-tile catalog-tile tile-reveal" data-delay="160">
+            <img
+              src="https://picsum.photos/seed/autolife-tire-service/340/210"
+              alt="Ходовая часть и детали подвески автомобиля на подъёмнике"
+              data-img="1"
+              width="340"
+              height="210"
+            >
+            <div class="catalog-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="3" x2="12" y2="9"/>
+                <line x1="12" y1="15" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="9" y2="12"/>
+                <line x1="15" y1="12" x2="21" y2="12"/>
+              </svg>
+              <span>Шиномонтаж</span>
+            </div>
+          </div>
+          <ul class="service-rows">
+            <li class="service-row"><span>Замена шин</span></li>
+            <li class="service-row"><span>Балансировка колес</span></li>
+            <li class="service-row"><span>Ремонт камер</span></li>
+          </ul>
+        </article>
+
+        <article class="catalog-card">
+          <div class="photo-tile catalog-tile tile-reveal" data-delay="240">
+            <img
+              src="https://picsum.photos/seed/autolife-maintenance/340/210"
+              alt="Автомобиль в сервисном боксе на плановом обслуживании"
+              data-img="1"
+              width="340"
+              height="210"
+            >
+            <div class="catalog-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18"/>
+                <path d="M7 8l5-5 5 5"/>
+                <rect x="6" y="13" width="12" height="6" rx="1"/>
+              </svg>
+              <span>Сервис</span>
+            </div>
+          </div>
+          <ul class="service-rows">
+            <li class="service-row"><span>Замена масла</span></li>
+            <li class="service-row"><span>Диагностика двигателя</span></li>
+            <li class="service-row"><span>Замена ремней</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="prices-band" id="prices">
+    <div class="band-inner">
+      <div class="prices-grid">
+        <div class="prices-left">
+          <h2 class="section-heading">Цены на услуги</h2>
+          <ul class="prices-list">
+            <li>Кузовной ремонт</li>
+            <li>Автозапчасти</li>
+            <li>Шиномонтаж</li>
+            <li>Сервис</li>
+          </ul>
+        </div>
+
+        <div class="prices-table-wrap">
+          <table class="prices-table" id="prices-table">
+            <tbody>
+              <tr>
+                <td>Кузовной ремонт</td>
+                <td><span class="price-figure-lg mono">от 1000₽</span></td>
+              </tr>
+              <tr>
+                <td>Автозапчасти</td>
+                <td>по запросу</td>
+              </tr>
+              <tr>
+                <td>Шиномонтаж</td>
+                <td class="mono">от 500₽</td>
+              </tr>
+              <tr>
+                <td>Сервис</td>
+                <td class="mono">от 300₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-band" aria-label="Галерея работ">
+    <div class="band-inner">
+      <div class="gallery-grid">
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="0">
+          <img src="https://picsum.photos/seed/autolife-work-1/340/208" alt="Механик у открытого капота белого автомобиля" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="70">
+          <img src="https://picsum.photos/seed/autolife-work-2/340/208" alt="Диагностика моторного отсека" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="140">
+          <img src="https://picsum.photos/seed/autolife-work-3/340/208" alt="Открытая дверь и салон автомобиля в боксе" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="210">
+          <img src="https://picsum.photos/seed/autolife-work-4/340/208" alt="Светлый автомобиль с открытым багажником на ремонте" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="280">
+          <img src="https://picsum.photos/seed/autolife-work-5/340/208" alt="Задняя часть тёмного автомобиля с включёнными фонарями" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="350">
+          <img src="https://picsum.photos/seed/autolife-work-6/340/208" alt="Рабочий проход автосервиса и сервисный автомобиль" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="420">
+          <img src="https://picsum.photos/seed/autolife-work-7/340/208" alt="Боковой профиль автомобиля в ремонтной зоне" data-img="2" width="340" height="208">
+        </div>
+        <div class="photo-tile gallery-tile tile-reveal" data-delay="490">
+          <img src="https://picsum.photos/seed/autolife-work-8/340/208" alt="Осмотр днища и колёс автомобиля" data-img="2" width="340" height="208">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-band" id="about">
+    <div class="band-inner">
+      <div class="about-col">
+        <h2 class="section-heading">О нас</h2>
+        <p>Auto life - это современный автосервис в Коломне, который предоставляет полный спектр услуг по обслуживанию, ремонту автомобилей и продаже запчастей. Наша основная цель - обеспечить клиентов высоким качеством услуг, доступными ценами и быстрым обслуживанием.</p>
+        <p>Наши мастера обладают большим опытом в сфере автомобильного сервиса, что позволяет нам эффективно решать любые задачи, связанные с диагностикой, ремонтом и обслуживанием автомобилей.</p>
+        <p>Мы используем только оригинальные запчасти и современное оборудование, что гарантирует долговечность и надежность выполненных работ. Клиенты могут быть уверены, что их автомобиль получит качественный уход.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-band" id="reviews">
+    <div class="band-inner">
+      <div class="rating-line">
+        <span class="mono">5.0</span>
+        <svg class="icon-glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5-4.8-4.6 6.6-.9L12 2.5z" fill="#e8580b"/>
+        </svg>
+        <span class="mono">93 отзыва</span>
+        <span class="rating-muted">на Яндекс Картах</span>
+      </div>
+
+      <h2 class="section-heading">Отзывы</h2>
+
+      <div class="reviews-grid" id="reviews-grid">
+        <article class="review-card" data-delay="0">
+          <h3 class="review-name">Екатерина А.</h3>
+          <div class="review-role">Владелец Lada Vesta</div>
+          <p class="review-text">Приехали поменять резину. Все очень хорошо, быстро, профессионально все поменяли, проконсультировали на счет колодок и дисков. Очень рекомендую данный автосервис!)</p>
+          <div class="review-date mono">23 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="50">
+          <h3 class="review-name">Михаил Дмитренко</h3>
+          <div class="review-role">Владелец Kia Rio</div>
+          <p class="review-text">Хорошие ребята. Достаточно быстро и главное качественно делают свою работу</p>
+          <div class="review-date mono">7 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="100">
+          <h3 class="review-name">Власенков А.В.</h3>
+          <div class="review-role">Владелец Hyundai Solaris</div>
+          <p class="review-text">Хороший сервис,хорошие специалисты)</p>
+          <div class="review-date mono">15 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="150">
+          <h3 class="review-name">петр низгуренко</h3>
+          <div class="review-role">Владелец Lada Granta</div>
+          <p class="review-text">Отличный сервис все на высоте опытные мастера выше класс 👍👍👍👍</p>
+          <div class="review-date mono">2 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="200">
+          <h3 class="review-name">Екатерина А.</h3>
+          <div class="review-role">Владелец Lada Vesta</div>
+          <p class="review-text">Приехали поменять резину. Все очень хорошо, быстро, профессионально все поменяли, проконсультировали на счет колодок и дисков. Очень рекомендую данный автосервис!)</p>
+          <div class="review-date mono">23 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="250">
+          <h3 class="review-name">Власенков А.В.</h3>
+          <div class="review-role">Владелец Hyundai Solaris</div>
+          <p class="review-text">Хороший сервис,хорошие специалисты)</p>
+          <div class="review-date mono">15 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="300">
+          <h3 class="review-name">Михаил Дмитренко</h3>
+          <div class="review-role">Владелец Kia Rio</div>
+          <p class="review-text">Хорошие ребята. Достаточно быстро и главное качественно делают свою работу</p>
+          <div class="review-date mono">7 ноября</div>
+        </article>
+
+        <article class="review-card" data-delay="350">
+          <h3 class="review-name">петр низгуренко</h3>
+          <div class="review-role">Владелец Lada Granta</div>
+          <p class="review-text">Отличный сервис все на высоте опытные мастера выше класс 👍👍👍👍</p>
+          <div class="review-date mono">2 ноября</div>
+        </article>
+      </div>
+
+      <button type="button" class="btn-more" id="btn-more-reviews">Показать ещё</button>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="contacts-band" id="contacts">
+    <div class="band-inner">
+      <h2 class="section-heading">Контакты</h2>
+
+      <div class="contacts-phones">
+        <a href="tel:+79151328355" class="contacts-link mono">+7 915 132 83 55</a>
+
+        <a href="tel:+79151328355" class="contacts-link mono">
+          <svg class="icon-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#e53935"/>
+            <path d="M8.5 7.5c.4-.4 1-.4 1.4 0l1.4 1.4c.4.4.4 1 0 1.4l-.8.8a8 8 0 0 0 2.4 2.4l.8-.8c.4-.4 1-.4 1.4 0l1.4 1.4c.4.4.4 1 0 1.4l-.8.8c-.9.9-2.4 1-3.6.3a13.5 13.5 0 0 1-4.7-4.7c-.7-1.2-.6-2.7.3-3.6l.8-.8z" fill="#ffffff"/>
+          </svg>
+          +79151328355
+        </a>
+
+        <div class="contacts-phone-row">
+          <span id="masked-phone" class="mono">+7 915 132 ** **</span>
+          <button type="button" class="btn-reveal-phone" id="btn-reveal-phone">Показать</button>
+        </div>
+
+        <a href="https://wa.me/79151328355" target="_blank" rel="noopener noreferrer" class="contacts-link">
+          <svg class="icon-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#2cbf4c"/>
+            <path d="M8.8 7.8c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1l-.6.6a6.4 6.4 0 0 0 2 2l.6-.6c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1l-.6.6c-.7.7-1.9.8-2.9.2a10.8 10.8 0 0 1-3.7-3.7c-.6-1-.5-2.2.2-2.9l.6-.6z" fill="#ffffff"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="contacts-gallery">
+      <div class="photo-tile contact-tile">
+        <img src="https://picsum.photos/seed/autolife-exterior-1/340/205" alt="Белый компактный автомобиль на парковке у автосервиса" data-img="3" width="340" height="205">
+      </div>
+      <div class="photo-tile contact-tile">
+        <img src="https://picsum.photos/seed/autolife-exterior-2/340/205" alt="Белый хэтчбек на площадке перед въездом" data-img="3" width="340" height="205">
+      </div>
+      <div class="photo-tile contact-tile">
+        <img src="https://picsum.photos/seed/autolife-exterior-3/340/205" alt="Ряд автомобилей клиентов у здания техцентра" data-img="3" width="340" height="205">
+      </div>
+      <div class="photo-tile contact-tile">
+        <img src="https://picsum.photos/seed/autolife-exterior-4/340/205" alt="Белый автомобиль в ремонтном боксе" data-img="3" width="340" height="205">
+      </div>
+    </div>
+
+    <div class="map-section" id="map-section">
+      <div class="map-overlay">
+        <span class="map-chip">Заезд</span>
+        <span class="map-address-pill">
+          <svg class="icon-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#1d9bf0"/>
+            <circle cx="12" cy="9" r="2.6" fill="#ffffff"/>
+          </svg>
+          Auto life, Московская область, Коломна, Репинский район, Воскресенское
+        </span>
+      </div>
+
+      <svg class="map-svg" viewBox="0 0 1440 585" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Карта проезда к автосервису Auto life в Коломне">
+        <rect width="1440" height="585" fill="#f6f5f7"/>
+
+        <!-- Oka River -->
+        <path d="M-20 40 C 120 120, 170 260, 110 410 C 80 485, 130 545, 220 605 L -20 605 Z" fill="#3d8fe0" opacity="0.88"/>
+        <text x="58" y="325" fill="#ffffff" font-family="Roboto, sans-serif" font-size="14" font-weight="700" letter-spacing="2" transform="rotate(-68 58 325)">ОКА</text>
+
+        <!-- Secondary Streets (casing + white fill) -->
+        <g stroke="#e8e8e8" stroke-width="10" stroke-linecap="round" fill="none">
+          <path d="M 180 120 L 1380 120"/>
+          <path d="M 220 230 L 1410 230"/>
+          <path d="M 200 350 L 1420 350"/>
+          <path d="M 260 470 L 1380 470"/>
+          <path d="M 380 20 L 380 570"/>
+          <path d="M 640 20 L 640 570"/>
+          <path d="M 960 20 L 960 570"/>
+          <path d="M 1210 20 L 1210 570"/>
+        </g>
+        <g stroke="#ffffff" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M 180 120 L 1380 120"/>
+          <path d="M 220 230 L 1410 230"/>
+          <path d="M 200 350 L 1420 350"/>
+          <path d="M 260 470 L 1380 470"/>
+          <path d="M 380 20 L 380 570"/>
+          <path d="M 640 20 L 640 570"/>
+          <path d="M 960 20 L 960 570"/>
+          <path d="M 1210 20 L 1210 570"/>
+        </g>
+
+        <!-- Gorkovoy / Moskovskoe Highway -->
+        <path d="M 540 -10 C 620 140, 740 240, 820 370 C 875 460, 960 530, 1080 600" stroke="#e25364" stroke-width="9" fill="none" stroke-linecap="round"/>
+
+        <!-- Street & Area Labels -->
+        <g fill="#222222" font-family="Roboto, sans-serif" font-size="14">
+          <text x="565" y="74">Горьковское ш.</text>
+          <text x="770" y="305" font-weight="700">КАМАЗ</text>
+          <text x="905" y="512">Московское ш.</text>
+          <text x="410" y="112">Пролетарский проспект</text>
+          <text x="720" y="112">ул. Пушкина</text>
+          <text x="1010" y="112">ул. Кирова</text>
+          <text x="410" y="222">ул. Гагарина</text>
+          <text x="750" y="222">ул. Куйбышева</text>
+          <text x="1030" y="222">ул. Ленина</text>
+          <text x="405" y="342">Ленинский проспект</text>
+          <text x="990" y="342">ул. Пролетарская</text>
+          <text x="420" y="462">ул. Советская</text>
+          <text x="1020" y="462">ул. Строителей</text>
+
+          <text x="230" y="175" font-weight="700">Поселок Заречье</text>
+          <text x="735" y="175" font-weight="700">Воскресенское</text>
+          <text x="1110" y="175">Куликовка</text>
+          <text x="240" y="405">Заречье</text>
+          <text x="1140" y="405">Кисель</text>
+        </g>
+
+        <!-- Location Pin -->
+        <g class="map-pin-anim">
+          <path d="M 760 226 C 749 226 740 235 740 246 C 740 261 760 284 760 284 C 760 284 780 261 780 246 C 780 235 771 226 760 226 Z" fill="#1d9bf0"/>
+          <circle cx="760" cy="246" r="6.5" fill="#ffffff"/>
+        </g>
+
+        <!-- Scale Rule -->
+        <g transform="translate(30, 545)">
+          <line x1="0" y1="0" x2="100" y2="0" stroke="#cccccc" stroke-width="2"/>
+          <line x1="0" y1="-5" x2="0" y2="5" stroke="#cccccc" stroke-width="2"/>
+          <line x1="100" y1="-5" x2="100" y2="5" stroke="#cccccc" stroke-width="2"/>
+          <text x="0" y="-10" fill="#222222" font-family="Roboto Mono, monospace" font-size="14">100 м</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="band-inner">
+      <div class="footer-top">
+        <a href="#top" class="logo">Auto life</a>
+        <div class="footer-credit">
+          Сайт создан в <a href="#top">Conells site builder</a>
+        </div>
+      </div>
+
+      <div class="footer-metro">
+        <span class="metro-badge" aria-hidden="true">M</span>
+        <span>м. Автозаводская</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Scroll reveals
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          var revealObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+              var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+              setTimeout(function () {
+                el.classList.add('is-visible');
+                if (el.classList.contains('catalog-tile')) {
+                  var card = el.closest('.catalog-card');
+                  if (card) {
+                    var rows = card.querySelector('.service-rows');
+                    if (rows) rows.classList.add('is-visible');
+                  }
+                }
+              }, delay);
+              obs.unobserve(el);
+            });
+          }, { threshold: 0.15 });
+
+          document.querySelectorAll('.tile-reveal, #prices-table, .review-card, #map-section').forEach(function (el) {
+            revealObserver.observe(el);
+          });
+        } else {
+          document.querySelectorAll('.tile-reveal, .service-rows, #prices-table, .review-card, #map-section').forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+
+        // Booking form
+        var form = document.getElementById('booking-form');
+        var statusEl = document.getElementById('form-status');
+        if (form && statusEl) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = (document.getElementById('client-name').value || '').trim();
+            var phone = (document.getElementById('client-phone').value || '').trim();
+            if (!name || !phone) {
+              statusEl.textContent = 'Пожалуйста, укажите имя и телефон.';
+              return;
+            }
+            statusEl.textContent = 'Заявка отправлена. Мы перезвоним вам в ближайшее время.';
+            form.reset();
+          });
+        }
+
+        // Reveal masked phone
+        var revealBtn = document.getElementById('btn-reveal-phone');
+        var maskedPhone = document.getElementById('masked-phone');
+        if (revealBtn && maskedPhone) {
+          revealBtn.addEventListener('click', function () {
+            maskedPhone.textContent = '+7 915 132 83 55';
+            revealBtn.style.display = 'none';
+          });
+        }
+
+        // More reviews toggle
+        var moreBtn = document.getElementById('btn-more-reviews');
+        if (moreBtn) {
+          moreBtn.addEventListener('click', function () {
+            moreBtn.textContent = 'Показаны все актуальные отзывы';
+            moreBtn.disabled = true;
+            moreBtn.style.opacity = '0.7';
+            moreBtn.style.cursor = 'default';
+          });
+        }
+      } catch (err) {
+        document.querySelectorAll('.tile-reveal, .service-rows, #prices-table, .review-card, #map-section').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

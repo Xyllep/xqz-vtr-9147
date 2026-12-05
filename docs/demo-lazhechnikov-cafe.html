@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Литературное кафе Лажечников — Коломна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:wght@400;700&family=Roboto+Condensed:wght@700&family=Tinos:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f3e3;
+      --burgundy: #482220;
+      --orange: #e67d21;
+      --gold: #d9b952;
+      --map-bg: #f6e58e;
+      --map-street: #2d2d2d;
+      --map-title: #111111;
+      --map-label: #6e6e6e;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--burgundy);
+      font-family: 'Arimo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+
+    /* Band backgrounds */
+    .band-cream {
+      background-color: var(--paper);
+      color: var(--burgundy);
+    }
+
+    .band-burgundy {
+      background-color: var(--burgundy);
+      color: var(--paper);
+    }
+
+    /* Header */
+    .site-header {
+      height: 128px;
+      display: flex;
+      align-items: center;
+      background-color: var(--paper);
+      color: var(--burgundy);
+      opacity: 0;
+      animation: fadeOnly 400ms ease-out forwards;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 78px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Arimo', sans-serif;
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav-link {
+      font-family: 'Arimo', sans-serif;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--burgundy);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 10px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--burgundy);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms ease-out;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      padding-top: 80px;
+      padding-bottom: 100px;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-family: 'Tinos', serif;
+      font-size: 72px;
+      line-height: 80px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--paper);
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .line-reveal {
+      display: block;
+      transform: translateY(24px);
+      opacity: 0;
+      animation: baselineUncover 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .line-reveal.delay-1 {
+      animation-delay: 150ms;
+    }
+
+    .line-reveal.delay-2 {
+      animation-delay: 270ms;
+    }
+
+    .hero-lead {
+      margin-top: 45px;
+      max-width: 860px;
+      font-family: 'Tinos', serif;
+      font-size: 25px;
+      line-height: 31px;
+      font-weight: 400;
+      color: var(--paper);
+      opacity: 0;
+      animation: fadeOnly 500ms ease-out 600ms forwards;
+    }
+
+    .hero-actions {
+      margin-top: 75px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeOnly 500ms ease-out 600ms forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 19px 35px;
+      background-color: var(--orange);
+      color: var(--white);
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, transform 120ms ease-out;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--gold);
+      color: var(--burgundy);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .hero-vignette {
+      position: absolute;
+      right: 35px;
+      bottom: 25px;
+      width: 140px;
+      height: 115px;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(1.04);
+      animation: vignetteSettle 900ms ease-out 900ms forwards;
+      pointer-events: none;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Tinos', serif;
+      font-size: 64px;
+      line-height: 72px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      text-align: center;
+    }
+
+    .scroll-title-inner {
+      display: inline-block;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out;
+    }
+
+    .is-visible .scroll-title-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Menu Band */
+    .menu-band {
+      position: relative;
+      padding-top: 80px;
+      padding-bottom: 90px;
+    }
+
+    .menu-corner {
+      position: absolute;
+      width: 140px;
+      height: 115px;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 900ms ease-out, transform 900ms ease-out;
+      pointer-events: none;
+    }
+
+    .menu-corner.tl { top: 35px; left: 5%; transition-delay: 100ms; }
+    .menu-corner.tr { top: 35px; right: 5%; transition-delay: 200ms; }
+    .menu-corner.bl { bottom: 30px; left: 5%; transition-delay: 300ms; }
+    .menu-corner.br { bottom: 30px; right: 5%; transition-delay: 400ms; }
+
+    .menu-band.is-visible .menu-corner {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .menu-intro {
+      margin: 45px auto 0;
+      max-width: 850px;
+      text-align: center;
+      font-family: 'Tinos', serif;
+      font-size: 25px;
+      line-height: 31px;
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+
+    .menu-tables {
+      margin-top: 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-group {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .menu-group + .menu-group {
+      margin-top: 50px;
+    }
+
+    .menu-group-heading {
+      font-family: 'Tinos', serif;
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+
+    .menu-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+    .menu-item-name {
+      font-family: 'Tinos', serif;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+
+    .menu-item-note {
+      font-family: 'Arimo', sans-serif;
+      font-size: 17px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--burgundy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Reviews Band */
+    .reviews-band {
+      padding-top: 85px;
+      padding-bottom: 90px;
+    }
+
+    .rating-row {
+      margin-top: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .rating-score {
+      font-family: 'Arimo', sans-serif;
+      font-size: 36px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--paper);
+    }
+
+    .rating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-icon {
+      width: 22px;
+      height: 22px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 300ms ease-out, transform 300ms ease-out;
+    }
+
+    .reviews-band.is-visible .star-icon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reviews-band.is-visible .star-icon:nth-child(1) { transition-delay: 0ms; }
+    .reviews-band.is-visible .star-icon:nth-child(2) { transition-delay: 80ms; }
+    .reviews-band.is-visible .star-icon:nth-child(3) { transition-delay: 160ms; }
+    .reviews-band.is-visible .star-icon:nth-child(4) { transition-delay: 240ms; }
+    .reviews-band.is-visible .star-icon:nth-child(5) { transition-delay: 320ms; }
+
+    .rating-count {
+      font-family: 'Arimo', sans-serif;
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--paper);
+    }
+
+    .rating-more {
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--paper);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .quotes-grid {
+      margin: 30px auto 0;
+      max-width: 1150px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px;
+      opacity: 0;
+      transition: opacity 500ms ease-out 200ms;
+    }
+
+    .reviews-band.is-visible .quotes-grid {
+      opacity: 1;
+    }
+
+    .quote-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .quote-card.extra-review {
+      display: none;
+    }
+
+    .quotes-grid.show-extra .quote-card.extra-review {
+      display: flex;
+    }
+
+    .quote-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .quote-body {
+      flex: 1;
+    }
+
+    .quote-text {
+      font-family: 'Tinos', serif;
+      font-size: 22px;
+      line-height: 29px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    .quote-author {
+      margin-top: 20px;
+      font-family: 'Tinos', serif;
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    .quote-date {
+      margin-top: 8px;
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--paper);
+      opacity: 0.85;
+    }
+
+    /* Contacts Band */
+    .contacts-band {
+      padding-top: 80px;
+      padding-bottom: 95px;
+    }
+
+    .contacts-lead {
+      margin: 45px auto 0;
+      max-width: 860px;
+      text-align: center;
+      font-family: 'Tinos', serif;
+      font-size: 25px;
+      line-height: 31px;
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+
+    .map-frame {
+      margin-top: 55px;
+      width: 100%;
+      height: 740px;
+      background-color: var(--map-bg);
+      position: relative;
+      overflow: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .contacts-band.is-visible .map-frame {
+      clip-path: inset(0 0 0% 0);
+    }
+
+    .city-map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-pin-group {
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 300ms ease-out 900ms, opacity 300ms ease-out 900ms;
+    }
+
+    .contacts-band.is-visible .map-pin-group {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .address-row {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr 2fr 2fr;
+      gap: 30px;
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+
+    .address-col a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-top: 85px;
+      padding-bottom: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--paper);
+    }
+
+    .footer-slogan {
+      margin-top: 25px;
+      font-family: 'Tinos', serif;
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    .footer-socials {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-link {
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--paper);
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--paper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms ease-out;
+    }
+
+    .footer-link:hover::after,
+    .footer-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .footer-middle {
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    .footer-bottom {
+      margin-top: 65px;
+      text-align: center;
+      font-family: 'Arimo', sans-serif;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Keyframes */
+    @keyframes fadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes baselineUncover {
+      from {
+        transform: translateY(24px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes vignetteSettle {
+      from {
+        opacity: 0;
+        transform: scale(1.04);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .quotes-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 750px) {
+      .site-header {
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .brand {
+        gap: 16px;
+      }
+
+      .brand-logo {
+        width: 45px;
+        height: 49px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+        line-height: 22px;
+      }
+
+      .site-nav {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 16px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 48px;
+        padding-bottom: 56px;
+      }
+
+      .hero-title {
+        font-size: 44px;
+        line-height: 50px;
+      }
+
+      .hero-lead,
+      .menu-intro,
+      .contacts-lead {
+        font-size: 19px;
+        line-height: 25px;
+      }
+
+      .hero-actions {
+        margin-top: 40px;
+      }
+
+      .hero-vignette {
+        position: static;
+        width: 90px;
+        height: 75px;
+        margin-top: 32px;
+      }
+
+      .section-title {
+        font-size: 42px;
+        line-height: 48px;
+      }
+
+      .menu-corner {
+        width: 65px;
+        height: 55px;
+      }
+
+      .menu-tables {
+        margin-top: 48px;
+      }
+
+      .menu-group {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .menu-item-name {
+        font-size: 18px;
+        line-height: 24px;
+      }
+
+      .menu-item-note {
+        font-size: 14px;
+        line-height: 22px;
+      }
+
+      .quotes-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .map-frame {
+        height: 260px;
+      }
+
+      .address-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .footer-right {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .site-header,
+      .line-reveal,
+      .hero-lead,
+      .hero-actions,
+      .hero-vignette,
+      .scroll-title-inner,
+      .menu-corner,
+      .star-icon,
+      .quotes-grid,
+      .map-pin-group {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .map-frame {
+        clip-path: none !important;
+      }
+
+      .btn-primary {
+        transition: background-color 180ms ease-out !important;
+      }
+
+      .nav-link::after,
+      .footer-link::after {
+        transition: transform 200ms ease-out !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/4771617/2a0000019cdc353ee3995e2c3fd8901440a4/landing_logo"
+          alt="Логотип Литературное кафе Лажечников"
+          class="brand-logo"
+          width="72"
+          height="78"
+        >
+        <span class="brand-name">Литературное кафе Лажечников</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#about" class="nav-link">О нас</a>
+        <a href="#menu" class="nav-link">Каталог</a>
+        <a href="#reviews" class="nav-link">Отзывы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+        <a href="#contacts" class="nav-link">Как доехать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section id="about" class="band-burgundy hero">
+      <div class="container">
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-reveal delay-1">Литературное кафе</span></span>
+          <span class="line-mask"><span class="line-reveal delay-2">Лажечников</span></span>
+        </h1>
+        <p class="hero-lead">
+          Литературный салон «Кафе Лажечников» носит имя известного и любимого в XIX веке исторического романиста, видного общественного деятеля – уроженца Коломны Ивана Ивановича Лажечникова (1790–1869), человека с необычной судьбой, произведениями которого восхищался ещё Пушкин.
+        </p>
+        <div class="hero-actions">
+          <a href="tel:+79165831382" class="btn-primary">+7 916 583 13 82</a>
+        </div>
+        <img
+          src="https://picsum.photos/seed/lazhechnikov-river-engraving/140/115"
+          alt="illustration: cutout fine cream line engraving of a person in a long coat and headscarf standing at the edge of a frozen river with a boat on the ice below, on dark burgundy ground"
+          data-img="1"
+          class="hero-vignette"
+          width="140"
+          height="115"
+        >
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="band-cream menu-band" data-reveal>
+      <img
+        src="https://picsum.photos/seed/lazhechnikov-birds-engraving/140/115"
+        alt="illustration: cutout fine burgundy line engraving of a flock of birds flying over angled sun rays on cream paper"
+        data-img="2"
+        class="menu-corner tl"
+        width="140"
+        height="115"
+      >
+      <img
+        src="https://picsum.photos/seed/lazhechnikov-mill-engraving/140/115"
+        alt="illustration: cutout fine burgundy line engraving of a fulling mill with water wheel and bridge on cream paper"
+        data-img="2"
+        class="menu-corner tr"
+        width="140"
+        height="115"
+      >
+      <img
+        src="https://picsum.photos/seed/lazhechnikov-woman-engraving/140/115"
+        alt="illustration: cutout fine burgundy line engraving of a woman in a long dress and headscarf walking past a fence on cream paper"
+        data-img="2"
+        class="menu-corner bl"
+        width="140"
+        height="115"
+      >
+      <img
+        src="https://picsum.photos/seed/lazhechnikov-town-engraving/140/115"
+        alt="illustration: cutout fine burgundy line engraving of a low fortified town with towers under a cloudy sky on cream paper"
+        data-img="2"
+        class="menu-corner br"
+        width="140"
+        height="115"
+      >
+
+      <div class="container">
+        <h2 class="section-title">
+          <span class="line-mask"><span class="scroll-title-inner">Литературное меню</span></span>
+        </h2>
+        <p class="menu-intro">
+          В кафе «Лажечников» проходят литературные вечера для взрослых и занимательные полдники для детей. И самое главное, конечно, – литературное меню! Такого вы нигде больше не попробуете, потому что оно создано по мотивам блюд, упоминающихся в русской литературе, с привлечением старинной рецептуры и изумительной кулинарной фантазии влюблённых в своё дело людей.
+        </p>
+
+        <div class="menu-tables">
+          <div class="menu-group">
+            <h3 class="menu-group-heading">Завтраки и закуски</h3>
+            <div class="menu-rows">
+              <div class="menu-row">
+                <span class="menu-item-name">Английский завтрак по Карамзину</span>
+                <span class="menu-item-note">по мотивам классики</span>
+              </div>
+              <div class="menu-row">
+                <span class="menu-item-name">Салат английской королевы</span>
+                <span class="menu-item-note">старинная рецептура</span>
+              </div>
+              <div class="menu-row">
+                <span class="menu-item-name">Блины по Чехову</span>
+                <span class="menu-item-note">литературное меню</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-group">
+            <h3 class="menu-group-heading">Первые и основные блюда</h3>
+            <div class="menu-rows">
+              <div class="menu-row">
+                <span class="menu-item-name">Капустняк «Щи старорусские»</span>
+                <span class="menu-item-note">старинная рецептура</span>
+              </div>
+              <div class="menu-row">
+                <span class="menu-item-name">Котлета от князя-гурмана Одоевского</span>
+                <span class="menu-item-note">по мотивам классики</span>
+              </div>
+              <div class="menu-row">
+                <span class="menu-item-name">Домашняя лапша, приготовленная вручную на музейном производстве, с гусиным рийетом и с зернистой икрой</span>
+                <span class="menu-item-note">музейное производство</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-group">
+            <h3 class="menu-group-heading">Напитки</h3>
+            <div class="menu-rows">
+              <div class="menu-row">
+                <span class="menu-item-name">Кисель крестьян из имения Достоевских</span>
+                <span class="menu-item-note">старинная рецептура</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="band-burgundy reviews-band" data-reveal>
+      <div class="container">
+        <h2 class="section-title">
+          <span class="line-mask"><span class="scroll-title-inner">Отзывы</span></span>
+        </h2>
+
+        <div class="rating-row">
+          <span class="rating-score">5.0</span>
+          <div class="rating-stars" aria-label="Рейтинг 5 из 5 на Яндекс Картах">
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#d9b952" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#d9b952" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#d9b952" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#d9b952" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#d9b952" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>
+          </div>
+          <span class="rating-count">1698 отзывов на Яндекс Картах</span>
+          <button type="button" class="rating-more" id="toggleReviewsBtn">Показать ещё</button>
+        </div>
+
+        <div class="quotes-grid" id="quotesGrid">
+          <article class="quote-card">
+            <img
+              src="https://picsum.photos/seed/lazhechnikov-reviewer-portrait/80/80"
+              alt="Портрет гостя кафе"
+              data-img="3"
+              class="quote-avatar"
+              width="40"
+              height="40"
+            >
+            <div class="quote-body">
+              <p class="quote-text">Посетили данное место несколько дней назад и остались очень довольны! Удивительно вкусно, антуражно, красиво, атмосферно, и самое главное уютно. А ещё пианист Илья. Настоящий виртуоз! Создал настоящую атмосферу 19 века. Официанты очень милые и приятные. Хостес – улыбчивая вежливая женщина. Нам всё понравилось. Мы с женой в восторге! Обязательно вернёмся ещё раз</p>
+              <p class="quote-author">Данила</p>
+              <p class="quote-date">4 декабря</p>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <img
+              src="https://picsum.photos/seed/lazhechnikov-reviewer-portrait/80/80"
+              alt="Портрет гостя кафе"
+              data-img="3"
+              class="quote-avatar"
+              width="40"
+              height="40"
+            >
+            <div class="quote-body">
+              <p class="quote-text">Очень уютное место с аристократической сельской атмосферой! Настенные часы бьют, официанты как будто из ХXVIII века!)</p>
+              <p class="quote-author">Алексей М.</p>
+              <p class="quote-date">29 ноября</p>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <img
+              src="https://picsum.photos/seed/lazhechnikov-reviewer-portrait/80/80"
+              alt="Портрет гостя кафе"
+              data-img="3"
+              class="quote-avatar"
+              width="40"
+              height="40"
+            >
+            <div class="quote-body">
+              <p class="quote-text">Очень атмосферное,небольшое кафе,со своей изюминкой))порции небольшие,но наедаешься))заказали чай,а нам еще и вкусное варенье из яблочек принесли))</p>
+              <p class="quote-author">Эльмира</p>
+              <p class="quote-date">29 ноября</p>
+            </div>
+          </article>
+
+          <article class="quote-card extra-review">
+            <img
+              src="https://picsum.photos/seed/lazhechnikov-reviewer-portrait/80/80"
+              alt="Портрет гостя кафе"
+              data-img="3"
+              class="quote-avatar"
+              width="40"
+              height="40"
+            >
+            <div class="quote-body">
+              <p class="quote-text">Если знать что здесь - пройти мимо невозможно! Очень атмосферное место, буквально путешествие во времени!</p>
+              <p class="quote-author">Oleg z.</p>
+              <p class="quote-date">28 ноября</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="band-cream contacts-band" data-reveal>
+      <div class="container">
+        <h2 class="section-title">
+          <span class="line-mask"><span class="scroll-title-inner">Контакты</span></span>
+        </h2>
+        <p class="contacts-lead">
+          Московская область, Коломна, улица Лажечникова, 13. Открыто.
+        </p>
+
+        <div class="map-frame" role="img" aria-label="Карта Коломны с отметкой Литературного кафе Лажечников на улице Лажечникова, 13">
+          <svg class="city-map-svg" viewBox="0 0 1296 740" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <!-- Butter-yellow ground -->
+            <rect width="1296" height="740" fill="#f6e58e"/>
+
+            <!-- Rivers at the right -->
+            <path d="M980 0 C1010 140, 1120 220, 1080 390 C1040 530, 1180 620, 1296 680 L1296 0 Z" fill="#efe07a" stroke="#482220" stroke-width="2.5"/>
+            <path d="M1060 0 C1080 120, 1180 200, 1145 360 C1115 480, 1220 550, 1296 600" fill="none" stroke="#482220" stroke-width="2"/>
+
+            <!-- Land outlines & blocks -->
+            <path d="M0 180 L340 160 L540 280 L380 540 L0 480 Z" fill="none" stroke="#482220" stroke-width="2"/>
+            <path d="M580 120 L920 140 L980 440 L640 560 L480 360 Z" fill="none" stroke="#482220" stroke-width="2"/>
+
+            <!-- Diagonal main road -->
+            <path d="M440 740 L760 0" stroke="#482220" stroke-width="34"/>
+            <path d="M440 740 L760 0" stroke="#faf2b8" stroke-width="28"/>
+            <path d="M440 740 L760 0" stroke="#482220" stroke-width="2" stroke-dasharray="14 12"/>
+
+            <!-- Secondary streets -->
+            <path d="M0 320 L1296 290" stroke="#482220" stroke-width="14"/>
+            <path d="M0 320 L1296 290" stroke="#faf2b8" stroke-width="10"/>
+
+            <path d="M220 0 L390 740" stroke="#482220" stroke-width="12"/>
+            <path d="M220 0 L390 740" stroke="#faf2b8" stroke-width="8"/>
+
+            <path d="M120 560 L1180 480" stroke="#482220" stroke-width="12"/>
+            <path d="M120 560 L1180 480" stroke="#faf2b8" stroke-width="8"/>
+
+            <!-- Bridge over river -->
+            <rect x="1030" y="280" width="90" height="24" fill="#482220" transform="rotate(-3 1075 292)"/>
+            <rect x="1034" y="284" width="82" height="16" fill="#faf2b8" transform="rotate(-3 1075 292)"/>
+
+            <!-- Train station block upper left -->
+            <rect x="270" y="64" width="76" height="34" fill="#482220"/>
+            <text x="270" y="54" font-family="Arimo, sans-serif" font-size="16" fill="#6e6e6e">Ж.д. вокзал</text>
+            <text x="395" y="54" font-family="Arimo, sans-serif" font-size="16" fill="#6e6e6e">ПАЗ</text>
+
+            <!-- Church & house blocks with cross marks -->
+            <g fill="#482220">
+              <rect x="520" y="230" width="26" height="26"/>
+              <rect x="650" y="210" width="32" height="22"/>
+              <rect x="740" y="340" width="28" height="28"/>
+              <rect x="850" y="250" width="34" height="24"/>
+              <rect x="820" y="420" width="24" height="24"/>
+              <rect x="610" y="460" width="30" height="22"/>
+            </g>
+            <g stroke="#f6e58e" stroke-width="2">
+              <line x1="533" y1="235" x2="533" y2="251"/>
+              <line x1="525" y1="243" x2="541" y2="243"/>
+              <line x1="754" y1="346" x2="754" y2="362"/>
+              <line x1="746" y1="354" x2="762" y2="354"/>
+              <line x1="832" y1="424" x2="832" y2="440"/>
+              <line x1="824" y1="432" x2="840" y2="432"/>
+            </g>
+
+            <!-- Large city & street titles -->
+            <text x="58" y="210" font-family="'Roboto Condensed', sans-serif" font-size="140" font-weight="700" fill="#111111" letter-spacing="-2">КОЛОМНА</text>
+            <text x="470" y="640" font-family="'Gelasio', serif" font-size="70" font-weight="700" fill="#482220">ЛАЖЕЧНИКОВА</text>
+
+            <!-- Street names -->
+            <text x="520" y="135" font-family="Arimo, sans-serif" font-size="22" fill="#2d2d2d" transform="rotate(-66 520 135)">Варнавинское шоссе</text>
+            <text x="110" y="308" font-family="Arimo, sans-serif" font-size="22" fill="#2d2d2d">Улица Кирова</text>
+            <text x="720" y="286" font-family="Arimo, sans-serif" font-size="22" fill="#2d2d2d">Ленина</text>
+            <text x="890" y="486" font-family="Arimo, sans-serif" font-size="22" fill="#2d2d2d">Советская</text>
+            <text x="410" y="410" font-family="Arimo, sans-serif" font-size="22" fill="#2d2d2d">Лажечникова</text>
+            <text x="275" y="470" font-family="Arimo, sans-serif" font-size="22" fill="#2d2d2d" transform="rotate(77 275 470)">Цетлине</text>
+
+            <!-- Location pin just left of centre -->
+            <g class="map-pin-group" transform="translate(565, 310)">
+              <path d="M23 0C10.3 0 0 10.3 0 23c0 16.2 23 35 23 35s23-18.8 23-35C46 10.3 35.7 0 23 0z" fill="#e67d21"/>
+              <circle cx="23" cy="22" r="9" fill="#482220"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="address-row">
+          <div class="address-col">
+            <div>Московская область,</div>
+            <div>Коломна, улица Лажечникова, 13</div>
+          </div>
+          <div class="address-col">
+            <div>Кафе, Ресторан</div>
+            <div>Открыто</div>
+          </div>
+          <div class="address-col">
+            <div><a href="tel:+79165831382">+7 916 583 13 82</a></div>
+            <div><a href="tel:82275573526">82275573526</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="band-burgundy site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Литературное<br>кафе Лажечников</div>
+          <p class="footer-slogan">Вдохновлено литературой<br>и историей России</p>
+          <div class="footer-socials">
+            <a href="#contacts" class="footer-link">Подписаться на VK</a>
+            <a href="tel:+79165831382" class="footer-link">Телефон</a>
+          </div>
+        </div>
+
+        <div class="footer-middle">
+          <a href="tel:+79165831382" class="footer-link">+7 916 583 13 82</a>
+          <a href="tel:82275573526" class="footer-link">82275573526</a>
+          <a href="#contacts" class="footer-link">Как доехать</a>
+        </div>
+
+        <div class="footer-right">
+          <div>Литературное кафе</div>
+          <div>Лажечников</div>
+          <div>Коломна</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Литературное кафе Лажечников — 5.0 на Яндекс Картах</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        // Scroll reveals
+        var revealSections = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+
+          revealSections.forEach(function (sec) {
+            observer.observe(sec);
+          });
+        } else {
+          revealSections.forEach(function (sec) {
+            sec.classList.add('is-visible');
+          });
+        }
+
+        // Toggle extra review
+        var toggleBtn = document.getElementById('toggleReviewsBtn');
+        var quotesGrid = document.getElementById('quotesGrid');
+        if (toggleBtn && quotesGrid) {
+          toggleBtn.addEventListener('click', function () {
+            var expanded = quotesGrid.classList.toggle('show-extra');
+            toggleBtn.textContent = expanded ? 'Скрыть' : 'Показать ещё';
+          });
+        }
+      } catch (e) {
+        var all = document.querySelectorAll('[data-reveal]');
+        for (var i = 0; i < all.length; i++) {
+          all[i].classList.add('is-visible');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

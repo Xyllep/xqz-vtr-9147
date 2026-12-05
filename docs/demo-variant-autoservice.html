@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variant — Car service, auto repair, autodiagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #18181b;
+      --bg-hero-end: #252528;
+      --bg-card: #27272b;
+      --bg-hero-photo: #162b34;
+      --bg-about-photo: #19191d;
+      --orange-band: #ff641f;
+      --orange-btn: #fc641f;
+      --blue-band: #227bbb;
+      --blue-map: #247dbc;
+      --ink-light: #eeeeee;
+      --ink-dark: #17171a;
+      --ink-blue: #18181b;
+      --ink-white: #ffffff;
+      --muted: #aaaaaa;
+      --rating-num: #dddddd;
+      --rule-service: #333333;
+      --rule-table: #37373b;
+      --peach: #ed885c;
+      --peach-orange: #ff8750;
+      --peach-card: #f98657;
+      --peach-footer: #d9865e;
+      --star-gold: #f4c20a;
+      --star-empty: #202024;
+      --margin-x: 32px;
+      --measure: 1376px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink-light);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-light);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--measure) + var(--margin-x) * 2);
+      margin: 0 auto;
+      padding-left: var(--margin-x);
+      padding-right: var(--margin-x);
+    }
+
+    /* V Mark */
+    .v-mark {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 4px;
+      width: 29px;
+      height: 24px;
+    }
+
+    .v-mark-bar {
+      width: 11px;
+      height: 24px;
+      background-color: var(--orange-btn);
+      transform: skewX(-12deg);
+      border-radius: 1px;
+    }
+
+    .v-mark-bar--short {
+      height: 18px;
+    }
+
+    .v-bar-single {
+      display: inline-block;
+      width: 14px;
+      height: 13px;
+      transform: skewX(-12deg);
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .site-header {
+      height: 71px;
+      background-color: var(--bg-page);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-phone {
+      font-size: 20px;
+      line-height: 1;
+      color: var(--peach);
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 150ms ease;
+    }
+
+    .header-phone:hover {
+      color: var(--orange-band);
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--orange-btn);
+      color: var(--ink-white);
+      font-size: 18px;
+      letter-spacing: -0.7px;
+      line-height: 1;
+      border-radius: 14px;
+      padding: 11px 16px;
+      min-height: 44px;
+      transition: background-color 120ms ease, transform 100ms ease;
+    }
+
+    .btn-call--header {
+      border-radius: 12px;
+      padding: 9px 16px;
+      min-height: 36px;
+    }
+
+    .btn-call:hover {
+      background-color: #e25314;
+    }
+
+    .btn-call:active {
+      transform: scale(0.98);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 660px;
+      background: linear-gradient(120deg, var(--bg-page) 0%, var(--bg-hero-end) 100%);
+      padding-top: 152px;
+      padding-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 88px;
+      line-height: 84px;
+      font-weight: 400;
+      letter-spacing: -5.3px;
+      color: var(--ink-light);
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-line.is-visible {
+      transform: translateY(0);
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .hero-actions.is-visible {
+      opacity: 1;
+    }
+
+    .hero-links {
+      margin-top: 104px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .hero-links.is-visible {
+      opacity: 1;
+    }
+
+    .quick-link {
+      font-size: 24px;
+      line-height: 1.4;
+      color: var(--ink-light);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: text-decoration-thickness 150ms ease, color 150ms ease;
+    }
+
+    .quick-link:hover {
+      text-decoration-thickness: 2px;
+      color: var(--ink-white);
+    }
+
+    /* Garage Photo */
+    .garage-photo-wrap {
+      margin-top: 2px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-frame--garage {
+      height: 656px;
+      background-color: var(--bg-hero-photo);
+    }
+
+    .photo-frame--garage .photo-reveal {
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-frame--garage .photo-reveal.is-visible {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .photo-frame--garage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.04);
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-frame--garage .photo-reveal.is-visible img {
+      transform: scale(1);
+    }
+
+    /* About */
+    .about-section {
+      padding-top: 82px;
+      padding-bottom: 90px;
+      background-color: var(--bg-page);
+    }
+
+    .about-statement {
+      margin: 0;
+      max-width: 1180px;
+      font-size: 38px;
+      line-height: 40px;
+      font-weight: 400;
+      letter-spacing: -2.3px;
+      color: var(--ink-light);
+    }
+
+    .about-columns {
+      margin-top: 76px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .about-col-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 25px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-light);
+    }
+
+    .about-col-text {
+      margin: 13px 0 0 0;
+      font-size: 20px;
+      line-height: 25px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-light);
+    }
+
+    .about-col-phone {
+      color: var(--peach);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .photo-frame--about {
+      margin-top: 48px;
+      height: 416px;
+      background-color: var(--bg-about-photo);
+    }
+
+    .photo-frame--about img {
+      width: 100%;
+      height: calc(100% + 80px);
+      object-fit: cover;
+      display: block;
+      transform: translateY(-40px);
+      will-change: transform;
+    }
+
+    /* Actions Band */
+    .actions-band {
+      position: relative;
+      background-color: var(--orange-band);
+      color: var(--ink-dark);
+      min-height: 800px;
+      padding-top: 108px;
+      padding-bottom: 100px;
+      overflow: hidden;
+    }
+
+    .actions-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .actions-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 60px;
+      line-height: 60px;
+      font-weight: 400;
+      letter-spacing: -3.6px;
+    }
+
+    .actions-anim {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .actions-anim.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .actions-text {
+      margin: 38px 0 0 0;
+      max-width: 1060px;
+      font-size: 38px;
+      line-height: 40px;
+      font-weight: 400;
+      letter-spacing: -2.3px;
+      color: var(--ink-dark);
+    }
+
+    .actions-dates {
+      margin: 32px 0 0 0;
+      font-size: 20px;
+      line-height: 25px;
+      letter-spacing: -1px;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-promo {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-page);
+      color: var(--ink-white);
+      font-size: 18px;
+      letter-spacing: -0.7px;
+      line-height: 1;
+      border-radius: 14px;
+      padding: 11px 16px;
+      min-height: 44px;
+      transition: background-color 120ms ease, transform 100ms ease;
+    }
+
+    .btn-promo:hover {
+      background-color: #2c2c31;
+    }
+
+    .btn-promo:active {
+      transform: scale(0.98);
+    }
+
+    /* Services */
+    .services-section {
+      padding-top: 96px;
+      background-color: var(--bg-page);
+    }
+
+    .services-list {
+      margin-top: 42px;
+    }
+
+    .service-row {
+      display: block;
+      position: relative;
+      padding: 23px 0;
+      min-height: 106px;
+    }
+
+    .service-rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-service);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-row:last-child {
+      border-bottom: 1px solid var(--rule-service);
+    }
+
+    .service-row.is-visible .service-rule {
+      transform: scaleX(1);
+    }
+
+    .service-title {
+      margin: 0;
+      font-size: 60px;
+      line-height: 60px;
+      font-weight: 400;
+      letter-spacing: -3.6px;
+      color: var(--ink-light);
+      transform: translateY(10px);
+      opacity: 0;
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease, color 150ms ease;
+    }
+
+    .service-row.is-visible .service-title {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .service-scope {
+      margin: 10px 0 0 0;
+      font-size: 20px;
+      line-height: 25px;
+      letter-spacing: -1px;
+      color: var(--muted);
+      transition: color 150ms ease;
+    }
+
+    .service-row:hover .service-title {
+      color: var(--orange-band);
+    }
+
+    .service-row:hover .service-scope {
+      color: var(--peach);
+    }
+
+    .show-more-wrap {
+      margin-top: 96px;
+    }
+
+    .show-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      line-height: 25px;
+      letter-spacing: -1px;
+      color: var(--peach);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      min-height: 44px;
+      transition: text-decoration-thickness 150ms ease;
+    }
+
+    .show-more-link:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .show-more-link svg {
+      transition: transform 150ms ease;
+    }
+
+    .show-more-link:hover svg {
+      transform: translateY(3px);
+    }
+
+    /* Prices */
+    .prices-section {
+      padding-top: 100px;
+      padding-bottom: 108px;
+      background-color: var(--bg-page);
+    }
+
+    .table-scroll {
+      margin-top: 76px;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: -0.8px;
+    }
+
+    .price-table th,
+    .price-table td {
+      text-align: left;
+      padding: 17px 12px;
+      position: relative;
+      vertical-align: top;
+    }
+
+    .price-table th {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 21px;
+      letter-spacing: -0.5px;
+    }
+
+    .price-table td {
+      color: var(--ink-light);
+    }
+
+    .price-table td:first-child {
+      max-width: 620px;
+    }
+
+    .price-table td:nth-child(2),
+    .price-table td:nth-child(3) {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .price-table tr {
+      position: relative;
+    }
+
+    .price-table th::before,
+    .price-table td::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-table);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .price-table tr.is-visible th::before,
+    .price-table tr.is-visible td::before {
+      transform: scaleX(1);
+    }
+
+    .prices-more-wrap {
+      margin-top: 66px;
+    }
+
+    /* Reviews */
+    .reviews-band {
+      background-color: var(--blue-band);
+      color: var(--ink-blue);
+      padding-top: 96px;
+      padding-bottom: 92px;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rating-num {
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: var(--rating-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .reviews-grid-wrap {
+      width: 100%;
+      padding: 0 19px;
+      margin-top: 76px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 19px;
+      align-items: start;
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border-radius: 20px;
+      padding: 26px;
+      min-height: 318px;
+      color: var(--ink-light);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .review-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .review-card--stagger {
+      transform: translateY(72px);
+    }
+
+    .review-card--stagger.is-visible {
+      transform: translateY(48px);
+    }
+
+    .review-name {
+      margin: 25px 0 0 0;
+      font-size: 16px;
+      line-height: 21px;
+      letter-spacing: -0.5px;
+      color: var(--ink-light);
+    }
+
+    .review-date {
+      margin: 4px 0 0 0;
+      font-size: 16px;
+      line-height: 21px;
+      letter-spacing: -0.5px;
+      color: var(--muted);
+    }
+
+    .review-stars {
+      margin-top: 18px;
+    }
+
+    .review-text {
+      margin: 18px 0 0 0;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: -0.8px;
+      color: var(--ink-light);
+    }
+
+    .reviews-more-wrap {
+      margin-top: 83px;
+    }
+
+    /* Contacts */
+    .contacts-section {
+      padding-top: 96px;
+      background-color: var(--bg-page);
+    }
+
+    .contacts-grid {
+      margin-top: 76px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      min-height: 234px;
+      align-items: start;
+    }
+
+    .contacts-address {
+      margin: 0;
+      font-size: 26px;
+      line-height: 28px;
+      letter-spacing: -1.2px;
+      color: var(--ink-light);
+    }
+
+    .contacts-status {
+      margin: 18px 0 0 0;
+      font-size: 20px;
+      line-height: 25px;
+      letter-spacing: -1px;
+      color: var(--ink-light);
+    }
+
+    .contacts-phone {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: var(--peach);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+    }
+
+    .contacts-links {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contacts-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 20px;
+      line-height: 25px;
+      letter-spacing: -1px;
+      color: var(--peach);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      min-height: 44px;
+    }
+
+    .map-frame {
+      margin-top: 32px;
+      width: 100%;
+      height: 418px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: var(--blue-map);
+    }
+
+    .map-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-top: 18px;
+      padding-bottom: 22px;
+      background-color: var(--bg-page);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 20px;
+      line-height: 25px;
+      letter-spacing: -0.8px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 21px;
+      letter-spacing: -0.5px;
+      color: var(--muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-link:hover {
+      color: var(--ink-light);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .about-columns {
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --margin-x: 18px;
+      }
+
+      .site-header {
+        height: 64px;
+      }
+
+      .header-phone {
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: 510px;
+        padding-top: 96px;
+      }
+
+      .hero-title {
+        font-size: 48px;
+        line-height: 48px;
+        letter-spacing: -2.8px;
+      }
+
+      .hero-links {
+        margin-top: 64px;
+        gap: 20px;
+      }
+
+      .quick-link {
+        font-size: 16px;
+      }
+
+      .photo-frame {
+        border-radius: 14px;
+      }
+
+      .photo-frame--garage {
+        height: 280px;
+      }
+
+      .photo-frame--about {
+        height: 200px;
+      }
+
+      .about-statement {
+        font-size: 26px;
+        line-height: 28px;
+        letter-spacing: -1.4px;
+      }
+
+      .about-columns {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 48px;
+      }
+
+      .section-heading {
+        font-size: 40px;
+        line-height: 42px;
+        letter-spacing: -2.2px;
+      }
+
+      .actions-text {
+        font-size: 26px;
+        line-height: 28px;
+        letter-spacing: -1.4px;
+      }
+
+      .service-title {
+        font-size: 32px;
+        line-height: 36px;
+        letter-spacing: -1.8px;
+      }
+
+      .service-scope {
+        font-size: 16px;
+        line-height: 20px;
+      }
+
+      .price-table {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .price-table th,
+      .price-table td {
+        padding: 9px;
+      }
+
+      .reviews-grid-wrap {
+        padding: 0 var(--margin-x);
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .review-card--stagger,
+      .review-card--stagger.is-visible {
+        transform: translateY(0);
+      }
+
+      .reviews-more-wrap {
+        margin-top: 35px;
+      }
+
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contacts-address {
+        font-size: 23px;
+        line-height: 26px;
+      }
+
+      .map-frame {
+        height: 280px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-line,
+      .hero-actions,
+      .hero-links,
+      .actions-anim,
+      .service-title,
+      .review-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .photo-frame--garage .photo-reveal {
+        clip-path: inset(0 0 0 0) !important;
+      }
+      .photo-frame--garage img,
+      .photo-frame--about img {
+        transform: none !important;
+      }
+      .service-rule,
+      .price-table th::before,
+      .price-table td::before {
+        transform: scaleX(1) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" aria-label="Variant Auto Service">
+        <span class="v-mark" aria-hidden="true">
+          <span class="v-mark-bar"></span>
+          <span class="v-mark-bar v-mark-bar--short"></span>
+        </span>
+      </a>
+      <div class="header-right">
+        <a href="tel:+79265603332" class="header-phone">8 (926) 560-33-32</a>
+        <a href="tel:+79265603332" class="btn-call btn-call--header">Call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          <span class="hero-line-wrap"><span class="hero-line">Car service,</span></span>
+          <span class="hero-line-wrap"><span class="hero-line">auto repair,</span></span>
+          <span class="hero-line-wrap"><span class="hero-line">autodiagnostics</span></span>
+        </h1>
+        <div class="hero-actions">
+          <a href="tel:+79265603332" class="btn-call">Call</a>
+        </div>
+        <nav class="hero-links" aria-label="Quick navigation">
+          <a href="#about" class="quick-link">About us</a>
+          <a href="#services" class="quick-link">Services and prices</a>
+          <a href="#contacts" class="quick-link">Contacts</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Garage Photo -->
+    <div class="container garage-photo-wrap">
+      <div class="photo-frame photo-frame--garage">
+        <div class="photo-reveal">
+          <img
+            src="https://picsum.photos/seed/garage-lift-sedan/1376/656"
+            data-img="0"
+            alt="Panoramic view into a dim auto-repair garage with a blue sedan on a lift and a mechanic at a workbench"
+            width="1376"
+            height="656"
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <p class="about-statement">
+          Multibrand auto service. 28 years of experience. Professional staff! Repair of the drive, clutch, automatic transmission. Engine repair, CPP, RCPP. Computer diagnostics. Electric vehicle repair. Wheel alignment. Tire change. Call 8(926) 560-33-32
+        </p>
+
+        <div class="about-columns">
+          <div>
+            <h2 class="about-col-title">About us</h2>
+            <p class="about-col-text">Multibrand auto service. 28 years of experience.</p>
+          </div>
+          <div>
+            <h2 class="about-col-title">Services</h2>
+            <p class="about-col-text">Repair of the drive, clutch, automatic transmission.</p>
+          </div>
+          <div>
+            <h2 class="about-col-title">Contact</h2>
+            <p class="about-col-text">Call <a href="tel:+79265603332" class="about-col-phone">8(926) 560-33-32</a></p>
+          </div>
+        </div>
+
+        <div class="photo-frame photo-frame--about">
+          <img
+            src="https://picsum.photos/seed/engine-bay-hands/1376/416"
+            data-img="1"
+            alt="Mechanic hands holding a metal fitting and tool above an open engine bay"
+            width="1376"
+            height="416"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="actions-band">
+      <img
+        class="actions-bg"
+        src="https://picsum.photos/seed/workshop-blurred/1440/800"
+        data-img="2"
+        alt="Blurred workshop machinery backdrop"
+        width="1440"
+        height="800"
+      >
+      <div class="container actions-content">
+        <h2 class="section-heading actions-anim">Actions</h2>
+        <p class="actions-text actions-anim">
+          When replacing the oil - mechanical system diagnostics FOR FREE! Inspection - diagnostics of the drive, clutch, automatic transmission. If any malfunctions are detected, a diagnostic list with recommendations is drawn up. Detailed explanation of the priority of replacing parts.
+        </p>
+        <p class="actions-dates actions-anim">Until 09.07.2026 to 31.07.2036</p>
+        <div class="actions-anim">
+          <a href="#contacts" class="btn-promo">To the promotion</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <h2 class="section-heading">Services</h2>
+        <div class="services-list">
+          <a href="#prices" class="service-row">
+            <span class="service-rule" aria-hidden="true"></span>
+            <h3 class="service-title">Engine repair</h3>
+            <p class="service-scope">Engine repair, lower and upper group</p>
+          </a>
+          <a href="#prices" class="service-row">
+            <span class="service-rule" aria-hidden="true"></span>
+            <h3 class="service-title">Automatic transmission</h3>
+            <p class="service-scope">Automatic transmission repair, CVT, DCT</p>
+          </a>
+          <a href="#prices" class="service-row">
+            <span class="service-rule" aria-hidden="true"></span>
+            <h3 class="service-title">Computer diagnostics</h3>
+            <p class="service-scope">All systems</p>
+          </a>
+          <a href="#prices" class="service-row">
+            <span class="service-rule" aria-hidden="true"></span>
+            <h3 class="service-title">Alignment</h3>
+            <p class="service-scope">All types of vehicles</p>
+          </a>
+          <a href="#prices" class="service-row">
+            <span class="service-rule" aria-hidden="true"></span>
+            <h3 class="service-title">Tire change</h3>
+            <p class="service-scope">All types of vehicles</p>
+          </a>
+          <a href="#prices" class="service-row">
+            <span class="service-rule" aria-hidden="true"></span>
+            <h3 class="service-title">Electric cars</h3>
+            <p class="service-scope">Diagnostics and repair of electric vehicles</p>
+          </a>
+        </div>
+        <div class="show-more-wrap">
+          <a href="#prices" class="show-more-link">
+            <span>Show all services</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section id="prices" class="prices-section">
+      <div class="container">
+        <h2 class="section-heading">Prices</h2>
+        <div class="table-scroll">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>From, rub.</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Diagnostics of the car on a lift</td>
+                <td>1000</td>
+                <td>30 minutes</td>
+              </tr>
+              <tr>
+                <td>Diagnostics of the car on a lift with video recording</td>
+                <td>1500</td>
+                <td>40 minutes</td>
+              </tr>
+              <tr>
+                <td>Replacement of oil in the engine</td>
+                <td>500</td>
+                <td>10 minutes</td>
+              </tr>
+              <tr>
+                <td>Replacement of oil in the mechanical box</td>
+                <td>1000</td>
+                <td>20 minutes</td>
+              </tr>
+              <tr>
+                <td>Replacement of oil in the automatic transmission</td>
+                <td>1500</td>
+                <td>20 minutes</td>
+              </tr>
+              <tr>
+                <td>Diagnostics of the brake system</td>
+                <td>500</td>
+                <td>10 minutes</td>
+              </tr>
+              <tr>
+                <td>Replacement of brake pads</td>
+                <td>800</td>
+                <td>30 minutes</td>
+              </tr>
+              <tr>
+                <td>Wheel alignment</td>
+                <td>2000</td>
+                <td>40 minutes</td>
+              </tr>
+              <tr>
+                <td>Tire change (1 wheel)</td>
+                <td>300</td>
+                <td>10 minutes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prices-more-wrap">
+          <a href="#contacts" class="show-more-link">
+            <span>Show all prices</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-band">
+      <div class="container">
+        <div class="reviews-header">
+          <h2 class="section-heading">Reviews</h2>
+          <div class="rating-summary" aria-label="Rating 4.8 out of 5">
+            <span class="rating-num">4.8</span>
+            <span class="stars-row" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#202024"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid-wrap">
+        <div class="reviews-grid">
+          <article class="review-card">
+            <span class="v-bar-single" style="background-color: var(--peach-card);" aria-hidden="true"></span>
+            <p class="review-name">Igor Alesechkin</p>
+            <p class="review-date">November 1</p>
+            <div class="review-stars stars-row" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">They carried out a detailed inspection of the drive part and found a leak in the clutch seal. They quickly and reliably replaced the part, and now it operates perfectly.</p>
+          </article>
+
+          <article class="review-card review-card--stagger">
+            <span class="v-bar-single" style="background-color: var(--peach-card);" aria-hidden="true"></span>
+            <p class="review-name">Dmitry Kolesnikov</p>
+            <p class="review-date">July 7</p>
+            <div class="review-stars stars-row" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">I have been coming to this service for 5 years. They always do an excellent job and replace parts at fair prices.</p>
+          </article>
+
+          <article class="review-card">
+            <span class="v-bar-single" style="background-color: var(--peach-card);" aria-hidden="true"></span>
+            <p class="review-name">Carpenter Kuzmich</p>
+            <p class="review-date">September 18</p>
+            <div class="review-stars stars-row" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">I am very satisfied with the quality of the work! The car behaves confidently on the highway.</p>
+          </article>
+
+          <article class="review-card review-card--stagger">
+            <span class="v-bar-single" style="background-color: var(--peach-card);" aria-hidden="true"></span>
+            <p class="review-name">Roman M.</p>
+            <p class="review-date">June 15</p>
+            <div class="review-stars stars-row" aria-label="5 out of 5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c20a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">Great service, friendly staff.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="container reviews-more-wrap">
+        <a href="#contacts" class="show-more-link">Load more</a>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="contacts-section">
+      <div class="container">
+        <h2 class="section-heading">Contacts</h2>
+        <div class="contacts-grid">
+          <div>
+            <p class="contacts-address">Moscow region, Kolomna,<br>Levanevskogo street, 36</p>
+            <p class="contacts-status">Open</p>
+            <a href="tel:+79265603332" class="contacts-phone">8 (926) 560-33-32</a>
+            <div class="contacts-links">
+              <a href="#map" class="contacts-link">Show</a>
+              <a href="https://wa.me/79265603332" target="_blank" rel="noopener noreferrer" class="contacts-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  <path d="M8 10c0 3 3 6 6 6l1.5-1.5 2 1v2a1 1 0 0 1-1 1C11 18.5 5.5 13 5.5 7.5a1 1 0 0 1 1-1h2l1 2L8 10z"></path>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <a href="tel:+79265603332" class="btn-call">Call</a>
+          </div>
+        </div>
+
+        <div id="map" class="map-frame" role="img" aria-label="Street map showing Variant Auto Service location">
+          <svg viewBox="0 0 1376 418" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="1376" height="418" fill="#f7f7f7"/>
+            <!-- Secondary streets -->
+            <g stroke="#888888" stroke-width="1" fill="none" opacity="0.45">
+              <path d="M0 90 L1376 140"/>
+              <path d="M0 210 L1376 180"/>
+              <path d="M0 320 L1376 350"/>
+              <path d="M180 0 L240 418"/>
+              <path d="M420 0 L390 418"/>
+              <path d="M680 0 L710 418"/>
+              <path d="M950 0 L920 418"/>
+              <path d="M1180 0 L1210 418"/>
+            </g>
+            <!-- White arterial roads -->
+            <g stroke="#ffffff" stroke-width="8" fill="none">
+              <path d="M0 160 Q 480 140, 820 220 T 1376 260"/>
+              <path d="M520 0 Q 610 210, 560 418"/>
+              <path d="M860 0 Q 800 200, 940 418"/>
+            </g>
+            <!-- Neighbourhood labels -->
+            <g font-family="Roboto, sans-serif" font-size="11" fill="#888888" letter-spacing="0">
+              <text x="120" y="75">Берёзовка</text>
+              <text x="320" y="110">Аэропорт</text>
+              <text x="240" y="195">Сокол</text>
+              <text x="150" y="310">Войковский</text>
+              <text x="480" y="145">Беговой</text>
+              <text x="580" y="340">Хамовники</text>
+              <text x="450" y="255">Пресненский</text>
+              <text x="840" y="330">Якиманка</text>
+              <text x="1020" y="345">Замоскворечье</text>
+            </g>
+            <!-- Highlighted labels -->
+            <g font-family="Roboto, sans-serif" font-size="12" font-weight="700" fill="#ea6c77" letter-spacing="0">
+              <text x="640" y="260">Арбат</text>
+              <text x="90" y="140">Тушино</text>
+            </g>
+            <!-- Highway shields -->
+            <g font-family="Roboto, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">
+              <rect x="280" y="148" width="26" height="16" rx="3" fill="#e5534b"/>
+              <text x="293" y="160">105</text>
+              <rect x="530" y="70" width="26" height="16" rx="3" fill="#e5534b"/>
+              <text x="543" y="82">104</text>
+              <rect x="780" y="206" width="26" height="16" rx="3" fill="#e5534b"/>
+              <text x="793" y="218">108</text>
+              <rect x="1080" y="232" width="26" height="16" rx="3" fill="#e5534b"/>
+              <text x="1093" y="244">107</text>
+              <rect x="890" y="110" width="26" height="16" rx="3" fill="#e5534b"/>
+              <text x="903" y="122">106</text>
+            </g>
+            <!-- Metro badge -->
+            <g>
+              <circle cx="660" cy="185" r="9" fill="#e5534b"/>
+              <text x="660" y="189" font-family="Roboto, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">M</text>
+            </g>
+            <!-- Shop location dot -->
+            <circle cx="688" cy="209" r="9" fill="#e0524b" stroke="#ffffff" stroke-width="2.5"/>
+            <!-- Black pins 1 to 4 -->
+            <g font-family="Roboto, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">
+              <circle cx="615" cy="195" r="10" fill="#111111"/>
+              <text x="615" y="199">1</text>
+              <circle cx="740" cy="175" r="10" fill="#111111"/>
+              <text x="740" y="179">2</text>
+              <circle cx="725" cy="260" r="10" fill="#111111"/>
+              <text x="725" y="264">3</text>
+              <circle cx="635" cy="285" r="10" fill="#111111"/>
+              <text x="635" y="289">4</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">©2026, Car service, auto repair, autodiagnostics</p>
+      <div class="footer-links">
+        <a href="#about" class="footer-link">
+          <span class="v-bar-single" style="background-color: var(--peach-footer);" aria-hidden="true"></span>
+          <span>Legal information</span>
+        </a>
+        <a href="#about" class="footer-link">
+          <span class="v-bar-single" style="background-color: var(--peach-footer);" aria-hidden="true"></span>
+          <span>Privacy Policy</span>
+        </a>
+        <a href="#about" class="footer-link">
+          <span class="v-bar-single" style="background-color: var(--peach-footer);" aria-hidden="true"></span>
+          <span>Cookies Policy</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      // On load: Hero headline lines (90ms apart), garage photo at 300ms, actions & links at 500ms
+      const heroLines = document.querySelectorAll('.hero-line');
+      heroLines.forEach((line, idx) => {
+        setTimeout(() => {
+          line.classList.add('is-visible');
+        }, idx * 90);
+      });
+
+      const garageReveal = document.querySelector('.photo-frame--garage .photo-reveal');
+      if (garageReveal) {
+        setTimeout(() => {
+          garageReveal.classList.add('is-visible');
+        }, 300);
+      }
+
+      const heroActions = document.querySelector('.hero-actions');
+      const heroLinks = document.querySelector('.hero-links');
+      setTimeout(() => {
+        if (heroActions) heroActions.classList.add('is-visible');
+        if (heroLinks) heroLinks.classList.add('is-visible');
+      }, 500);
+
+      // On scroll: IntersectionObserver for Actions, Services, Prices, Reviews
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+
+          if (el.classList.contains('actions-band')) {
+            el.querySelectorAll('.actions-anim').forEach((item, i) => {
+              setTimeout(() => item.classList.add('is-visible'), i * 60);
+            });
+            observer.unobserve(el);
+          } else if (el.classList.contains('services-list')) {
+            el.querySelectorAll('.service-row').forEach((row, i) => {
+              setTimeout(() => row.classList.add('is-visible'), i * 60);
+            });
+            observer.unobserve(el);
+          } else if (el.classList.contains('price-table')) {
+            el.querySelectorAll('tr').forEach((row, i) => {
+              setTimeout(() => row.classList.add('is-visible'), i * 30);
+            });
+            observer.unobserve(el);
+          } else if (el.classList.contains('reviews-grid')) {
+            el.querySelectorAll('.review-card').forEach((card, i) => {
+              setTimeout(() => card.classList.add('is-visible'), i * 80);
+            });
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.actions-band, .services-list, .price-table, .reviews-grid').forEach((el) => {
+        observer.observe(el);
+      });
+
+      // About photograph linear scroll drift (~40px slower than page)
+      const aboutFrame = document.querySelector('.photo-frame--about');
+      const aboutImg = aboutFrame ? aboutFrame.querySelector('img') : null;
+      if (aboutFrame && aboutImg) {
+        let ticking = false;
+        const updateParallax = () => {
+          const rect = aboutFrame.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (rect.bottom >= 0 && rect.top <= vh) {
+            const progress = (vh - rect.top) / (vh + rect.height);
+            const offset = -40 + progress * 40;
+            aboutImg.style.transform = `translateY(${offset.toFixed(1)}px)`;
+          }
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

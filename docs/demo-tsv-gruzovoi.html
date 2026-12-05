@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Грузовой автосервис TSV Transcompany, Грузовая мойка — Коломна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #18181b;
+      --bg-hero: #19191d;
+      --bg-review: #19191c;
+      --bg-phone-btn: #19191e;
+      --bg-banner: #38383b;
+      --bg-map: #28282b;
+      --bg-pin: #2b2b2e;
+      --bg-tile: #242428;
+      --bg-service-row: #242429;
+      --bg-service-open: #29292f;
+      --bg-table: #25252a;
+      --bg-social: #242427;
+
+      --ink-white: #ffffff;
+      --ink-muted: #999999;
+      --ink-quote: #bbbbbb;
+      --ink-dim: #777777;
+      --ink-wordmark: #444444;
+      --ink-dim-card: #222222;
+      --ink-inactive: #111111;
+
+      --accent: #ea580c;
+      --accent-hover: #f9681c;
+      --accent-icon: #dc6721;
+      --accent-marker: #c2672a;
+      --messenger-dark: #241d1b;
+
+      --line-table: #2c2c30;
+      --line-outline: #333333;
+      --line-rule: #343438;
+      --line-tab: #555555;
+      --line-pin: #666666;
+      --rating-yellow: #fed000;
+
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink-white);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-white);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1170px;
+      margin: 0 auto;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= HERO & HEADER ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 768px;
+      background-color: var(--bg-hero);
+      overflow: hidden;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(0.45) contrast(1.08) brightness(0.42) hue-rotate(195deg);
+      transform: scale(1);
+      animation: heroSettle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(24, 24, 38, 0.72) 0%, rgba(25, 25, 29, 0.56) 55%, rgba(24, 24, 27, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes heroSettle {
+      from {
+        transform: scale(1.04);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      padding: 24px 60px 0 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      animation: fadeIn 400ms ease-out 300ms both;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tsv {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 5px;
+      color: var(--ink-white);
+    }
+
+    .brand-dots {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-subline {
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-white);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 28px;
+      color: var(--ink-white);
+      padding: 8px 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-white);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms ease-out;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 10px;
+    }
+
+    .hero-label {
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink-white);
+      animation: fadeIn 400ms ease-out 100ms both;
+    }
+
+    .hero-headline {
+      margin-top: 43px;
+      font-size: 82px;
+      font-weight: 300;
+      line-height: 86px;
+      letter-spacing: -3px;
+      color: var(--ink-white);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .hero-line-inner {
+      display: block;
+      animation: revealLine 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-line-mask:nth-child(2) .hero-line-inner {
+      animation-delay: 120ms;
+    }
+
+    @keyframes revealLine {
+      from {
+        transform: translateY(105%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes btnRise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      color: var(--ink-white);
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1;
+      padding: 8px 16px;
+      min-height: 46px;
+      border-radius: 4px;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-accent:active {
+      transform: translateY(1px);
+    }
+
+    .hero-cta {
+      margin-top: 32px;
+      animation: btnRise 450ms ease-out 600ms both;
+    }
+
+    /* ================= CAPABILITIES ================= */
+    .capabilities {
+      padding: 130px 0 125px;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .cap-tile {
+      background-color: var(--bg-tile);
+      min-height: 420px;
+      padding: 40px;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cap-tile.reveal-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .cap-tile.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cap-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--accent-icon);
+      flex-shrink: 0;
+    }
+
+    .cap-heading {
+      margin-top: 25px;
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 42px;
+      letter-spacing: -1.5px;
+      color: var(--ink-white);
+    }
+
+    .cap-caption {
+      margin-top: 25px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 22.5px;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    /* ================= SERVICES ================= */
+    .services {
+      padding-top: 12px;
+      padding-bottom: 160px;
+    }
+
+    .section-label {
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink-white);
+    }
+
+    .display-heading {
+      font-size: 96px;
+      font-weight: 300;
+      line-height: 101px;
+      letter-spacing: -4px;
+      color: var(--ink-white);
+    }
+
+    .services .display-heading {
+      margin-top: 20px;
+    }
+
+    .services-layout {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 130px;
+      align-items: start;
+    }
+
+    .catalogue-list {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .service-item {
+      background-color: var(--bg-service-row);
+      border-radius: 6px;
+      transition: background-color 180ms ease;
+      overflow: hidden;
+    }
+
+    .service-item:hover {
+      background-color: var(--bg-service-open);
+    }
+
+    .service-item.is-open {
+      background-color: var(--bg-service-open);
+    }
+
+    .service-trigger {
+      width: 100%;
+      padding: 22px 24px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .service-name {
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 36px;
+      color: var(--ink-muted);
+      transition: color 180ms ease;
+    }
+
+    .service-item.is-open .service-name,
+    .service-item:hover .service-name {
+      color: var(--ink-white);
+    }
+
+    .service-plus {
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-block;
+    }
+
+    .service-item.is-open .service-plus {
+      transform: rotate(45deg);
+    }
+
+    .service-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-item.is-open .service-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .service-panel-inner {
+      overflow: hidden;
+    }
+
+    .service-desc {
+      padding: 0 24px 22px;
+      margin-top: -14px;
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 39px;
+      color: var(--ink-white);
+    }
+
+    /* Price table */
+    .price-table-wrap {
+      margin-top: 30px;
+      background-color: var(--bg-table);
+      border-radius: 7px;
+      padding: 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .price-table {
+      width: 100%;
+      min-width: 440px;
+      border-collapse: collapse;
+    }
+
+    .price-table thead th {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-dim);
+      text-align: left;
+      padding-bottom: 18px;
+    }
+
+    .price-table thead th:last-child {
+      text-align: right;
+    }
+
+    .price-row {
+      position: relative;
+    }
+
+    .price-row td {
+      padding: 17px 0;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink-white);
+      vertical-align: baseline;
+      position: relative;
+    }
+
+    .price-row td:first-child {
+      padding-right: 16px;
+    }
+
+    .price-row td:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--line-table);
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .price-row.rule-pending::after {
+      transform: scaleX(0);
+    }
+
+    .price-row.rule-visible::after {
+      transform: scaleX(1);
+    }
+
+    .price-val {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 300;
+      color: var(--ink-white);
+    }
+
+    .price-unit {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    /* ================= WORKSHOP BANNER ================= */
+    .workshop-banner {
+      position: relative;
+      width: 100%;
+      height: 768px;
+      background-color: var(--bg-banner);
+      overflow: hidden;
+    }
+
+    .banner-bg-wrap {
+      position: absolute;
+      inset: -80px 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .banner-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(0.25) contrast(1.1) brightness(0.36) hue-rotate(190deg);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 28, 36, 0.56);
+      pointer-events: none;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      padding: 260px 140px 0 135px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .banner-heading {
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 55px;
+      letter-spacing: -2px;
+      color: var(--ink-white);
+    }
+
+    .banner-body {
+      margin-top: 30px;
+      max-width: 650px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 23px;
+      color: var(--ink-muted);
+    }
+
+    .banner-cta {
+      margin-top: 45px;
+    }
+
+    .floating-card {
+      position: absolute;
+      right: 40px;
+      bottom: 30px;
+      z-index: 3;
+      width: 260px;
+      height: 180px;
+      background-color: var(--bg-service-open);
+      border-radius: 5px;
+      padding: 25px;
+      overflow: hidden;
+      transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .floating-card.reveal-pending {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .floating-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-card-title {
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 36px;
+      color: var(--ink-white);
+      position: relative;
+      z-index: 2;
+    }
+
+    .floating-card-desc {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 18px;
+      color: var(--ink-muted);
+      max-width: 115px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .floating-card-thumb {
+      position: absolute;
+      right: 25px;
+      bottom: 20px;
+      width: 125px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 3px;
+      z-index: 1;
+    }
+
+    /* ================= COMPANY ================= */
+    .company {
+      padding: 120px 0;
+    }
+
+    .company-text {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+      max-width: 920px;
+    }
+
+    .company-text p {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 23px;
+      color: var(--ink-muted);
+    }
+
+    .company-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 23px;
+      color: var(--ink-muted);
+    }
+
+    .company-list li::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    .company-cta {
+      margin-top: 50px;
+    }
+
+    /* ================= REVIEWS ================= */
+    .reviews {
+      padding-bottom: 120px;
+    }
+
+    .reviews-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-rule);
+    }
+
+    .reviews-label {
+      margin-top: 30px;
+    }
+
+    .reviews-header {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .rating-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .rating-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rating-star {
+      width: 32px;
+      height: 32px;
+      color: var(--rating-yellow);
+      flex-shrink: 0;
+    }
+
+    .rating-score {
+      font-family: var(--font-mono);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--rating-yellow);
+    }
+
+    .rating-caption {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 14px;
+      color: var(--ink-dim);
+      text-align: right;
+    }
+
+    .reviews-track-wrap {
+      margin-top: 80px;
+      width: calc(100% + 135px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .reviews-track-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reviews-row {
+      display: flex;
+      gap: 35px;
+      padding-right: 40px;
+    }
+
+    .review-card {
+      flex: 0 0 455px;
+      min-height: 323px;
+      background-color: var(--bg-review);
+      border-radius: 5px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .review-card.reveal-pending {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+
+    .review-card.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .review-title {
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 38px;
+      letter-spacing: -1px;
+      color: var(--ink-white);
+    }
+
+    .review-quote {
+      margin-top: 35px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 22.5px;
+      color: var(--ink-quote);
+    }
+
+    .review-meta {
+      margin-top: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    .review-card.is-dimmed .review-title,
+    .review-card.is-dimmed .review-quote,
+    .review-card.is-dimmed .review-meta {
+      color: var(--ink-dim-card);
+    }
+
+    .reviews-nav {
+      margin-top: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .reviews-arrow {
+      font-size: 30px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 150ms ease;
+    }
+
+    .reviews-arrow:hover {
+      color: var(--ink-white);
+    }
+
+    .reviews-dots {
+      font-size: 30px;
+      line-height: 1;
+      color: var(--accent);
+      letter-spacing: 4px;
+    }
+
+    /* ================= CONTACTS ================= */
+    .contacts {
+      padding-top: 25px;
+    }
+
+    .contacts .display-heading {
+      margin-top: 30px;
+    }
+
+    .map-panel {
+      margin-top: 50px;
+      position: relative;
+      width: 100%;
+      height: 590px;
+      background-color: var(--bg-map);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-pin-wrap {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1), transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .map-pin-wrap.reveal-pending {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% - 12px));
+    }
+
+    .map-pin-wrap.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    .map-pin-label {
+      background-color: var(--bg-pin);
+      border: 1px solid var(--line-pin);
+      color: var(--ink-white);
+      font-size: 13px;
+      font-weight: 300;
+      padding: 5px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: border-color 200ms ease;
+    }
+
+    .map-pin-dot {
+      width: 37px;
+      height: 37px;
+      background-color: var(--bg-pin);
+      border: 1px solid var(--line-pin);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 200ms ease;
+    }
+
+    .map-pin-dot::after {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .map-pin-wrap:hover .map-pin-label,
+    .map-pin-wrap:hover .map-pin-dot {
+      border-color: var(--ink-muted);
+    }
+
+    .yandex-badge {
+      position: absolute;
+      left: 15px;
+      bottom: 15px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #1c1c1f;
+      border: 1px solid #3a3a40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-white);
+    }
+
+    .map-phone-btn {
+      position: absolute;
+      right: 25px;
+      bottom: 25px;
+      background-color: var(--bg-phone-btn);
+      border-radius: 6px;
+      padding: 8px 12px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      transition: background-color 150ms ease;
+    }
+
+    .map-phone-btn:hover {
+      background-color: #24242b;
+    }
+
+    .map-phone-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .messenger-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--messenger-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-white);
+    }
+
+    .map-phone-num {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--ink-white);
+    }
+
+    .contacts-info-row {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 23px;
+      color: var(--ink-muted);
+    }
+
+    .contacts-phones {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .contacts-phones a:hover {
+      color: var(--ink-white);
+    }
+
+    .contacts-tabs {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .tab-inactive {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-inactive);
+      background-color: #242428;
+      padding: 4px 10px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .tab-active {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-white);
+      background-color: var(--accent);
+      border: 1px solid var(--line-tab);
+      border-radius: 4px 4px 0 0;
+      padding: 4px 10px;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .tab-active:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .tab-active:active {
+      transform: translateY(1px);
+    }
+
+    .tab-telegram {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      padding: 100px 0 45px;
+    }
+
+    .footer-wordmark-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .footer-wordmark {
+      font-size: 210px;
+      font-weight: 300;
+      line-height: 220px;
+      letter-spacing: -8px;
+      color: var(--ink-wordmark);
+      user-select: none;
+    }
+
+    .footer-dots {
+      width: 112px;
+      height: 112px;
+      margin-top: 24px;
+      flex-shrink: 0;
+    }
+
+    .footer-links-grid {
+      margin-top: 100px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 40px;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 24px;
+      color: var(--ink-muted);
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink-white);
+    }
+
+    .footer-legal {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-dim);
+    }
+
+    .btn-outline {
+      margin-top: 40px;
+      background: transparent;
+      border: 1px solid var(--line-outline);
+      border-radius: 4px;
+      padding: 10px 20px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink-white);
+    }
+
+    .footer-socials {
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .social-btn {
+      background-color: var(--bg-social);
+      border-radius: 4px;
+      padding: 7px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .social-btn:hover {
+      background-color: #2f2f35;
+      color: var(--ink-white);
+    }
+
+    .social-btn svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* ================= RESPONSIVE (3-4 media queries) ================= */
+    @media (max-width: 1220px) {
+      .container {
+        padding-left: 25px;
+        padding-right: 25px;
+      }
+
+      .reviews-track-wrap {
+        width: calc(100% + 25px);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .site-header {
+        padding: 24px 25px 0;
+      }
+
+      .services-layout {
+        gap: 60px;
+      }
+
+      .banner-content {
+        padding: 220px 40px 0;
+      }
+
+      .footer-wordmark {
+        font-size: 160px;
+        line-height: 170px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        height: 650px;
+      }
+
+      .brand-tsv {
+        font-size: 35px;
+        letter-spacing: 3px;
+      }
+
+      .brand-dots {
+        width: 34px;
+        height: 34px;
+      }
+
+      .nav-link {
+        font-size: 20px;
+        line-height: 22px;
+      }
+
+      .hero-label {
+        font-size: 20px;
+      }
+
+      .hero-headline {
+        margin-top: 28px;
+        font-size: 48px;
+        line-height: 52px;
+        letter-spacing: -1.5px;
+      }
+
+      .btn-accent {
+        font-size: 22px;
+      }
+
+      .capabilities {
+        padding: 72px 0;
+      }
+
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cap-tile {
+        min-height: 300px;
+        padding: 28px;
+      }
+
+      .cap-heading {
+        font-size: 30px;
+        line-height: 34px;
+      }
+
+      .display-heading {
+        font-size: 52px;
+        line-height: 56px;
+        letter-spacing: -2px;
+      }
+
+      .services {
+        padding-bottom: 90px;
+      }
+
+      .services-layout {
+        margin-top: 40px;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .catalogue-list {
+        max-width: 100%;
+      }
+
+      .service-name,
+      .service-desc {
+        font-size: 22px;
+        line-height: 28px;
+      }
+
+      .workshop-banner {
+        height: 600px;
+      }
+
+      .banner-content {
+        padding: 96px 25px 0;
+      }
+
+      .banner-heading {
+        font-size: 34px;
+        line-height: 38px;
+        letter-spacing: -1px;
+      }
+
+      .floating-card {
+        width: 200px;
+        height: 145px;
+        padding: 16px;
+        right: 20px;
+        bottom: 20px;
+      }
+
+      .floating-card-title {
+        font-size: 22px;
+        line-height: 24px;
+      }
+
+      .floating-card-desc {
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 15px;
+      }
+
+      .floating-card-thumb {
+        width: 84px;
+        height: 54px;
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .company {
+        padding: 72px 0;
+      }
+
+      .reviews {
+        padding-bottom: 72px;
+      }
+
+      .reviews-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .rating-box {
+        align-items: flex-start;
+      }
+
+      .rating-caption {
+        text-align: left;
+      }
+
+      .reviews-track-wrap {
+        margin-top: 40px;
+      }
+
+      .review-card {
+        flex: 0 0 300px;
+        min-height: 280px;
+        padding: 22px;
+      }
+
+      .review-title {
+        font-size: 26px;
+        line-height: 30px;
+      }
+
+      .map-panel {
+        height: 400px;
+      }
+
+      .map-phone-btn {
+        right: 14px;
+        bottom: 14px;
+        gap: 10px;
+      }
+
+      .map-phone-num {
+        font-size: 16px;
+      }
+
+      .contacts-info-row {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .contacts-tabs {
+        align-items: flex-start;
+      }
+
+      .site-footer {
+        padding: 64px 0 36px;
+      }
+
+      .footer-wordmark {
+        font-size: 100px;
+        line-height: 106px;
+        letter-spacing: -4px;
+      }
+
+      .footer-dots {
+        width: 64px;
+        height: 64px;
+        margin-top: 12px;
+      }
+
+      .footer-links-grid {
+        margin-top: 48px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .footer-socials {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-bg-img,
+      .site-header,
+      .hero-label,
+      .hero-line-inner,
+      .hero-cta {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .cap-tile,
+      .floating-card,
+      .review-card,
+      .map-pin-wrap,
+      .price-row::after {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .service-item,
+      .service-panel,
+      .service-plus,
+      .btn-accent,
+      .map-phone-btn {
+        transition-duration: 150ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg-wrap">
+      <img
+        class="hero-bg-img"
+        src="https://picsum.photos/seed/tsv-garage-truck-hero/1440/768"
+        alt="White cargo truck with a blue cab roof inside a spacious repair garage with its front wheels on a lift, daylight streaming through tall glazed garage doors"
+        data-img="0"
+      >
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <header class="site-header">
+      <a href="#top" class="brand-lockup" aria-label="TSV Транспортная компания">
+        <span class="brand-top">
+          <span class="brand-tsv">TSV</span>
+          <svg class="brand-dots" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="5" r="2"/>
+            <circle cx="12" cy="5" r="2"/>
+            <circle cx="19" cy="5" r="2"/>
+            <circle cx="5" cy="12" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="19" cy="12" r="2"/>
+            <circle cx="5" cy="19" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
+            <circle cx="19" cy="19" r="2"/>
+          </svg>
+        </span>
+        <span class="brand-subline">Транспортная компания</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+    </header>
+
+    <div class="container hero-content">
+      <p class="hero-label">Грузовой автосервис</p>
+      <h1 class="hero-headline">
+        <span class="hero-line-mask"><span class="hero-line-inner">TSV Transcompany,</span></span>
+        <span class="hero-line-mask"><span class="hero-line-inner">Грузовая моика</span></span>
+      </h1>
+      <a href="tel:+79169917531" class="btn-accent hero-cta">Записаться</a>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="capabilities" aria-label="Направления работы">
+    <div class="container">
+      <div class="capabilities-grid">
+        <article class="cap-tile" data-reveal="tile">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="13" rx="2"/>
+            <line x1="4" y1="11" x2="20" y2="11"/>
+            <line x1="8" y1="14" x2="16" y2="14"/>
+            <circle cx="7.5" cy="19" r="1.5"/>
+            <circle cx="16.5" cy="19" r="1.5"/>
+            <line x1="2" y1="9" x2="4" y2="9"/>
+            <line x1="20" y1="9" x2="22" y2="9"/>
+          </svg>
+          <h2 class="cap-heading">Грузовой автосервис<br>TSV Transcompany,<br>Грузовая моика</h2>
+          <p class="cap-caption">Автосервис, автотехцентр, Ремонт грузовых автомобилей</p>
+        </article>
+
+        <article class="cap-tile" data-reveal="tile">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 16V8a2 2 0 0 1 2-2h9l4 4h3v6h-2"/>
+            <line x1="9" y1="16" x2="15" y2="16"/>
+            <line x1="3" y1="16" x2="5" y2="16"/>
+            <circle cx="7" cy="16.5" r="2"/>
+            <circle cx="17" cy="16.5" r="2"/>
+            <line x1="14" y1="6" x2="14" y2="11"/>
+            <line x1="14" y1="11" x2="21" y2="11"/>
+          </svg>
+          <h2 class="cap-heading">Кузовной ремонт<br>TSV Transcompany,<br>Грузовая моика</h2>
+          <p class="cap-caption">Полная цикличность: ремонт, покраска, сборка</p>
+        </article>
+
+        <article class="cap-tile" data-reveal="tile">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.3 5.3a1.5 1.5 0 0 0 2.1 2.1l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1 2.2-2.2z"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+            <line x1="15" y1="15" x2="20" y2="20"/>
+          </svg>
+          <h2 class="cap-heading">Ремонт прицепов<br>TSV Transcompany,<br>Грузовая моика</h2>
+          <p class="cap-caption">Полная цикличность: ремонт, покраска, сборка</p>
+        </article>
+
+        <article class="cap-tile" data-reveal="tile">
+          <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="15"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <rect x="6" y="7.5" width="3" height="2"/>
+            <rect x="11" y="7.5" width="3" height="2"/>
+            <rect x="16" y="7.5" width="2" height="2"/>
+            <rect x="6" y="14.5" width="4" height="5.5"/>
+            <rect x="14" y="14.5" width="4" height="3"/>
+          </svg>
+          <h2 class="cap-heading">Собственные помещения<br>TSV Transcompany,<br>Грузовая моика</h2>
+          <p class="cap-caption">Полная цикличность: ремонт, покраска, сборка</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <p class="section-label">Услуги</p>
+      <h2 class="display-heading">Наши услуги</h2>
+
+      <div class="services-layout">
+        <!-- Catalogue -->
+        <div class="catalogue-list" id="catalogue">
+          <div class="service-item is-open">
+            <button type="button" class="service-trigger" aria-expanded="true">
+              <span class="service-name">Замена масла</span>
+              <span class="service-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p class="service-desc">Замена масла в двигателе, коробке передач, мостах. Используем только оригинальные масла от Castrol, Mobil, Liqui Moly под ваш тип двигателя и пробег.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-name">Диагностика</span>
+              <span class="service-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p class="service-desc">Компьютерная диагностика двигателя, ходовой части и тормозной системы грузовых автомобилей и прицепов.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-name">Ремонт двигателя</span>
+              <span class="service-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p class="service-desc">Плановое обслуживание и капитальный ремонт силовых агрегатов коммерческого транспорта.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-name">Замена шин</span>
+              <span class="service-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p class="service-desc">Сезонная замена, балансировка и ремонт колёс для грузовых автомобилей и прицепов.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-name">Кузовной ремонт</span>
+              <span class="service-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p class="service-desc">Полная цикличность: восстановление геометрии, кузовной ремонт, покраска, полировка и сборка.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price table -->
+        <div class="price-table-wrap" id="price-table">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Наименование</th>
+                <th>Цена</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="price-row" data-reveal="rule">
+                <td>Замена масла в двигателе</td>
+                <td><span class="price-val">1500</span><span class="price-unit">(от)</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Замена масла в КПП</td>
+                <td><span class="price-val">1200</span><span class="price-unit">(от)</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Замена масла в мостах</td>
+                <td><span class="price-val">800</span><span class="price-unit">(за мост)</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Замена фильтров (масляный, топливный, воздухо...)</td>
+                <td><span class="price-val">600</span><span class="price-unit">(комплект)</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Комплексная замена масла (двигатель + КПП + мост...)</td>
+                <td><span class="price-val">4500</span><span class="price-unit">(от)</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Диагностика двигателя (компьютерная)</td>
+                <td><span class="price-val">1000</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Диагностика ходовой части</td>
+                <td><span class="price-val">800</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Диагностика тормозной системы</td>
+                <td><span class="price-val">800</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Замена тормозных колодок (передние)</td>
+                <td><span class="price-val">1500</span><span class="price-unit">(работа)</span></td>
+              </tr>
+              <tr class="price-row" data-reveal="rule">
+                <td>Замена тормозных колодок (задние)</td>
+                <td><span class="price-val">1800</span><span class="price-unit">(работа)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOP BANNER -->
+  <section class="workshop-banner" id="workshop-banner" aria-label="Ремонт грузовых автомобилей">
+    <div class="banner-bg-wrap" id="banner-parallax">
+      <img
+        class="banner-bg-img"
+        src="https://picsum.photos/seed/tsv-workshop-wheel-lift/1440/768"
+        alt="Close crop of a truck dark tyre, wheel rim and chassis springs on a lift in a cool blue monochrome workshop"
+        data-img="2"
+      >
+      <div class="banner-overlay"></div>
+    </div>
+
+    <div class="banner-content">
+      <h2 class="banner-heading">Грузовой автосервис, Ремонт грузовых автомобилей</h2>
+      <p class="banner-body">Диагностика, ремонт и обслуживание грузовых автомобилей, спецтехники и коммерческого транспорта. Работаем с любыми марками: Volvo, Scania, MAN, Mercedes-Benz, КАМАЗ, MAZ, DALF, Volvo, Scania</p>
+      <a href="tel:+79169917531" class="btn-accent banner-cta">Записаться</a>
+    </div>
+
+    <aside class="floating-card" id="floating-card">
+      <h3 class="floating-card-title">Замена масла</h3>
+      <p class="floating-card-desc">Замена масла в двигателе, коробке передач, мостах. Используем только</p>
+      <img
+        class="floating-card-thumb"
+        src="https://picsum.photos/seed/tsv-garage-truck-thumb/125/80"
+        alt="White cargo truck on a lift inside a bright repair garage"
+        data-img="3"
+      >
+    </aside>
+  </section>
+
+  <!-- COMPANY -->
+  <section class="company" id="about">
+    <div class="container">
+      <h2 class="display-heading">О компании</h2>
+      <div class="company-text">
+        <p>TSV Transcompany - современный автосервис в Москве, специализирующийся на ремонте и обслуживании легковых, грузовых автомобилей и коммерческого транспорта. Мы предлагаем полный спектр услуг: от планового ТО до сложного капитального ремонта.</p>
+        <p>Наши преимущества:</p>
+        <ul class="company-list">
+          <li>Квалифицированные специалисты с опытом работы от 10 лет</li>
+          <li>Современное диагностическое оборудование</li>
+          <li>Оригинальные запчасти в наличии</li>
+          <li>Честные цены и прозрачное ценообразование</li>
+          <li>Гарантия на все виды работ</li>
+        </ul>
+      </div>
+      <a href="tel:+79169917531" class="btn-accent company-cta">Записаться</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-rule"></div>
+      <p class="section-label reviews-label">О компании</p>
+
+      <div class="reviews-header">
+        <h2 class="display-heading">Отзывы</h2>
+        <div class="rating-box">
+          <div class="rating-top">
+            <svg class="rating-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/>
+            </svg>
+            <span class="rating-score">4.2</span>
+          </div>
+          <p class="rating-caption">на<br>Яндекс.Картах</p>
+        </div>
+      </div>
+
+      <div class="reviews-track-wrap" id="reviews-track">
+        <div class="reviews-row">
+          <article class="review-card" data-reveal="review">
+            <div>
+              <h3 class="review-title">Хорошая команда</h3>
+              <p class="review-quote">Отличный сервис! Всё очень оперативно, грамотно и чётко! Рекомендую. Ребята молодцы! Успехов и процветания.</p>
+            </div>
+            <div class="review-meta">
+              <span>Вика Ф.</span>
+              <span>26 октября</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-reveal="review">
+            <div>
+              <h3 class="review-title">Отличная мойка</h3>
+              <p class="review-quote">Посещал данный сервис для мойки кузова и подкотного пространства. Работа на пять с плюсом. Качество супер. Машина стала новой. Всем рекомендую.</p>
+            </div>
+            <div class="review-meta">
+              <span>Рома Ф.</span>
+              <span>26 октября</span>
+            </div>
+          </article>
+
+          <article class="review-card is-dimmed" data-reveal="review">
+            <div>
+              <h3 class="review-title">Отличная мойка</h3>
+              <p class="review-quote">Посещал данный сервис для мойки кузова и подкотного пространства. Работа на пять с плюсом. Качество супер. Машина стала новой. Всем рекомендую.</p>
+            </div>
+            <div class="review-meta">
+              <span>Максим ЕМЕЛЬЯНЛВ</span>
+              <span>21 апреля</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="reviews-nav">
+        <button type="button" class="reviews-arrow" id="reviews-prev" aria-label="Предыдущий отзыв">←</button>
+        <button type="button" class="reviews-arrow" id="reviews-next" aria-label="Следующий отзыв">→</button>
+        <span class="reviews-dots" aria-hidden="true">•••</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <p class="section-label">Контакты</p>
+      <h2 class="display-heading">Контакты</h2>
+
+      <div class="map-panel" id="map-panel" role="region" aria-label="Карта проезда: Московская область, Коломна, Октябрьская улица, 121">
+        <svg class="map-svg" viewBox="0 0 1170 590" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="1170" height="590" fill="#28282b"/>
+          <!-- Subtle street grid -->
+          <g stroke="#313136" stroke-width="2" fill="none">
+            <path d="M0 140 L1170 110"/>
+            <path d="M0 320 L1170 275"/>
+            <path d="M0 465 L1170 430"/>
+            <path d="M240 0 L280 590"/>
+            <path d="M580 0 L615 590"/>
+            <path d="M910 0 L875 590"/>
+          </g>
+          <g stroke="#36363c" stroke-width="5" fill="none">
+            <path d="M80 590 L595 295 L1170 190"/>
+          </g>
+          <!-- Faint street names -->
+          <text x="110" y="128" fill="#4c4c54" font-family="Roboto, sans-serif" font-size="14" font-weight="300">Московская область</text>
+          <text x="640" y="185" fill="#4c4c54" font-family="Roboto, sans-serif" font-size="15" font-weight="300">Коломна</text>
+          <text x="380" y="390" fill="#52525b" font-family="Roboto, sans-serif" font-size="14" font-weight="300">Октябрьская улица, 121</text>
+          <!-- Small orange markers -->
+          <circle cx="430" cy="240" r="5" fill="#c2672a"/>
+          <circle cx="715" cy="215" r="5" fill="#c2672a"/>
+          <circle cx="660" cy="365" r="5" fill="#c2672a"/>
+        </svg>
+
+        <div class="map-pin-wrap" id="map-pin">
+          <span class="map-pin-label">TSV Transcompany</span>
+          <span class="map-pin-dot"></span>
+        </div>
+
+        <div class="yandex-badge" aria-label="Яндекс Карты">Я</div>
+
+        <a href="tel:+79169917531" class="map-phone-btn">
+          <span class="map-phone-icons" aria-hidden="true">
+            <span class="messenger-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 4L3 11l7 3 3 7 8-17z"/>
+              </svg>
+            </span>
+            <span class="messenger-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+              </svg>
+            </span>
+          </span>
+          <span class="map-phone-num">+7 916 991 75 31</span>
+        </a>
+      </div>
+
+      <div class="contacts-info-row">
+        <div>
+          Moscow Region, Kolomna,<br>
+          Oktyabrskaya Street, 121
+        </div>
+
+        <div class="contacts-phones">
+          <a href="tel:83312850092">83312850092</a>
+          <a href="tel:86943793949">86943793949</a>
+        </div>
+
+        <div class="contacts-tabs">
+          <span class="tab-inactive">WhatsApp</span>
+          <a href="tel:+79169917531" class="tab-active">Viber</a>
+          <a href="tel:+79169917531" class="tab-telegram">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark-row">
+        <div class="footer-wordmark">TSV</div>
+        <svg class="footer-dots" viewBox="0 0 24 24" fill="#444444" aria-hidden="true">
+          <circle cx="5" cy="5" r="2"/>
+          <circle cx="12" cy="5" r="2"/>
+          <circle cx="19" cy="5" r="2"/>
+          <circle cx="5" cy="12" r="2"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="19" cy="12" r="2"/>
+          <circle cx="5" cy="19" r="2"/>
+          <circle cx="12" cy="19" r="2"/>
+          <circle cx="19" cy="19" r="2"/>
+        </svg>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <span>© 2025 TSV Transcompany</span>
+          <span>All rights reserved</span>
+          <div class="footer-legal mono-num">
+            ТСВ ТРАНСКОМПАНИ<br>
+            ОГРН: 1075022001031<br>
+            ИНН: 5022085208
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <a href="#about">О нас</a>
+          <a href="#services">Каталог</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#workshop-banner">Фото</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+
+        <div class="footer-col">
+          <span>Загрузка карты...</span>
+          <a href="#contacts" class="btn-outline">Показать</a>
+        </div>
+
+        <div class="footer-col footer-socials">
+          <a href="#contacts" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M7 9l2.5 6 2.5-6"/>
+              <path d="M14 9v6"/>
+              <path d="M17 9l-3 3 3 3"/>
+            </svg>
+            <span>Вконтакте</span>
+          </a>
+          <a href="tel:+79169917531" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9.5 9.5c.4 1.8 1.9 3.6 3.8 4.4l1.2-1.1 2 .8-.5 1.8c-3.8.2-7.8-3.8-7.6-7.6l1.8-.5.8 2-1.5.2z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="tel:+79169917531" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L4 20l.9-4.6A8.5 8.5 0 1 1 21 11.5z"/>
+              <path d="M9.5 9.5c.6 2 2.2 3.6 4.2 4.2"/>
+            </svg>
+            <span>Viber</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Service rows accordion
+      try {
+        var triggers = document.querySelectorAll('.service-trigger');
+        triggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = btn.closest('.service-item');
+            if (!item) return;
+            var isOpen = item.classList.contains('is-open');
+            item.classList.toggle('is-open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+      } catch (e) {}
+
+      // 2. Reviews horizontal scroll arrows
+      try {
+        var track = document.getElementById('reviews-track');
+        var prevBtn = document.getElementById('reviews-prev');
+        var nextBtn = document.getElementById('reviews-next');
+        if (track && prevBtn && nextBtn) {
+          prevBtn.addEventListener('click', function () {
+            track.scrollBy({ left: -340, behavior: prefersReduced ? 'auto' : 'smooth' });
+          });
+          nextBtn.addEventListener('click', function () {
+            track.scrollBy({ left: 340, behavior: prefersReduced ? 'auto' : 'smooth' });
+          });
+        }
+      } catch (e) {}
+
+      if (prefersReduced) return;
+
+      // 3. Scroll reveals via IntersectionObserver
+      try {
+        if ('IntersectionObserver' in window) {
+          var tiles = document.querySelectorAll('[data-reveal="tile"]');
+          tiles.forEach(function (el, idx) {
+            el.classList.add('reveal-pending');
+            el.style.transitionDelay = (idx * 80) + 'ms';
+          });
+
+          var rules = document.querySelectorAll('[data-reveal="rule"]');
+          rules.forEach(function (el, idx) {
+            el.classList.add('rule-pending');
+            el.style.setProperty('--rule-delay', (idx * 50) + 'ms');
+          });
+
+          var reviews = document.querySelectorAll('[data-reveal="review"]');
+          reviews.forEach(function (el, idx) {
+            el.classList.add('reveal-pending');
+            el.style.transitionDelay = (idx * 90) + 'ms';
+          });
+
+          var floatingCard = document.getElementById('floating-card');
+          if (floatingCard) floatingCard.classList.add('reveal-pending');
+
+          var mapPin = document.getElementById('map-pin');
+          if (mapPin) mapPin.classList.add('reveal-pending');
+
+          var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var target = entry.target;
+              if (target.id === 'price-table') {
+                var tableRules = target.querySelectorAll('.price-row');
+                tableRules.forEach(function (row, i) {
+                  setTimeout(function () {
+                    row.classList.remove('rule-pending');
+                    row.classList.add('rule-visible');
+                  }, i * 50);
+                });
+                obs.unobserve(target);
+                return;
+              }
+              target.classList.remove('reveal-pending');
+              target.classList.add('is-visible');
+              obs.unobserve(target);
+            });
+          }, { threshold: 0.15 });
+
+          tiles.forEach(function (el) { observer.observe(el); });
+          reviews.forEach(function (el) { observer.observe(el); });
+
+          var priceTable = document.getElementById('price-table');
+          if (priceTable) observer.observe(priceTable);
+
+          if (mapPin) observer.observe(mapPin);
+
+          // Floating card rises when banner is half in view
+          var banner = document.getElementById('workshop-banner');
+          if (banner && floatingCard) {
+            var bannerObs = new IntersectionObserver(function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  floatingCard.classList.remove('reveal-pending');
+                  floatingCard.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.45 });
+            bannerObs.observe(banner);
+          }
+        }
+      } catch (e) {}
+
+      // 4. Workshop banner parallax (drifts at ~4/5 of scroll speed)
+      try {
+        var bannerEl = document.getElementById('workshop-banner');
+        var parallaxEl = document.getElementById('banner-parallax');
+        if (bannerEl && parallaxEl) {
+          var ticking = false;
+          var updateParallax = function () {
+            ticking = false;
+            var rect = bannerEl.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            if (rect.bottom < 0 || rect.top > vh) return;
+            var progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+            var offset = Math.max(-70, Math.min(70, progress * 90));
+            parallaxEl.style.transform = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+          };
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(updateParallax);
+            }
+          }, { passive: true });
+          updateParallax();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

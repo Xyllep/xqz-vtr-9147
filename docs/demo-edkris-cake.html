@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edkris_cake — Кондитерская, Кофе с собой, Кофейня в Коломне</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Lora:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf7ed;
+      --terracotta-bg: #993513;
+      --terracotta: #9a3412;
+      --white: #ffffff;
+      --blush: #d5b5a6;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--cream);
+      color: var(--terracotta);
+      font-family: 'Arimo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--terracotta);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==================== BAND 1: HERO ==================== */
+    .hero {
+      position: relative;
+      background-color: var(--cream);
+      min-height: 790px;
+      padding: 50px 3.5% 100px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--terracotta);
+      line-height: 1.2;
+      min-height: 44px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero-nav {
+      width: 295px;
+      margin-top: -40px;
+      margin-right: calc(48px - 3.5vw);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 21px 38px;
+      border-radius: 45px;
+      background-color: var(--terracotta);
+      color: var(--cream);
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      text-align: left;
+      transition: letter-spacing 200ms var(--ease-soft), transform 120ms ease-out, background-color 150ms ease;
+    }
+
+    .nav-pill.is-active {
+      background-color: var(--terracotta-bg);
+    }
+
+    .nav-pill:hover {
+      letter-spacing: -0.2px;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.97);
+    }
+
+    .hero-headline {
+      margin-top: 100px;
+      font-family: 'Playfair Display', serif;
+      font-size: 124px;
+      line-height: 124px;
+      font-weight: 400;
+      letter-spacing: -4px;
+      color: var(--terracotta);
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .line-inner {
+      display: block;
+    }
+
+    .hero-lower {
+      margin-top: 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .hero-media {
+      position: relative;
+      width: 48.5%;
+      height: 520px;
+      flex-shrink: 0;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 250ms var(--ease-soft);
+    }
+
+    .hero-photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .rating-card {
+      position: absolute;
+      right: -32px;
+      bottom: -30px;
+      background-color: var(--white);
+      border-radius: 20px;
+      padding: 28px 35px;
+      color: var(--terracotta);
+      z-index: 2;
+    }
+
+    .rating-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 85px;
+      line-height: 85px;
+      font-weight: 400;
+      letter-spacing: -4px;
+      color: var(--terracotta);
+    }
+
+    .rating-caption {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    .star-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--terracotta);
+    }
+
+    .hero-phone-wrap {
+      margin-left: auto;
+      padding-bottom: 0;
+      text-align: right;
+    }
+
+    .hero-phone {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: 'Arimo', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    .hero-phone::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms var(--ease-soft);
+    }
+
+    .hero-phone:hover::after,
+    .hero-phone:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* ==================== BAND 2: SERVICES ==================== */
+    .services {
+      background-color: var(--terracotta-bg);
+      min-height: 790px;
+      padding: 95px 5.3% 100px;
+    }
+
+    .services-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      line-height: 50px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--cream);
+      margin-bottom: 100px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--cream);
+      border-radius: 28px;
+      padding: 25px;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      line-height: 55px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--terracotta);
+    }
+
+    .service-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .service-card-copy {
+      font-family: 'Arimo', sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    /* ==================== BAND 3: ABOUT ==================== */
+    .about {
+      background-color: var(--cream);
+      min-height: 790px;
+      padding: 95px 3.5%;
+    }
+
+    .about-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .about-photo-frame {
+      height: 380px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .about-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms var(--ease-soft);
+    }
+
+    .about-photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .about-paragraph {
+      margin-top: 52px;
+      max-width: 850px;
+      font-family: 'Arimo', sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .about-address {
+      margin-top: 35px;
+      font-family: 'Arimo', sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    /* ==================== BAND 4: REVIEWS ==================== */
+    .reviews {
+      background-color: var(--cream);
+      min-height: 790px;
+      padding: 90px 0 95px 3.5%;
+    }
+
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-right: 3.5%;
+      margin-bottom: 80px;
+      gap: 20px;
+    }
+
+    .reviews-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 85px;
+      line-height: 85px;
+      font-weight: 400;
+      letter-spacing: -4px;
+      color: var(--terracotta);
+    }
+
+    .reviews-source {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: var(--terracotta);
+      text-align: right;
+    }
+
+    .reviews-row {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding-right: 3.5%;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .reviews-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .review-card {
+      position: relative;
+      flex: 0 0 325px;
+      min-height: 430px;
+      background-color: var(--cream);
+      padding: 0 24px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--blush);
+    }
+
+    .review-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms var(--ease-soft);
+    }
+
+    .review-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .review-text {
+      font-family: 'Arimo', sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .review-byline {
+      margin-top: 34px;
+      padding-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--blush);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arimo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-meta {
+      display: flex;
+      flex-direction: column;
+      font-family: 'Arimo', sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    /* ==================== MOTION STATES ==================== */
+    .js-motion .anim-line {
+      transform: translateY(105%);
+      transition: transform 800ms var(--ease-soft);
+    }
+    .js-motion .anim-line.is-visible {
+      transform: translateY(0);
+    }
+
+    .js-motion .anim-hero-img {
+      transform: scale(1.04);
+      opacity: 0;
+      transition: transform 1000ms var(--ease-soft), opacity 700ms ease-out;
+    }
+    .js-motion .anim-hero-img.is-visible {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .js-motion .anim-pill {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft), letter-spacing 200ms var(--ease-soft), background-color 150ms ease;
+    }
+    .js-motion .anim-pill.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .anim-rating-card {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms var(--ease-soft), transform 500ms var(--ease-soft);
+    }
+    .js-motion .anim-rating-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .anim-phone {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-soft);
+    }
+    .js-motion .anim-phone.is-visible {
+      opacity: 1;
+    }
+
+    .js-motion .anim-service {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms var(--ease-soft), transform 700ms var(--ease-soft);
+    }
+    .js-motion .anim-service.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .anim-about-photo {
+      clip-path: inset(100% 0 0 0 round 20px);
+      transition: clip-path 800ms var(--ease-soft);
+    }
+    .js-motion .anim-about-photo.is-visible {
+      clip-path: inset(0 0 0 0 round 20px);
+    }
+
+    .js-motion .anim-review-score {
+      transform: translateY(105%);
+      transition: transform 700ms var(--ease-soft);
+    }
+    .js-motion .anim-review-score.is-visible {
+      transform: translateY(0);
+    }
+
+    .js-motion .anim-review-card {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft);
+    }
+    .js-motion .anim-review-card.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 150ms !important;
+      }
+      .js-motion .anim-line,
+      .js-motion .anim-hero-img,
+      .js-motion .anim-pill,
+      .js-motion .anim-rating-card,
+      .js-motion .anim-phone,
+      .js-motion .anim-service,
+      .js-motion .anim-about-photo,
+      .js-motion .anim-review-score,
+      .js-motion .anim-review-card {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      .hero-photo-frame:hover img,
+      .about-photo-frame:hover img {
+        transform: none !important;
+      }
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1100px) {
+      .hero-nav {
+        margin-right: 0;
+        margin-top: 0;
+      }
+      .hero-headline {
+        font-size: 96px;
+        line-height: 100px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        min-height: auto;
+        padding: 36px 3.5% 70px;
+      }
+
+      .hero-nav {
+        width: 240px;
+        gap: 12px;
+      }
+
+      .nav-pill {
+        font-size: 17px;
+        padding: 14px 22px;
+      }
+
+      .hero-headline {
+        margin-top: 56px;
+        font-size: 64px;
+        line-height: 68px;
+        letter-spacing: -2px;
+      }
+
+      .hero-lower {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 54px;
+      }
+
+      .hero-media {
+        width: 82%;
+        height: 360px;
+      }
+
+      .rating-card {
+        padding: 20px 24px;
+      }
+
+      .rating-score {
+        font-size: 57px;
+        line-height: 57px;
+        letter-spacing: -2px;
+      }
+
+      .rating-caption {
+        font-size: 16px;
+      }
+
+      .hero-phone-wrap {
+        width: 100%;
+        text-align: right;
+      }
+
+      .hero-phone {
+        font-size: 16px;
+      }
+
+      .services {
+        min-height: auto;
+        padding: 70px 5.3% 75px;
+      }
+
+      .services-heading {
+        font-size: 36px;
+        line-height: 40px;
+        margin-bottom: 48px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .service-card {
+        min-height: 250px;
+      }
+
+      .service-card-title {
+        font-size: 35px;
+        line-height: 40px;
+      }
+
+      .service-card-head {
+        margin-bottom: 24px;
+      }
+
+      .service-card-copy {
+        font-size: 17px;
+        line-height: 25px;
+      }
+
+      .about {
+        min-height: auto;
+        padding: 70px 3.5%;
+      }
+
+      .about-photo-frame {
+        height: 240px;
+      }
+
+      .about-paragraph,
+      .about-address {
+        font-size: 17px;
+        line-height: 25px;
+      }
+
+      .reviews {
+        min-height: auto;
+        padding: 70px 0 75px 3.5%;
+      }
+
+      .reviews-header {
+        margin-bottom: 48px;
+      }
+
+      .reviews-score {
+        font-size: 60px;
+        line-height: 60px;
+        letter-spacing: -2px;
+      }
+
+      .reviews-source {
+        font-size: 17px;
+      }
+
+      .review-card {
+        flex: 0 0 280px;
+        min-height: 360px;
+      }
+
+      .review-text,
+      .review-meta {
+        font-size: 16px;
+        line-height: 24px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .hero-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-nav {
+        width: 100%;
+        max-width: 240px;
+        align-self: flex-end;
+      }
+
+      .hero-headline {
+        font-size: 49px;
+        line-height: 52px;
+      }
+
+      .hero-media {
+        width: 100%;
+        height: 300px;
+      }
+
+      .rating-card {
+        right: 14px;
+        bottom: -24px;
+        padding: 16px 20px;
+      }
+
+      .rating-score {
+        font-size: 46px;
+        line-height: 46px;
+      }
+
+      .services-heading {
+        font-size: 31px;
+        line-height: 35px;
+      }
+
+      .about-photos {
+        gap: 12px;
+      }
+
+      .about-photo-frame {
+        height: 180px;
+      }
+
+      .reviews-score {
+        font-size: 45px;
+        line-height: 45px;
+      }
+
+      .review-card {
+        flex: 0 0 250px;
+      }
+    }
+  </style>
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- BAND 1: HERO -->
+  <header class="hero" id="top">
+    <div class="hero-top">
+      <a href="#top" class="brand">
+        <img
+          class="brand-logo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019bb6a8e4157ccbd6993f4a846b79/landing_logo"
+          alt="Логотип Edkris_cake"
+          onerror="this.style.display='none'"
+        >
+        <span>Edkris_cake</span>
+      </a>
+
+      <nav class="hero-nav" aria-label="Основная навигация">
+        <a href="#services" class="nav-pill anim-pill">Каталог</a>
+        <a href="#reviews" class="nav-pill is-active anim-pill">Отзывы</a>
+        <a href="#about" class="nav-pill anim-pill">Контакты</a>
+      </nav>
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="line-mask"><span class="line-inner anim-line" data-delay="0">Кондитерская, Кофе</span></span>
+      <span class="line-mask"><span class="line-inner anim-line" data-delay="120">с собой, Кофейня</span></span>
+    </h1>
+
+    <div class="hero-lower">
+      <div class="hero-media">
+        <div class="hero-photo-frame">
+          <img
+            src="https://picsum.photos/seed/edkris-hero-barista/700/520"
+            data-img="0"
+            alt="Улыбающаяся бариста за светлой стойкой кофейни с круассанами, выпечкой и стеклянными витринами"
+            class="anim-hero-img"
+          >
+        </div>
+
+        <div class="rating-card anim-rating-card" aria-label="Рейтинг 5.0 на Яндекс Картах">
+          <div class="rating-score">5.0</div>
+          <div class="rating-caption">
+            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.7 6.1 20.9l1.2-6.7-4.9-4.7 6.7-.9L12 2.5z"/>
+            </svg>
+            <span>на Яндекс Картах</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-phone-wrap">
+        <a href="tel:+79779529714" class="hero-phone anim-phone">+7 977 952 97 14</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BAND 2: SERVICES -->
+    <section class="services" id="services">
+      <h2 class="services-heading">Больше, чем просто кофе</h2>
+
+      <div class="services-grid">
+        <article class="service-card anim-service" data-stagger="0">
+          <div class="service-card-head">
+            <h3 class="service-card-title">Завтрак</h3>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/>
+              <path d="M16 10h2a3 3 0 0 1 0 6h-2"/>
+              <line x1="7" y1="4" x2="7" y2="6"/>
+              <line x1="11" y1="3" x2="11" y2="6"/>
+            </svg>
+          </div>
+          <p class="service-card-copy">Начать день радостно и вкусно. Свежий кофе, выпечка и десерты, которые делают утро особенным.</p>
+        </article>
+
+        <article class="service-card anim-service" data-stagger="100">
+          <div class="service-card-head">
+            <h3 class="service-card-title">Обед</h3>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+              <line x1="12" y1="4" x2="12" y2="7"/>
+            </svg>
+          </div>
+          <p class="service-card-copy">Когда хочется скрасить рабочее время. Наши десерты и напитки — идеальный пауза, чтобы отдохнуть и набраться сил.</p>
+        </article>
+
+        <article class="service-card anim-service" data-stagger="200">
+          <div class="service-card-head">
+            <h3 class="service-card-title">Десерты</h3>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h16v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7z"/>
+              <path d="M4 12c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4"/>
+              <circle cx="12" cy="5" r="2"/>
+            </svg>
+          </div>
+          <p class="service-card-copy">Для ужина, праздника или без повода. торты, пирожные и десерты, которые радуют в любое время дня.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAND 3: ABOUT -->
+    <section class="about" id="about">
+      <div class="about-photos">
+        <div class="about-photo-frame anim-about-photo" data-stagger="0">
+          <img
+            src="https://picsum.photos/seed/edkris-coffee-cup/660/380"
+            data-img="1"
+            alt="Крупный план белого стаканчика кофе с собой с коричневой крышкой и красной ягодной меткой в руках"
+          >
+        </div>
+        <div class="about-photo-frame anim-about-photo" data-stagger="120">
+          <img
+            src="https://picsum.photos/seed/edkris-berry-dessert/660/380"
+            data-img="2"
+            alt="Улыбающаяся гостья за светлым столиком с ягодным десертом, чашкой кофе и тартом"
+          >
+        </div>
+      </div>
+
+      <p class="about-paragraph">Мы открыты для вас каждый день - от утреннего кофе до вечерних десертов! Загляните в любое время - мы всегда рады вам!</p>
+      <p class="about-address">Московская область, Коломна, садовое товарищество № 9 Госучреждений, 30</p>
+    </section>
+
+    <!-- BAND 4: REVIEWS -->
+    <section class="reviews" id="reviews">
+      <div class="reviews-header">
+        <div class="line-mask">
+          <div class="reviews-score anim-review-score">5.0</div>
+        </div>
+        <div class="reviews-source">на Яндекс Картах</div>
+      </div>
+
+      <div class="reviews-row" role="region" aria-label="Отзывы гостей">
+        <article class="review-card anim-review-card" data-stagger="0">
+          <p class="review-text">Кучу раз рекомендовано данное место, видела рекламу и очень хотела продегустировать сама, и осталась в полном восторге. Миллионы раз советую всем посетить кофейню. Я заказывала там торт, купила пирожные. И единственный огромный минус это то, что невозможно остановиться их покупать. спасибо вам огромное за то что вы делаете, за то как вы делаете свою работу! Давно слежу за вами в соц сетях, продолжайте в том же духе. Очень люблю.</p>
+          <div class="review-byline">
+            <div class="review-avatar" aria-hidden="true">А</div>
+            <div class="review-meta">
+              <span>Арина</span>
+              <span>3 декабря</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card anim-review-card" data-stagger="90">
+          <p class="review-text">Заказываю торт не первый раз, очень вкусно, начинки много, не приторно сладкий. Спасибо вам большое. Обращались, общаемся и будем общаться только к вам</p>
+          <div class="review-byline">
+            <div class="review-avatar" aria-hidden="true">В</div>
+            <div class="review-meta">
+              <span>Виктория Аникина</span>
+              <span>14 ноября</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card anim-review-card" data-stagger="180">
+          <p class="review-text">Очень атмосферное место. Божественное кофе и десерты. Сюда стоит просто зайти однажды, остаться и наполниться атмосферой. Я взяла свой любимый капучино с корицей, но обязательно вернуться и попробовать авторские напитки</p>
+          <div class="review-byline">
+            <div class="review-avatar" aria-hidden="true">Н</div>
+            <div class="review-meta">
+              <span>Наталья Казанцева</span>
+              <span>22 ноября</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card anim-review-card" data-stagger="270">
+          <p class="review-text">Зашла в кофейню Эдкрис, кофе очень вкусный, к кофе взяла десерт, все невероятно вкусно!</p>
+          <div class="review-byline">
+            <div class="review-avatar" aria-hidden="true">С</div>
+            <div class="review-meta">
+              <span>Саша Вилкова</span>
+              <span>9 ноября</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        // On-load hero sequence
+        var lines = document.querySelectorAll('.anim-line');
+        lines.forEach(function (el) {
+          var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+          setTimeout(function () {
+            el.classList.add('is-visible');
+          }, 60 + delay);
+        });
+
+        var pills = document.querySelectorAll('.anim-pill');
+        pills.forEach(function (el, idx) {
+          setTimeout(function () {
+            el.classList.add('is-visible');
+          }, 120 + idx * 80);
+        });
+
+        var heroImg = document.querySelector('.anim-hero-img');
+        if (heroImg) {
+          setTimeout(function () {
+            heroImg.classList.add('is-visible');
+          }, 380);
+        }
+
+        var ratingCard = document.querySelector('.anim-rating-card');
+        var phone = document.querySelector('.anim-phone');
+        setTimeout(function () {
+          if (ratingCard) ratingCard.classList.add('is-visible');
+          if (phone) phone.classList.add('is-visible');
+        }, 1250);
+
+        // Scroll-triggered reveals
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var target = entry.target;
+              var stagger = parseInt(target.getAttribute('data-stagger') || '0', 10);
+              setTimeout(function () {
+                target.classList.add('is-visible');
+              }, stagger);
+              obs.unobserve(target);
+            });
+          }, { threshold: 0.15 });
+
+          document.querySelectorAll('.anim-service, .anim-about-photo, .anim-review-score, .anim-review-card').forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          document.querySelectorAll('.anim-service, .anim-about-photo, .anim-review-score, .anim-review-card').forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-motion');
+      }
+    })();
+  </script>
+</body>
+</html>
