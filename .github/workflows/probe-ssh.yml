@@ -1,0 +1,13 @@
+name: SSH probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y netcat-openbsd >/dev/null 2>&1 || true
+          for p in 22 443; do
+            timeout 10 bash -c "</dev/tcp/161.120.174.237/$p" && echo "port $p OPEN" || echo "port $p BLOCKED"
+          done | tee probe.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: probe, path: probe.txt}
