@@ -127,12 +127,21 @@ jobs:
             nohup ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -p 443 -R0:localhost:8000 free.pinggy.io > pg.log 2>&1 &
             for t in $(seq 1 24); do
               sleep 5
-              URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.(pinggy\.io|pinggy\.io:[0-9]+|free.pinggy\.io[a-zA-Z0-9./:-]*)' pg.log | head -1)
+              URL=$(grep -oE 'https?://[a-zA-Z0-9-]+\.pinggy\.io:[0-9]+' pg.log | head -1)
+              [ -z "$URL" ] && URL=$(grep -oE 'Forwarding +https?://[^ ]+' pg.log | awk '{print $2}' | head -1)
               [ -n "$URL" ] && break
             done
             [ -n "$URL" ] && break
             echo "pinggy try $i failed:"; tail -5 pg.log
           done
+          if [ -z "$URL" ]; then
+            nohup ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R 80:localhost:8000 nokey@localhost.run > lr.log 2>&1 &
+            for t in $(seq 1 24); do
+              sleep 5
+              URL=$(grep -oE 'https://[a-zA-Z0-9-]+\.lhr\.life' lr.log | head -1)
+              [ -n "$URL" ] && break
+            done
+          fi
           if [ -z "$URL" ]; then
             curl -sL -o cf https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
             chmod +x cf
