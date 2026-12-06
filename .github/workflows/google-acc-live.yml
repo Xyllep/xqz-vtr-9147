@@ -127,7 +127,9 @@ jobs:
             nohup ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -p 443 -R0:localhost:8000 free.pinggy.io > pg.log 2>&1 &
             for t in $(seq 1 24); do
               sleep 5
-              URL=$(grep -oE 'https?://[a-zA-Z0-9-]+\.pinggy\.io:[0-9]+' pg.log | head -1)
+              URL=$(grep -oE 'https://[a-z0-9-]+\.run\.pinggy-free\.link' pg.log | head -1)
+              [ -z "$URL" ] && URL=$(grep -oE 'https://[a-z0-9-]+\.free\.pinggy\.net' pg.log | head -1)
+              [ -z "$URL" ] && URL=$(grep -oE 'https?://[a-zA-Z0-9-]+\.pinggy\.io:[0-9]+' pg.log | head -1)
               [ -z "$URL" ] && URL=$(grep -oE 'Forwarding +https?://[^ ]+' pg.log | awk '{print $2}' | head -1)
               [ -n "$URL" ] && break
             done
