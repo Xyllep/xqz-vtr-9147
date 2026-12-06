@@ -108,6 +108,7 @@ jobs:
           cd /opt/wsscrcpy
           npm install --no-audit --no-fund 2>&1 | tail -1
           npm run dist 2>&1 | tail -2
+          SDK=/usr/local/lib/android/sdk
           export PATH=$SDK/platform-tools:$PATH
           ADB=$SDK/platform-tools/adb
           $ADB start-server
