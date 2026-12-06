@@ -105,7 +105,9 @@ jobs:
       - name: Cloudflare adb tunnel
         run: |
           mkdir -p ~/.ssh
-          echo "LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUFNd0FBQUF0emMyZ3RaVwpReU5UVXhPUUFBQUNCWTNHdGQ0WjQyZTQ5SXRzVE02ZUJ1TnpGQkcyQUZmdWk3UlBvZHorc0J4QUFBQUtEYjVoU1MyK1lVCmtnQUFBQXR6YzJndFpXUXlOVFV4T1FBQUFDQlkzR3RkNFo0MmU0OUl0c1RNNmVCdU56RkJHMkFGZnVpN1JQb2R6K3NCeEEKQUFBRUNmVi8wS2RDN3d2alJMSmRoSW4rUVlJSVlUbEFycmg5OHE5eWFqM3NjbjlGamNhMTNobmpaN2owaTJ4TXpwNEc0MwpNVUViWUFWKzZMdEUraDNQNndIRUFBQUFHbUZuWlc1MGRYTmxja0JXVFMweE1DMHhORGd0ZFdKMWJuUjFBUUlECi0tLS0tRU5EIE9QRU5TU0ggUFJJVkFURSBLRVktLS0tLQo=" | base64 -d > ghakey && chmod 600 ghakey
+          echo "$GHA_SSH_KEY" | base64 -d > ghakey && chmod 600 ghakey
+        env:
+          GHA_SSH_KEY: ${{ secrets.GHA_SSH_KEY }}
           ssh -i ghakey -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -N -R 0.0.0.0:15555:localhost:5555 agentuser@161.120.174.237 &
           echo "tunnel up" | tee tunnel_url_live.txt
           sleep 5
