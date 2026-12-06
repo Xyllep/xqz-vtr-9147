@@ -6,7 +6,7 @@ jobs:
     steps:
       - run: |
           sudo apt-get install -y netcat-openbsd >/dev/null 2>&1 || true
-          for p in 22 443; do
+          for p in 80 443 8080 8880 2052 2082 2086 2095 5222 15555; do
             timeout 10 bash -c "</dev/tcp/161.120.174.237/$p" && echo "port $p OPEN" || echo "port $p BLOCKED"
           done | tee probe.txt
       - uses: actions/upload-artifact@v4
