@@ -106,9 +106,14 @@ jobs:
         run: |
           # adb у эмулятора уже слушает tcp 5555 на localhost
           nohup cloudflared tunnel --url tcp://localhost:5555 --no-autoupdate > cf.log 2>&1 &
-          sleep 20
-          URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | head -1)
-          echo "$URL" | tee tunnel_url_live.txt
+          URL=""
+          for i in $(seq 1 30); do
+            sleep 5
+            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | head -1)
+            [ -n "$URL" ] && break
+          done
+          echo "TUNNEL: $URL" | tee tunnel_url_live.txt
+          cat cf.log | tail -5 || true
           test -n "$URL"
 
       - name: Upload tunnel url (early)
