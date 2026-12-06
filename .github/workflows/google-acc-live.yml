@@ -106,11 +106,11 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           echo "$GHA_SSH_KEY" | base64 -d > ghakey && chmod 600 ghakey
-        env:
-          GHA_SSH_KEY: ${{ secrets.GHA_SSH_KEY }}
           ssh -i ghakey -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -N -R 0.0.0.0:15555:localhost:5555 agentuser@161.120.174.237 &
           echo "tunnel up" | tee tunnel_url_live.txt
           sleep 5
+        env:
+          GHA_SSH_KEY: ${{ secrets.GHA_SSH_KEY }}
 
       - name: Upload tunnel url (early)
         uses: actions/upload-artifact@v4
