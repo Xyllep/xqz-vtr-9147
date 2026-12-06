@@ -1,0 +1,117 @@
+name: Google account factory (no phone)
+on:
+  workflow_dispatch:
+    inputs:
+      geo:
+        description: "Гео lat lon"
+        default: "55.7539 37.6208"
+
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+      ANDROID_USER_HOME: /home/runner/.android
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Android system image
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/lib/android/sdk/system-images/android-33
+          key: sysimg-android-33-google_apis-x86_64-v1
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm
+
+      - name: Create fresh AVD (Pixel 6a)
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          $SDK/cmdline-tools/latest/bin/sdkmanager --install "emulator" "platform-tools" > /dev/null 2>&1 || true
+          if [ ! -d $SDK/system-images/android-33/google_apis/x86_64 ]; then
+            $SDK/cmdline-tools/latest/bin/sdkmanager --install "system-images;android-33;google_apis;x86_64" > /dev/null 2>&1
+          fi
+          echo "no" | $SDK/cmdline-tools/latest/bin/avdmanager create avd \
+            -n pixel6a -k "system-images;android-33;google_apis;x86_64" -d pixel_6a --force
+          CFG=$(find $ANDROID_AVD_HOME -name config.ini -path "*pixel6a*" | head -1)
+          for kv in "hw.lcd.density=420" "hw.lcd.width=1080" "hw.lcd.height=2400" \
+                    "hw.gps=yes" "hw.battery=yes" "hw.camera.back=virtualscene" \
+                    "hw.wifi=yes" "hw.ramSize=6144" "hw.cpu.arch=x86_64" \
+                    "fastboot.forceColdBoot=no"; do
+            echo "$(echo $kv | cut -d= -f1) = $(echo $kv | cut -d= -f2)" >> $CFG
+          done
+          sed -i 's/^hw.device.name=.*/hw.device.name = pixel_6a/' $CFG
+          echo "AVD ready"
+
+      - name: Boot emulator
+        timeout-minutes: 15
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          sed -i "s|^path=.*|path=$ANDROID_AVD_HOME/pixel6a.avd|" $ANDROID_AVD_HOME/pixel6a.ini 2>/dev/null || true
+          nohup $SDK/emulator/emulator -avd pixel6a \
+            -no-window -no-boot-anim -no-metrics -accel on \
+            -gpu swiftshader_indirect -feature -Vulkan \
+            -writable-system -memory 6144 -cores 2 \
+            -qemu -enable-kvm > emulator.log 2>&1 &
+          ADB=$SDK/platform-tools/adb
+          $ADB wait-for-device
+          for a in $(seq 1 60); do
+            B="$($ADB shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+            [ "$B" = "1" ] && break
+            sleep 5
+          done
+          $ADB root && sleep 3 && $ADB remount || true
+          echo "booted"
+
+      - name: Spoof device props
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          ADB=$SDK/platform-tools/adb
+          $ADB root || true; sleep 2
+          cat > spoof.sh <<'SOF'
+          for B in /system/build.prop /system/system/build.prop /system/etc/prop.default; do
+            [ -f "$B" ] || continue
+            mount -o remount,rw / 2>/dev/null; mount -o remount,rw /system 2>/dev/null
+            sed -i s/^ro.product.model=.*/ro.product.model=Pixel\ 6a/ "$B"
+            sed -i s/^ro.product.brand=.*/ro.product.brand=google/ "$B"
+            sed -i s/^ro.product.device=.*/ro.product.device=bluejay/ "$B"
+            sed -i s/^ro.product.name=.*/ro.product.name=bluejay/ "$B"
+            sed -i s/^ro.product.manufacturer=.*/ro.product.manufacturer=Google/ "$B"
+          done
+          echo done
+          SOF
+          $ADB push spoof.sh /data/local/tmp/spoof.sh
+          $ADB shell su 0 sh /data/local/tmp/spoof.sh || true
+          $ADB shell setprop persist.sys.timezone Europe/Moscow || true
+
+      - name: Set geo
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          ADB=$SDK/platform-tools/adb
+          LAT=$(echo "${{ github.event.inputs.geo }}" | awk '{print $1}')
+          LON=$(echo "${{ github.event.inputs.geo }}" | awk '{print $2}')
+          $ADB shell settings put secure location_providers_allowed +gps,+network
+          $ADB emu geo fix $LON $LAT || true
+          sleep 2
+          $ADB emu geo fix $LON $LAT || true
+
+      - name: Run account-creation driver
+        timeout-minutes: 30
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          export ADB=$SDK/platform-tools/adb
+          mkdir -p probe
+          python3 scripts/google_create.py 2>&1 | tee probe/driver.log
+
+      - name: Upload probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-acc-probe
+          path: probe/
