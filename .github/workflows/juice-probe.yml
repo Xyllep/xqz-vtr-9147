@@ -1,0 +1,56 @@
+name: Juice signup probe
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Signup via curl and check wallet
+        env:
+          TEMPMAIL_API: https://temp.tf
+        run: |
+          pip install requests -q
+          python3 - <<'EOF'
+          import requests, json, re, time, uuid, random, string
+
+          def rand(n=10): return "".join(random.choices(string.ascii_lowercase+string.digits, k=n))
+
+          s = requests.Session()
+          # 1. email
+          em = json.loads(requests.get("https://temp.tf/api/account?providers=outlook&plus=1", timeout=20).text)["email"]
+          print("EMAIL:", em)
+
+          # 2. magiclink
+          r = s.post("https://tryjuice.ai/api/auth/magiclink", json={"email": em, "return_to": "/"}, timeout=30,
+                     headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0"})
+          print("magic:", r.status_code, r.text[:100])
+
+          # 3. letter
+          link=None
+          for i in range(16):
+              d = requests.post("https://temp.tf/api/check", json={"email":em,"wait":True}, timeout=65).json().get("data",[])
+              for e in d:
+                  m = re.findall(r'https://tryjuice\.ai/api/auth/magiclink[^\s"\\<>]+', json.dumps(e))
+                  if m: link=m[0]
+              if link: break
+              time.sleep(5)
+          print("LINK:", bool(link))
+          if not link: raise SystemExit("no magiclink")
+
+          # 4. visit link (session cookie in jar)
+          r = s.get(link, timeout=30, headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0"})
+          print("visit:", r.status_code, r.url)
+
+          # 5. me + wallet + job probe
+          me = s.get("https://tryjuice.ai/api/auth/me", timeout=30).text
+          print("ME:", me[:200])
+          w = s.get("https://tryjuice.ai/api/platform/account/wallet", timeout=30,
+                    headers={"x-client-id":"probe"+rand(6)})
+          print("WALLET:", w.text[:400])
+          j = s.post("https://tryjuice.ai/api/jobs", timeout=30,
+                     headers={"Content-Type":"application/json","x-client-id":"probe"+rand(6)},
+                     data=json.dumps({"model":"juice-1","messages":[{"role":"user","content":"test"}],"top_p":1,"key":str(uuid.uuid4()),"position":0,"brief":"test","rawBrief":"test"}))
+          print("JOB:", j.status_code, j.text[:300])
+          EOF
