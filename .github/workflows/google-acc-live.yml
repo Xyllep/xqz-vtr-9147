@@ -105,7 +105,9 @@ jobs:
       - name: Cloudflare adb tunnel
         run: |
           # adb у эмулятора уже слушает tcp 5555 на localhost
-          nohup cloudflared tunnel --url tcp://localhost:5555 --no-autoupdate > cf.log 2>&1 &
+          curl -sL -o cf https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cf
+          nohup ./cf tunnel --url tcp://localhost:5555 --no-autoupdate > cf.log 2>&1 &
           URL=""
           for i in $(seq 1 30); do
             sleep 5
