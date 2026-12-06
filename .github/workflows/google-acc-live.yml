@@ -122,15 +122,27 @@ jobs:
           done
           if [ "$OK" != "1" ]; then echo "ws-scrcpy FAILED:"; tail -30 ws.log; exit 1; fi
           cd /opt/wsscrcpy/dist
-          curl -sL -o cf https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
-          chmod +x cf
-          nohup ./cf tunnel --url http://localhost:8000 --no-autoupdate > cf.log 2>&1 &
           URL=""
-          for i in $(seq 1 45); do
-            sleep 5
-            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | head -1)
+          for i in 1 2 3 4 5 6; do
+            nohup ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -p 443 -R0:localhost:8000 free.pinggy.io > pg.log 2>&1 &
+            for t in $(seq 1 24); do
+              sleep 5
+              URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.(pinggy\.io|pinggy\.io:[0-9]+|free.pinggy\.io[a-zA-Z0-9./:-]*)' pg.log | head -1)
+              [ -n "$URL" ] && break
+            done
             [ -n "$URL" ] && break
+            echo "pinggy try $i failed:"; tail -5 pg.log
           done
+          if [ -z "$URL" ]; then
+            curl -sL -o cf https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+            chmod +x cf
+            nohup ./cf tunnel --url http://localhost:8000 --no-autoupdate > cf.log 2>&1 &
+            for t in $(seq 1 60); do
+              sleep 5
+              URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | head -1)
+              [ -n "$URL" ] && break
+            done
+          fi
           echo "TUNNEL_URL=$URL"
           if [ -z "$URL" ]; then echo "tunnel failed:"; tail -20 cf.log; tail -20 ws.log; exit 1; fi
           echo "$URL" >> $GITHUB_STEP_SUMMARY
