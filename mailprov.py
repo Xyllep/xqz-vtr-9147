@@ -6,7 +6,7 @@
   2. tempmail.plus  — без регистрации: любой адрес @mailto.plus, чтение по API
   3. guerrillamail  — API с сессией, домены guerrillamailblock.com
 
-API: Mailbox(provider).email ; mailbox.code(timeout=150) -> '123456'
+API: Mailbox(provider).email ; mailbox.code(timeout=300) -> '123456'
      create_mailbox() перебирает провайдеров до первого живого.
 """
 import json, random, string, re, time, urllib.request, urllib.error
@@ -50,7 +50,7 @@ class MailTM:
     def _msgs(self):
         d = _req(f"{self.API}/messages", headers={"Authorization": "Bearer " + self.tok})
         return d["hydra:member"] if isinstance(d, dict) else d
-    def code(self, timeout=150, interval=4):
+    def code(self, timeout=300, interval=4):
         end = time.time() + timeout
         while time.time() < end:
             try:
@@ -72,7 +72,7 @@ class TempMailPlus:
         self.email = f"{_rand()}@mailto.plus"
         # проверяем, что inbox доступен
         _req(f"{self.API}/mails?email={urllib.request.quote(self.email)}&limit=1")
-    def code(self, timeout=150, interval=4):
+    def code(self, timeout=300, interval=4):
         end = time.time() + timeout
         seen = set()
         while time.time() < end:
@@ -105,7 +105,7 @@ class GuerrillaMail:
         self.email = d["email_addr"]
         self.sid = d["sid_token"]
         self.seq = 0
-    def code(self, timeout=150, interval=5):
+    def code(self, timeout=300, interval=5):
         end = time.time() + timeout
         while time.time() < end:
             try:

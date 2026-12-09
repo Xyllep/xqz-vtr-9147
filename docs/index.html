@@ -17,23 +17,27 @@ button{margin-top:12px;padding:12px 22px;font-size:16px;border-radius:10px;borde
 <input type="password" id="p" placeholder="пароль" onkeydown="if(event.key=='Enter')go()">
 <br><button onclick="go()">Открыть</button><p id="e" class="err"></p></div>
 <div id="content" style="display:none">
-<h2>✅ Ваша Mutabor VPN-подписка</h2>
-<div class="link" id="l"></div>
-<button onclick="navigator.clipboard.writeText(document.getElementById('l').textContent);this.textContent='Скопировано ✅'">Копировать ссылку</button>
-<div style="margin-top:16px"><div id="qr"></div><p>Наведите камеру Happ на QR</p></div>
+<h2>✅ VPN-подписки</h2>
+<div id="blocks"></div>
 <h3>Как подключить в Happ</h3>
 <p style="text-align:left">📱 Телефон: откройте Happ → «+» → «Добавить подписку» → вставьте ссылку или отсканируйте QR.<br>💻 ПК: скопируйте ссылку → Happ → Add subscription.</p>
-<p style="color:#888;font-size:12px">Обновлено: 05.12.2026 16:00 UTC · группа серверов: <br>Ссылка меняется — просто заходите сюда снова.</p>
+<p style="color:#888;font-size:12px">Обновлено: 09.12.2026 19:39 UTC · группа серверов: <br>Ссылка меняется — просто заходите сюда снова.</p>
 </div></div>
 <script>
-const H='8eb1153a91ec041ab797e653761c6a3efb13fb7252bcda935c96ec6fad8ddc04', LINK='https://xyllep.github.io/xqz-vtr-9147/sub.txt';
+const H='9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08', LINKS=[{"t": "\ud83d\udd17 \u041e\u0431\u0449\u0430\u044f (argent+mutabor)", "u": "https://xyllep.github.io/xqz-vtr-9147/sub.txt"}, {"t": "\ud83d\udfe3 \u0422\u043e\u043b\u044c\u043a\u043e Mutabor", "u": "https://apple.ellisium.ru/JWX2G0nPS_K11_bW"}, {"t": "\ud83d\udd35 \u0422\u043e\u043b\u044c\u043a\u043e Argent", "u": "https://sub.argent-projects.com/U7XVu7BMQD1KKg9s"}];
 async function go(){
   const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('p').value));
   if([...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===H){
     document.getElementById('login').style.display='none';
     document.getElementById('content').style.display='block';
-    document.getElementById('l').textContent=LINK;
-    new QRCode(document.getElementById('qr'),{text:LINK,width:220,height:220});
+    const bl=document.getElementById('blocks');
+    LINKS.forEach((L,i)=>{
+      const d=document.createElement('div');
+      d.style.cssText='margin:18px 0;padding-top:10px;border-top:1px solid #2a2440';
+      d.innerHTML=`<h3>${L.t}</h3><div class="link">${L.u}</div><button onclick="navigator.clipboard.writeText('${L.u}');this.textContent='Скопировано ✅'">Копировать ссылку</button><div style="margin-top:16px"><div id="qr${i}"></div><p>Наведите камеру Happ на QR</p></div>`;
+      bl.appendChild(d);
+      new QRCode(document.getElementById('qr'+i),{text:L.u,width:200,height:200});
+    });
   } else document.getElementById('e').textContent='Неверный пароль';
 }
 </script></body></html>
