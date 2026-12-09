@@ -6,12 +6,17 @@ sing-box конфигов (JSON-массив конфигов) или base64-с�
 Склейка: объединяем массивы конфигов (или строки) без дублей.
 Пишет combined_account.json для publish_page.py.
 """
-import json, base64, urllib.request, pathlib
+import json, base64, urllib.request, pathlib, random, string
 
-FIXED_HWID = "3f9a2c17e8b64d5291c0f7a4"
+def _hwid():
+    return "".join(random.choice("0123456789abcdef") for _ in range(32))
+
+def _ua():
+    v = random.choice(["1.14.2", "1.15.0", "1.15.3", "1.16.1"])
+    return f"Happ/{v}"
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Happ/1.14.2", "X-HWID": FIXED_HWID})
+    req = urllib.request.Request(url, headers={"User-Agent": _ua(), "X-HWID": _hwid()})
     raw = urllib.request.urlopen(req, timeout=60).read().decode().strip()
     try:
         return base64.b64decode(raw + "===").decode().strip()

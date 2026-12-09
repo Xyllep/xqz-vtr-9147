@@ -21,10 +21,10 @@ button{margin-top:12px;padding:12px 22px;font-size:16px;border-radius:10px;borde
 <div id="blocks"></div>
 <h3>Как подключить в Happ</h3>
 <p style="text-align:left">📱 Телефон: откройте Happ → «+» → «Добавить подписку» → вставьте ссылку или отсканируйте QR.<br>💻 ПК: скопируйте ссылку → Happ → Add subscription.</p>
-<p style="color:#888;font-size:12px">Обновлено: 09.12.2026 19:39 UTC · группа серверов: <br>Ссылка меняется — просто заходите сюда снова.</p>
+<p style="color:#888;font-size:12px">Обновлено: 09.12.2026 20:11 UTC · группа серверов: <br>Ссылка меняется — просто заходите сюда снова.</p>
 </div></div>
 <script>
-const H='9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08', LINKS=[{"t": "\ud83d\udd17 \u041e\u0431\u0449\u0430\u044f (argent+mutabor)", "u": "https://xyllep.github.io/xqz-vtr-9147/sub.txt"}, {"t": "\ud83d\udfe3 \u0422\u043e\u043b\u044c\u043a\u043e Mutabor", "u": "https://apple.ellisium.ru/JWX2G0nPS_K11_bW"}, {"t": "\ud83d\udd35 \u0422\u043e\u043b\u044c\u043a\u043e Argent", "u": "https://sub.argent-projects.com/U7XVu7BMQD1KKg9s"}];
+const H='5de4a145faed4ad17011e147ab577f4e74d2a38ee981dca3a704c35601c82408', LINKS=[{"t": "\ud83d\udd17 \u041e\u0431\u0449\u0430\u044f (argent+mutabor)", "u": "https://xyllep.github.io/xqz-vtr-9147/sub.txt"}, {"t": "\ud83d\udfe3 \u0422\u043e\u043b\u044c\u043a\u043e Mutabor", "u": "https://apple.ellisium.ru/JWX2G0nPS_K11_bW"}, {"t": "\ud83d\udd35 \u0422\u043e\u043b\u044c\u043a\u043e Argent", "u": "https://sub.argent-projects.com/R4wH9aGbtJLXxx34"}];
 async function go(){
   const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('p').value));
   if([...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===H){
