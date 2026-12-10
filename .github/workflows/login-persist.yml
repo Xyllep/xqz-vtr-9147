@@ -1,0 +1,152 @@
+name: Login persistence test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  persist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SDK: /usr/local/lib/android/sdk
+      ADB: /usr/local/lib/android/sdk/platform-tools/adb
+      ANDROID_AVD_HOME: ${{ github.workspace }}/.android/avd
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo adduser $USER kvm
+
+      - name: Cache Android system image
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/lib/android/sdk/system-images/android-31
+          key: sysimg-android-31-google_apis-x86_64-v1
+
+      - name: Install system image + emulator
+        run: |
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          $SDK/cmdline-tools/latest/bin/sdkmanager "emulator" "platform-tools" "system-images;android-31;google_apis;x86_64" > /dev/null
+
+      - name: Free disk space
+        run: |
+          for D in /usr/local/lib/android/sdk/system-images/android-*; do
+            [ "$D" = "/usr/local/lib/android/sdk/system-images/android-31" ] || sudo rm -rf "$D" || true
+          done
+          sudo rm -rf /opt/hostedtoolcache/CodeQL || true
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup || true
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Cache gradle
+        uses: actions/cache@v4
+        with:
+          path: ~/.gradle/caches
+          key: gradle-loginmark-v1
+
+      - name: Build APK
+        run: |
+          cd scripts/loginapp
+          gradle --no-daemon assembleDebug
+
+      - name: Create AVD (fresh)
+        run: |
+          rm -rf "$ANDROID_AVD_HOME"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | $SDK/cmdline-tools/latest/bin/avdmanager create avd -n pixel6a -k "system-images;android-31;google_apis;x86_64" -d pixel_6a --force
+          CFG="$ANDROID_AVD_HOME/pixel6a.avd/config.ini"
+          cat >> "$CFG" <<EOF
+          hw.lcd.width=720
+          hw.lcd.height=1560
+          hw.lcd.density=280
+          hw.ramSize=4096
+          hw.cpu.ncore=2
+          disk.dataPartition.size=8G
+          EOF
+
+      - name: Test cycle (boot → mark → save → restore → verify)
+        run: |
+          set -x
+          PROBE="$PWD/probe"; mkdir -p "$PROBE"
+          boot() {
+            sudo sysctl vm.overcommit_memory=1 || true
+            nohup $SDK/emulator/emulator -avd pixel6a \
+              -no-window -no-boot-anim -no-metrics -no-audio \
+              -gpu swiftshader_indirect -accel on -writable-system -no-snapshot \
+              -feature -Vulkan \
+              -memory 2048 -cores 2 \
+              > "$PWD/emulator_$1.log" 2>&1 &
+            for i in $(seq 1 90); do
+              sleep 5
+              B=$($ADB shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              [ "$B" = "1" ] && echo "BOOT OK ($1) at $((i*5))s" && break
+            done
+            $ADB shell input keyevent 82 || true
+            $ADB shell wm dismiss-keyguard || true
+          }
+          install_and_launch() {
+            $ADB install -r scripts/loginapp/app/build/outputs/apk/debug/app-debug.apk
+            $ADB shell am force-stop com.xqz.loginmark || true
+            $ADB shell am start -n com.xqz.loginmark/.MainActivity
+            sleep 6
+            $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; sleep 1
+            $ADB pull /sdcard/ui.xml "$PROBE/$1.xml" >/dev/null
+            grep -oE 'CUR=[0-9]+|PREV=[a-z0-9]+' "$PROBE/$1.xml" | head -4
+          }
+
+          echo "=== PHASE 1: первый запуск ==="
+          boot p1
+          install_and_launch run1 | tee "$PROBE/run1.txt"
+
+          echo "=== PHASE 2: чистое выключение ==="
+          $ADB emu kill || true
+          for i in $(seq 1 30); do sleep 2; $ADB get-state 2>/dev/null | grep -q device || { echo "emu down"; break; }; done
+          sleep 5
+
+          echo "=== PHASE 3: tar AVD (как в сейве) ==="
+          tar czf /tmp/avd-test.tar.gz -C "$ANDROID_AVD_HOME" pixel6a.avd pixel6a.ini
+          gzip -t /tmp/avd-test.tar.gz && echo "archive OK $(stat -c%s /tmp/avd-test.tar.gz) bytes"
+
+          echo "=== PHASE 4: wipe + restore (как при новом прогоне) ==="
+          rm -rf "$ANDROID_AVD_HOME"
+          mkdir -p "$ANDROID_AVD_HOME"
+          tar xzf /tmp/avd-test.tar.gz -C "$ANDROID_AVD_HOME"
+          rm -rf "$ANDROID_AVD_HOME/pixel6a.avd/snapshots" "$ANDROID_AVD_HOME/pixel6a.avd"/*.lock "$ANDROID_AVD_HOME/pixel6a.avd/cache.img"* 2>/dev/null
+          sed -i 's/^hw.lcd.width=.*/hw.lcd.width=720/; s/^hw.lcd.height=.*/hw.lcd.height=1560/; s/^hw.lcd.density=.*/hw.lcd.density=280/; s/^hw.cpu.ncore=.*/hw.cpu.ncore=2/' "$ANDROID_AVD_HOME/pixel6a.avd/config.ini" || true
+
+          echo "=== PHASE 5: boot из restore + проверка маркера ==="
+          boot p2
+          install_and_launch run2 | tee "$PROBE/run2.txt"
+
+          CUR1=$(grep -oE 'CUR=[0-9]+' "$PROBE/run1.txt" | head -1 | cut -d= -f2)
+          CUR2=$(grep -oE 'CUR=[0-9]+' "$PROBE/run2.txt" | head -1 | cut -d= -f2)
+          PREV2=$(grep -oE 'PREV=[0-9]+' "$PROBE/run2.txt" | head -1 | cut -d= -f2)
+          echo "run1 CUR=$CUR1; run2 CUR=$CUR2 PREV=$PREV2"
+          if [ -n "$CUR1" ] && [ "$PREV2" = "$CUR1" ]; then
+            echo "RESULT: PASS — данные пережили kill→tar→restore→boot"
+          else
+            echo "RESULT: FAIL — данные потеряны (PREV=$PREV2, ожидался $CUR1)"
+            tail -40 "$PWD/emulator_p2.log" || true
+          fi
+          $ADB exec-out screencap -p > "$PROBE/final.png" || true
+          echo "RESULT: $([ "$PREV2" = "$CUR1" ] && echo PASS || echo FAIL)" > "$PROBE/verdict.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persist-results
+          path: probe/
