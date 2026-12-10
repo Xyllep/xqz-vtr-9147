@@ -429,8 +429,19 @@ jobs:
           NEXT_SAVE=$((SECONDS + 600))
           while [ $SECONDS -lt $END ]; do
             sleep 60
-            # каждые 15 мин: штатное выключение Android, tar покойного диска, подъем снова
-            if [ "$SECONDS" -ge "$NEXT_SAVE" ] && [ ! -f /tmp/avd_saving.lock ]; then
+            # сейв по требованию: агент ставит переменную SAVE_NOW=<runid> через gh api
+            if [ ! -f /tmp/avd_saving.lock ]; then
+              SV=$(gh api repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW --jq '.value' 2>/dev/null || true)
+              if [ "$SV" = "${{ github.run_id }}" ]; then
+                echo "=== SAVE_NOW: сейв по требованию ==="
+                gh api -X DELETE repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW >/dev/null 2>&1 || true
+                NEXT_SAVE=$((SECONDS + 900))
+                touch /tmp/avd_saving.lock
+                echo FORCE_SAVE=1 >> /tmp/force_save
+              fi
+            fi
+            # каждые 15 мин или по требованию: штатное выключение Android, tar покойного диска, подъем снова
+            if { [ "$SECONDS" -ge "$NEXT_SAVE" ] || [ -f /tmp/force_save ]; } && [ ! -f /tmp/avd_saving.lock ]; then
               NEXT_SAVE=$((SECONDS + 900))
               touch /tmp/avd_saving.lock
               echo "=== штатный shutdown Android ==="
@@ -468,7 +479,7 @@ jobs:
                     gh api -X DELETE repos/$GITHUB_REPOSITORY/releases/assets/$ID > /dev/null 2>&1 || true
                   done
                 done
-                rm -f /tmp/avd.tar.gz /tmp/${TS}_part_* /tmp/avd_saving.lock
+                rm -f /tmp/avd.tar.gz /tmp/${TS}_part_* /tmp/avd_saving.lock /tmp/force_save
               fi
               echo "=== поднимаем эмулятор снова ==="
               cd "$ANDROID_AVD_HOME/.."
