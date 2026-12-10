@@ -5,7 +5,7 @@ import json, hashlib, html, os, datetime, pathlib
 pwd = os.environ["PAGE_PASSWORD"]
 acc = json.load(open("combined_account.json" if os.path.exists("combined_account.json") else "mutabor_account.json"))
 links = []
-for f, title in (("combined_account.json", "🔗 Общая (argent+mutabor)"), ("mutabor_account.json", "🟣 Только Mutabor"), ("argent_account.json", "🔵 Только Argent")):
+for f, title in (("combined_account.json", "🔗 Общая (argent+mutabor)"), ("combined2_account.json", "🟢 kirian+horizance"), ("mutabor_account.json", "🟣 Только Mutabor"), ("argent_account.json", "🔵 Только Argent")):
     try:
         links.append((title, json.load(open(f))["subscription_url"]))
     except Exception:
