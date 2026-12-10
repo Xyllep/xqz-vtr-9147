@@ -133,17 +133,16 @@ jobs:
           install_and_launch run2 | tee "$PROBE/run2.txt"
 
           CUR1=$(grep -oE 'CUR=[0-9]+' "$PROBE/run1.txt" | head -1 | cut -d= -f2)
-          CUR2=$(grep -oE 'CUR=[0-9]+' "$PROBE/run2.txt" | head -1 | cut -d= -f2)
-          PREV2=$(grep -oE 'PREV=[0-9]+' "$PROBE/run2.txt" | head -1 | cut -d= -f2)
-          echo "run1 CUR=$CUR1; run2 CUR=$CUR2 PREV=$PREV2"
-          if [ -n "$CUR1" ] && [ "$PREV2" = "$CUR1" ]; then
+          WAS2=$(grep -oE 'WAS=[0-9]+' "$PROBE/run2.txt" | head -1 | cut -d= -f2)
+          echo "run1 CUR=$CUR1; run2 WAS=$WAS2 (WAS = прочитанное из prefs до записи)"
+          if [ -n "$CUR1" ] && [ "$WAS2" = "$CUR1" ]; then
             echo "RESULT: PASS — данные пережили kill→tar→restore→boot"
           else
-            echo "RESULT: FAIL — данные потеряны (PREV=$PREV2, ожидался $CUR1)"
+            echo "RESULT: FAIL — данные потеряны (WAS=$WAS2, ожидался $CUR1)"
             tail -40 "$PWD/emulator_p2.log" || true
           fi
           $ADB exec-out screencap -p > "$PROBE/final.png" || true
-          echo "RESULT: $([ "$PREV2" = "$CUR1" ] && echo PASS || echo FAIL)" > "$PROBE/verdict.txt"
+          echo "RESULT: $([ "$WAS2" = "$CUR1" ] && echo PASS || echo FAIL)" > "$PROBE/verdict.txt"
 
       - uses: actions/upload-artifact@v4
         if: always()
