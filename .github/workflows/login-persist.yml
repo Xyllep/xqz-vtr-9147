@@ -105,7 +105,7 @@ jobs:
             sleep 6
             $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; sleep 1
             $ADB pull /sdcard/ui.xml "$PROBE/$1.xml" >/dev/null
-            grep -oE 'CUR=[0-9]+|PREV=[a-z0-9]+' "$PROBE/$1.xml" | head -4
+            grep -oE 'CUR=[0-9]+|PREV=[a-z0-9]+|WAS=[a-z0-9]+' "$PROBE/$1.xml" | head -6
           }
 
           echo "=== PHASE 1: первый запуск ==="
