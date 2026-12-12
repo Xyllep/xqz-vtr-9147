@@ -516,10 +516,12 @@ jobs:
           # === ОТПРАВКА отзыва (только по флагу submit=yes, UI-поиск ноды) ===
           if [ "${{ github.event.inputs.submit }}" = "yes" ]; then
             $ADB shell input keyevent 3
-            sleep 2
+            echo "пауза 5с после выхода на главный экран"
+            sleep 5
             YMAPS_COMP=$($ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER ru.yandex.yandexmaps | tail -1 | tr -d '\r')
             $ADB shell am start --activity-reorder-to-front -n "$YMAPS_COMP" || true
-            sleep 3
+            echo "пауза 5с после открытия карт из фона"
+            sleep 5
             $ADB shell uiautomator dump /sdcard/ui_submit.xml > /dev/null 2>&1 || true
             $ADB pull /sdcard/ui_submit.xml /tmp/ui_submit.xml > /dev/null 2>&1 || true
             printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdWJtaXQueG1sIixlbmNvZGluZz0idXRmLTgiLGVycm9ycz0iaWdub3JlIikucmVhZCgpCmZvdW5kPU5vbmUKbT1yZS5maW5kYWxsKHInKD86Y29udGVudC1kZXNjfHRleHQpPSJbXiJdKtCe0YLQv9GA0LDQstC40YJbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicseCkKaWYgbToKICAgIGEsYixjLGQ9bWFwKGludCxtWzBdKTtmb3VuZD0oKGErYykvLzIsKGIrZCkvLzIpCnByaW50KGZvdW5kWzBdLGZvdW5kWzFdKSBpZiBmb3VuZCBlbHNlIHByaW50KCIiKQo= | base64 -d
