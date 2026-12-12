@@ -496,6 +496,11 @@ jobs:
           sleep 3
           $ADB exec-out screencap -p > probe/stars_tapped.png 2>/dev/null || true
           echo "stars done"
+          # === выход на главный экран андроида ===
+          $ADB shell input keyevent 3
+          sleep 2
+          $ADB exec-out screencap -p > probe/home_screen.png 2>/dev/null || true
+          echo "home screen reached"
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
       - name: Keep session alive
