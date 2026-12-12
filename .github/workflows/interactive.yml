@@ -433,6 +433,11 @@ jobs:
           echo "$URL" >> $GITHUB_STEP_SUMMARY
           RESP=$(curl -s "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" --data-urlencode "chat_id=${{ secrets.TG_CHAT_ID }}" --data-urlencode "text=🎮 Android готов ($T): $URL (открой в браузере, выбери emulator-5554)")
           echo "TG RESP: $RESP"
+          # открываем целевую ссылку ПОСЛЕ того как туннель выдан (динамический URL из -f url)
+          URL_IN="${{ github.event.inputs.url }}"
+          if [ -n "$URL_IN" ]; then
+            $ADB shell am start -a android.intent.action.VIEW -d "$URL_IN" && echo "target URL opened after tunnel: $URL_IN" || echo "am start failed"
+          fi
           RUNEOF
 
       - name: Upload URL artifact (live)
