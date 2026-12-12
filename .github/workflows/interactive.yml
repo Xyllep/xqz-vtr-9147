@@ -522,17 +522,26 @@ jobs:
             $ADB shell am start --activity-reorder-to-front -n "$YMAPS_COMP" || true
             echo "пауза 5с после открытия карт из фона"
             sleep 5
-            $ADB shell uiautomator dump /sdcard/ui_submit.xml > /dev/null 2>&1 || true
-            $ADB pull /sdcard/ui_submit.xml /tmp/ui_submit.xml > /dev/null 2>&1 || true
-            printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdWJtaXQueG1sIixlbmNvZGluZz0idXRmLTgiLGVycm9ycz0iaWdub3JlIikucmVhZCgpCmZvdW5kPU5vbmUKbT1yZS5maW5kYWxsKHInKD86Y29udGVudC1kZXNjfHRleHQpPSJbXiJdKtCe0YLQv9GA0LDQstC40YJbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicseCkKaWYgbToKICAgIGEsYixjLGQ9bWFwKGludCxtWzBdKTtmb3VuZD0oKGErYykvLzIsKGIrZCkvLzIpCnByaW50KGZvdW5kWzBdLGZvdW5kWzFdKSBpZiBmb3VuZCBlbHNlIHByaW50KCIiKQo= | base64 -d
+            mkdir -p probe
+            FOUND=""
+            for TRY in 1 2 3; do
+              $ADB shell uiautomator dump /sdcard/ui_submit$TRY.xml > /dev/null 2>&1 || true
+              sleep 2
+              $ADB pull /sdcard/ui_submit$TRY.xml /tmp/ui_submit.xml > /dev/null 2>&1 || true
+              cp /tmp/ui_submit.xml probe/ui_submit_try$TRY.xml 2>/dev/null || true
+              printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdWJtaXQueG1sIixlbmNvZGluZz0idXRmLTgiLGVycm9ycz0iaWdub3JlIikucmVhZCgpCmZvdW5kPU5vbmUKbT1yZS5maW5kYWxsKHInKD86Y29udGVudC1kZXNjfHRleHQpPSJbXiJdKtCe0YLQv9GA0LDQstC40YJbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicseCkKaWYgbToKICAgIGEsYixjLGQ9bWFwKGludCxtWzBdKTtmb3VuZD0oKGErYykvLzIsKGIrZCkvLzIpCnByaW50KGZvdW5kWzBdLGZvdW5kWzFdKSBpZiBmb3VuZCBlbHNlIHByaW50KCIiKQo= | base64 -d
             XY=$(python3 /tmp/submit.py 2>/dev/null || echo "")
             if [ -n "$(echo "$XY" | tr -d ' ')" ]; then
               SX=$(echo $XY | cut -d' ' -f1); SY=$(echo $XY | cut -d' ' -f2)
-              echo "«Отправить» найдена: $SX $SY — тап"
+              echo "«Отправить» найдена (попытка $TRY): $SX $SY — тап"
               $ADB shell input tap $SX $SY
-            else
-              echo "WARN: кнопка «Отправить» в UI-дереве не найдена — не тапаем"
+              FOUND=1
+              break
             fi
+              echo "попытка $TRY: кнопки в дампе нет, ждём 5с"
+              sleep 5
+            done
+            [ -z "$FOUND" ] && echo "WARN: «Отправить» не найдена за 3 попытки — не тапаем"
             sleep 3
             $ADB exec-out screencap -p > probe/submit_result.png 2>/dev/null || true
             echo "submit attempt done"
