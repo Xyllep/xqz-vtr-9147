@@ -534,6 +534,11 @@ jobs:
               gh api -X DELETE repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW >/dev/null 2>&1 || true
               SAVE_PENDING=1
             fi
+            # протухший лок (>25 мин) = прошлый сейв умер: снимаем, иначе сэйвы блокируются навсегда
+            if [ -f /tmp/avd_saving.lock ]; then
+              AGE=$(( $(date +%s) - $(stat -c %Y /tmp/avd_saving.lock) ))
+              [ "$AGE" -gt 1500 ] && { echo "=== STALE LOCK ($AGE s) — снимаю ==="; rm -f /tmp/avd_saving.lock /tmp/force_save; }
+            fi
             # каждые 15 мин или по требованию: штатное выключение Android, tar покойного диска, подъем снова
             if { [ "$SECONDS" -ge "$NEXT_SAVE" ] || [ -f /tmp/force_save ] || [ "$SAVE_PENDING" = "1" ]; } && [ ! -f /tmp/avd_saving.lock ]; then
               [ "$SAVE_PENDING" = "1" ] && echo "=== SAVE_NOW: немедленный сейв ==="
