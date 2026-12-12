@@ -491,13 +491,19 @@ jobs:
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
           # === ЗВЁЗДЫ: 5 звёзд ===
-          # === hide_kb: HOME (клава закрывается) -> возврат в Яндекс.Карты по URL ===
+          # === hide_kb: HOME (клава уходит) -> вернуть таск Яндекс Карт командой ===
+          kb_state() { $ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1; }
+          YMAPS_COMP=$($ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER ru.yandex.yandexmaps | tail -1 | tr -d '\r')
           hide_kb() {
-            $ADB shell input keyevent 3
+            ST=$(kb_state); echo "hide_kb state=$ST, maps=$YMAPS_COMP"
+            echo "$ST" | grep -q '=true' || { echo "keyboard already hidden"; return 0; }
+            $ADB shell input keyevent 3          # HOME — клавиатура закрывается
             sleep 2
-            $ADB shell am start -a android.intent.action.VIEW -d "${{ github.event.inputs.url }}" || true
+            # вернуть Карты на передний план БЕЗ пересоздания и без URL
+            $ADB shell am start --activity-reorder-to-front -n "$YMAPS_COMP" || \
+              $ADB shell monkey -p ru.yandex.yandexmaps -c android.intent.category.LAUNCHER 1
             sleep 3
-            echo "returned to Maps, keyboard should be closed"
+            echo "hide_kb done: $(kb_state)"
           }
           hide_kb
           sleep 2
