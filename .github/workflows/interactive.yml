@@ -316,8 +316,6 @@ jobs:
           $ADB shell input tap 360 680
           sleep 3
           # переключаем IME при активном поле
-          $ADB shell ime set com.android.adbkeyboard/.AdbIME || $ADB shell settings put secure default_input_method com.android.adbkeyboard/.AdbIME
-          sleep 2
           echo "IME now: $($ADB shell settings get secure default_input_method) IMEs: $($ADB shell ime list -s | tr -d '\r' | tr '\n' ' ')"
           B64=$(printf '%s' "${{ github.event.inputs.review_text }}" | base64 -w0)
           FRAG=$(printf '%s' "${{ github.event.inputs.review_text }}" | cut -c1-12)
@@ -462,8 +460,6 @@ jobs:
           fi
           # фокус поля уже стоит (форма открыта), тапов не делаем
           sleep 3
-          $ADB shell ime set com.android.adbkeyboard/.AdbIME || $ADB shell settings put secure default_input_method com.android.adbkeyboard/.AdbIME
-          sleep 2
           B64=$(printf '%s' "${{ github.event.inputs.review_text }}" | base64 -w0)
           FRAG=$(printf '%s' "${{ github.event.inputs.review_text }}" | cut -c1-12)
           for TRY in 1 2 3; do
@@ -477,7 +473,6 @@ jobs:
               break
             fi
             echo "попытка $TRY: текста нет, повторяю broadcast"
-            $ADB shell ime set com.android.adbkeyboard/.AdbIME
             sleep 2
           done
           mkdir -p probe
@@ -485,8 +480,6 @@ jobs:
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
           # === ЗВЁЗДЫ: 5 звёзд ===
-          $ADB shell input keyevent 4
-          sleep 2
           $ADB shell uiautomator dump /sdcard/ui_stars.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_stars.xml /tmp/ui_stars.xml > /dev/null 2>&1 || true
           printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdGFycy54bWwiLGVuY29kaW5nPSJ1dGYtOCIsZXJyb3JzPSJpZ25vcmUiKS5yZWFkKCkKZm91bmQ9Tm9uZQpwYXRzPVtyJ2NvbnRlbnQtZGVzYz0iW14iXSooPzrQntGG0LXQvdC60LB8UmF0ZXzQl9Cy0LXQt9C0KVteIl0qNVteIl0qIltePl0qYm91bmRzPSJcWyhcZCspLChcZCspXF1cWyhcZCspLChcZCspXF0iJywKICAgICAgcidjb250ZW50LWRlc2M9IjVbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIiddCmZvciBwYXQgaW4gcGF0czoKICAgIG09cmUuZmluZGFsbChwYXQseCkKICAgIGlmIG06CiAgICAgICAgYSxiLGMsZD1tYXAoaW50LG1bMF0pO2ZvdW5kPSgoYStjKS8vMiwoYitkKS8vMik7YnJlYWsKcHJpbnQoZm91bmRbMF0sZm91bmRbMV0pIGlmIGZvdW5kIGVsc2UgcHJpbnQoIiIpCg== | base64 -d > /tmp/star.py
@@ -503,9 +496,7 @@ jobs:
             echo "WARN: UI dump не дал ноды звезды — тап не выполняем"
           fi
           sleep 3
-          # закрыть клавиатуру снова (фокус вернулся в поле после тапа)
-          $ADB shell input keyevent 4
-          sleep 1
+
           $ADB shell uiautomator dump /sdcard/ui_as.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_as.xml probe/ui_after_star.xml > /dev/null 2>&1 || true
           $ADB exec-out screencap -p > probe/stars_tapped.png 2>/dev/null || true
