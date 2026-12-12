@@ -107,12 +107,7 @@ jobs:
               fi
               rm -rf "$ANDROID_AVD_HOME/pixel6a.avd/snapshots" "$ANDROID_AVD_HOME/pixel6a.avd/hardware-qemu.ini" "$ANDROID_AVD_HOME/pixel6a.avd"/*.lock "$ANDROID_AVD_HOME/pixel6a.avd/cache.img"* 2>/dev/null
               # pixel6a.ini перезаписываем под текущий раннер (path зашит с чужого)
-              cat > "$ANDROID_AVD_HOME/pixel6a.ini" <<EOF
-              avd.ini.encoding=UTF-8
-              path=$ANDROID_AVD_HOME/pixel6a.avd
-              path.rel=avd/pixel6a.avd
-              target=android-31
-              EOF
+              printf 'avd.ini.encoding=UTF-8\npath=%s\npath.rel=avd/pixel6a.avd\ntarget=android-31\n' "$ANDROID_AVD_HOME/pixel6a.avd" > "$ANDROID_AVD_HOME/pixel6a.ini"
               CFG="$ANDROID_AVD_HOME/pixel6a.avd/config.ini"
               [ -f "$CFG" ] && sed -i 's/^hw.lcd.width=.*/hw.lcd.width=720/; s/^hw.lcd.height=.*/hw.lcd.height=1560/; s/^hw.lcd.density=.*/hw.lcd.density=280/; s/^hw.cpu.ncore=.*/hw.cpu.ncore=2/' "$CFG"
               ls "$ANDROID_AVD_HOME"
@@ -139,14 +134,7 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | $SDK/cmdline-tools/latest/bin/avdmanager create avd -n pixel6a -k "system-images;android-31;google_apis;x86_64" -d pixel_6a --force
           CFG="$ANDROID_AVD_HOME/pixel6a.avd/config.ini"
-          cat >> "$CFG" <<EOF
-          hw.lcd.width=720
-          hw.lcd.height=1560
-          hw.lcd.density=280
-          hw.ramSize=4096
-          hw.cpu.ncore=2
-          disk.dataPartition.size=8G
-          EOF
+          printf 'hw.lcd.width=720\nhw.lcd.height=1560\nhw.lcd.density=280\nhw.ramSize=4096\nhw.cpu.ncore=2\ndisk.dataPartition.size=8G\n' >> "$CFG"
 
       - name: Boot emulator
         if: github.event.inputs.action == 'run'
