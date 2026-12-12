@@ -3,6 +3,9 @@ name: Interactive Android (browser control)
 on:
   workflow_dispatch:
     inputs:
+      submit:
+        description: "yes = авто-тап «Отправить» после звёзд (UI-поиск ноды); пусто = не отправлять"
+        default: ""
       session_minutes:
         description: "Длительность сессии (минут, макс 350)"
         default: "60"
@@ -509,6 +512,29 @@ jobs:
           sleep 3
           $ADB exec-out screencap -p > probe/maps_returned.png 2>/dev/null || true
           echo "maps returned from background"
+
+          # === ОТПРАВКА отзыва (только по флагу submit=yes, UI-поиск ноды) ===
+          if [ "${{ github.event.inputs.submit }}" = "yes" ]; then
+            $ADB shell input keyevent 3
+            sleep 2
+            YMAPS_COMP=$($ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER ru.yandex.yandexmaps | tail -1 | tr -d '\r')
+            $ADB shell am start --activity-reorder-to-front -n "$YMAPS_COMP" || true
+            sleep 3
+            $ADB shell uiautomator dump /sdcard/ui_submit.xml > /dev/null 2>&1 || true
+            $ADB pull /sdcard/ui_submit.xml /tmp/ui_submit.xml > /dev/null 2>&1 || true
+            printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdWJtaXQueG1sIixlbmNvZGluZz0idXRmLTgiLGVycm9ycz0iaWdub3JlIikucmVhZCgpCmZvdW5kPU5vbmUKbT1yZS5maW5kYWxsKHInKD86Y29udGVudC1kZXNjfHRleHQpPSJbXiJdKtCe0YLQv9GA0LDQstC40YJbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicseCkKaWYgbToKICAgIGEsYixjLGQ9bWFwKGludCxtWzBdKTtmb3VuZD0oKGErYykvLzIsKGIrZCkvLzIpCnByaW50KGZvdW5kWzBdLGZvdW5kWzFdKSBpZiBmb3VuZCBlbHNlIHByaW50KCIiKQo= | base64 -d
+            XY=$(python3 /tmp/submit.py 2>/dev/null || echo "")
+            if [ -n "$(echo "$XY" | tr -d ' ')" ]; then
+              SX=$(echo $XY | cut -d' ' -f1); SY=$(echo $XY | cut -d' ' -f2)
+              echo "«Отправить» найдена: $SX $SY — тап"
+              $ADB shell input tap $SX $SY
+            else
+              echo "WARN: кнопка «Отправить» в UI-дереве не найдена — не тапаем"
+            fi
+            sleep 3
+            $ADB exec-out screencap -p > probe/submit_result.png 2>/dev/null || true
+            echo "submit attempt done"
+          fi
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
       - name: Keep session alive
