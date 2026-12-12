@@ -495,11 +495,41 @@ jobs:
           echo "Session will run ${MIN} minutes. Ctrl-C not possible; sleep with status checks."
           END=$((SECONDS + MIN*60))
           NEXT_SAVE=$((SECONDS + 600))
+          SAVE_PENDING=0
+          CURL_FAILS=0
           while [ $SECONDS -lt $END ]; do
             sleep 60
-            # health-check tunnel: умер -> переподнять (pinggy -> cf) и уведомить
+            # === ПЕРВОЕ ДЕЙСТВИЕ ТИКА: проверка флага сейва ===
+            SV=$(gh api repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW --jq '.value' 2>/dev/null || true)
+            if [ "$SV" = "${{ github.run_id }}" ]; then
+              echo "=== SAVE_NOW detected (first in tick) ==="
+              gh api -X DELETE repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW >/dev/null 2>&1 || true
+              SAVE_PENDING=1
+            fi
+            # протухший лок (>25 мин) — прошлый сейв умер, снимаем
+            if [ -f /tmp/avd_saving.lock ]; then
+              AGE=$(( $(date +%s) - $(stat -c %Y /tmp/avd_saving.lock) ))
+              [ "$AGE" -gt 1500 ] && { echo "=== STALE LOCK ($AGE s) — снимаю ==="; rm -f /tmp/avd_saving.lock /tmp/force_save; }
+            fi
+            # сейв по требованию выполняется ДО всего остального
+            if [ "$SAVE_PENDING" = "1" ] && [ ! -f /tmp/avd_saving.lock ]; then
+              SAVE_PENDING=0
+              NEXT_SAVE=$((SECONDS + 900))
+              touch /tmp/avd_saving.lock
+              echo FORCE_SAVE=1 >> /tmp/force_save
+            fi
+            # health-check tunnel: 2 неудачи ПОДРЯД -> переподнять (одиночный curl-сбой игнорируем)
             TU=$(cat /tmp/tunnel_url.txt 2>/dev/null)
             if [ -n "$TU" ] && ! bash -c '. /tmp/tunnel.sh; verify $TU' 2>/dev/null; then
+              CURL_FAILS=$((CURL_FAILS+1))
+              if [ "$CURL_FAILS" -lt 2 ]; then
+                echo "tunnel hiccup #$CURL_FAILS — ждём"
+                continue
+              fi
+            else
+              CURL_FAILS=0
+            fi
+            if [ "$CURL_FAILS" -ge 2 ]; then
               echo "=== tunnel dead, re-establishing ==="
               NU=$(bash -c '. /tmp/tunnel.sh; start_pinggy' 2>/dev/null); NT=pinggy
               if [ -z "$NU" ] || ! bash -c ". /tmp/tunnel.sh; verify $NU"; then
@@ -510,17 +540,7 @@ jobs:
                 echo "new tunnel: $NU ($NT)"
                 bash -c ". /tmp/tunnel.sh; announce '🔄 Туннель переподнят ($NT): $NU'"
               fi
-            fi
-            # сейв по требованию: агент ставит переменную SAVE_NOW=<runid> через gh api
-            if [ ! -f /tmp/avd_saving.lock ]; then
-              SV=$(gh api repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW --jq '.value' 2>/dev/null || true)
-              if [ "$SV" = "${{ github.run_id }}" ]; then
-                echo "=== SAVE_NOW: сейв по требованию ==="
-                gh api -X DELETE repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW >/dev/null 2>&1 || true
-                NEXT_SAVE=$((SECONDS + 900))
-                touch /tmp/avd_saving.lock
-                echo FORCE_SAVE=1 >> /tmp/force_save
-              fi
+              CURL_FAILS=0
             fi
             # каждые 15 мин или по требованию: штатное выключение Android, tar покойного диска, подъем снова
             if { [ "$SECONDS" -ge "$NEXT_SAVE" ] || [ -f /tmp/force_save ]; } && [ ! -f /tmp/avd_saving.lock ]; then
