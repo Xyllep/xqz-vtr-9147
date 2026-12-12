@@ -313,7 +313,6 @@ jobs:
             $ADB shell settings put secure enabled_input_methods com.android.adbkeyboard/.AdbIME || true
           fi
           # тап по полю (720x1560) — клавиатура открывается на сфокусированном поле
-          $ADB shell input tap 360 680
           sleep 3
           # переключаем IME при активном поле
           $ADB shell ime set com.android.adbkeyboard/.AdbIME || $ADB shell settings put secure default_input_method com.android.adbkeyboard/.AdbIME
@@ -333,7 +332,6 @@ jobs:
               break
             fi
             echo "попытка $TRY: текста нет, перекидываю фокус и пробую снова"
-            $ADB shell input tap 360 680
             sleep 2
             $ADB shell ime set com.android.adbkeyboard/.AdbIME
             sleep 2
