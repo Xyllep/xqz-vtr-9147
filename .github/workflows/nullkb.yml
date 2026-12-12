@@ -29,9 +29,12 @@ jobs:
           $BT/zipalign -f 4 out/base.apk out/nullkb.apk
           $BT/apksigner sign --ks out/ks.jks --ks-pass pass:android --out out/nullkb-signed.apk out/nullkb.apk
           ls -la out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nullkb-apk
+          path: nullkb/out/nullkb-signed.apk
       - name: Upload to Release
         run: |
-          gh release create nullkb --title "nullkb" --notes "empty IME to hide keyboard" 2>/dev/null || true
-          gh release upload nullkb nullkb/out/nullkb-signed.apk --clobber
+          gh release create nullkb nullkb/out/nullkb-signed.apk --title "nullkb" --notes "empty IME to hide keyboard" --clobber || gh release upload nullkb nullkb/out/nullkb-signed.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
