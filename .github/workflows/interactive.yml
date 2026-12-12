@@ -501,6 +501,14 @@ jobs:
           sleep 2
           $ADB exec-out screencap -p > probe/home_screen.png 2>/dev/null || true
           echo "home screen reached"
+          # === возврат в Яндекс Карты из фона (команда, без URL и тапов) ===
+          YMAPS_COMP=$($ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER ru.yandex.yandexmaps | tail -1 | tr -d '\r')
+          echo "maps component: $YMAPS_COMP"
+          $ADB shell am start --activity-reorder-to-front -n "$YMAPS_COMP" || \
+            $ADB shell monkey -p ru.yandex.yandexmaps -c android.intent.category.LAUNCHER 1
+          sleep 3
+          $ADB exec-out screencap -p > probe/maps_returned.png 2>/dev/null || true
+          echo "maps returned from background"
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
       - name: Keep session alive
