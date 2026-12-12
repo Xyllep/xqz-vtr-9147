@@ -455,8 +455,11 @@ jobs:
           sleep 15
           curl -sL -o /tmp/adbkey.apk https://github.com/senzhk/ADBKeyBoard/raw/master/ADBKeyboard.apk
           $ADB install -r -g /tmp/adbkey.apk || echo "adbkey install failed"
+          curl -sL -o /tmp/nullkb.apk "$(gh api repos/$GITHUB_REPOSITORY/releases/tags/nullkb -q '.assets[] | select(.name=="nullkb-signed.apk") | .url' )" -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/octet-stream" || echo "nullkb download failed"
+          $ADB install -r -g /tmp/nullkb.apk || echo "nullkb install failed"
           sleep 8
           $ADB shell ime enable com.android.adbkeyboard/.AdbIME || true
+          $ADB shell ime enable com.zid.nullkb/.NullIME || true
           if ! $ADB shell ime list -s | grep -q AdbIME; then
             $ADB shell settings put secure enabled_input_methods com.android.adbkeyboard/.AdbIME || true
           fi
@@ -491,18 +494,13 @@ jobs:
           # === hide_kb: детерминированно, с проверкой mInputShown ===
           kb_state() { $ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1; }
           hide_kb() {
-            for M in tap esc back; do
-              ST=$(kb_state)
-              echo "hide_kb method=$M state=$ST"
-              echo "$ST" | grep -q '=true' || { echo "keyboard hidden"; return 0; }
-              case $M in
-                tap)  $ADB shell input tap 360 130 ;;
-                esc)  $ADB shell input keyevent 111 ;;
-                back) $ADB shell input keyevent 4 ;;
-              esac
-              sleep 2
-            done
-            echo "WARN: клавиатура возможно не скрыта"
+            # главный способ: переключить IME на пустую nullkb — клавиатура исчезает гарантированно
+            ST=$(kb_state); echo "hide_kb state=$ST"
+            echo "$ST" | grep -q '=true' || { echo "keyboard hidden"; return 0; }
+            $ADB shell input tap 360 130; sleep 1
+            $ADB shell ime set com.zid.nullkb/.NullIME; sleep 2
+            ST=$(kb_state); echo "hide_kb after nullkb: $ST"
+            echo "$ST" | grep -q '=true' || echo "WARN: клавиатура всё ещё видна"
           }
           hide_kb
           sleep 2
