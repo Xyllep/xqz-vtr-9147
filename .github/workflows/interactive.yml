@@ -380,24 +380,60 @@ jobs:
             echo "ws-scrcpy FAILED to start:"; tail -30 ws.log; exit 1
           fi
 
-      - name: Cloudflare tunnel
+      - name: Tunnel (pinggy primary, Cloudflare fallback)
         if: github.event.inputs.action == 'run'
         run: |
-          curl -sL -o cf https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
-          chmod +x cf
-          nohup ./cf tunnel --url http://localhost:8000 --no-autoupdate > cf.log 2>&1 &
-          OK=0
-          for i in $(seq 1 30); do
-            sleep 2
-            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | head -1)
-            if [ -n "$URL" ]; then OK=1; break; fi
-          done
-          echo "TUNNEL_URL=$URL"
+          cat > /tmp/tunnel.sh <<'TUNEOF'
+          #!/bin/bash
+          # $1 = 0 (primary pick) ; writes URL to /tmp/tunnel_url.txt ; transport used -> /tmp/tunnel_transport
+          start_pinggy() {
+            rm -f /tmp/pinggy.log
+            nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 443 -R0:localhost:8000 free.pinggy.io > /tmp/pinggy.log 2>&1 &
+            for i in $(seq 1 40); do
+              sleep 2
+              U=$(grep -oE 'https://[a-zA-Z0-9.-]+\.(run\.pinggy-free\.link|free\.pinggy\.net)' /tmp/pinggy.log | head -1)
+              [ -n "$U" ] && { echo "$U"; return 0; }
+            done
+            return 1
+          }
+          start_cf() {
+            [ -x /tmp/cf ] || { curl -sL -o /tmp/cf https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x /tmp/cf; }
+            rm -f /tmp/cf.log
+            nohup /tmp/cf tunnel --url http://localhost:8000 --no-autoupdate > /tmp/cf.log 2>&1 &
+            for i in $(seq 1 40); do
+              sleep 2
+              U=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cf.log | head -1)
+              [ -n "$U" ] && { echo "$U"; return 0; }
+            done
+            return 1
+          }
+          verify() { curl -s -o /dev/null -m 12 -w '%{http_code}' "$1" | grep -qE '^(200|30[0-9])$'; }
+          announce() {
+            curl -s "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" \
+              --data-urlencode "chat_id=${{ secrets.TG_CHAT_ID }}" \
+              --data-urlencode "text=$1" >/dev/null
+          }
+          TUNEOF
+          chmod +x /tmp/tunnel.sh
+          source /dev/stdin <<'RUNEOF'
+          # kill stale tunnels
+          pkill -f 'free.pinggy.io' 2>/dev/null; pkill -f 'tunnel --url' 2>/dev/null
+          URL=$(bash -c '. /tmp/tunnel.sh; start_pinggy' 2>/dev/null)
+          T=pinggy
+          if [ -z "$URL" ] || ! bash -c ". /tmp/tunnel.sh; verify $URL"; then
+            echo "pinggy failed, fallback to cloudflare"
+            URL=$(bash -c '. /tmp/tunnel.sh; start_cf' 2>/dev/null)
+            T=cloudflare
+          fi
+          if [ -z "$URL" ]; then echo "ALL TUNNELS FAILED"; exit 1; fi
+          echo "$URL" > /tmp/tunnel_url.txt
+          echo "$T" > /tmp/tunnel_transport
           echo "$URL" > tunnel_url_live.txt
-          if [ "$OK" != "1" ]; then echo "tunnel failed:"; tail -20 cf.log; exit 1; fi
+          echo "TUNNEL_URL=$URL ($T)"
           echo "$URL" >> $GITHUB_STEP_SUMMARY
-          RESP=$(curl -s "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" --data-urlencode "chat_id=${{ secrets.TG_CHAT_ID }}" --data-urlencode "text=🎮 Android готов: $URL (открой в браузере, выбери emulator-5554)")
+          RESP=$(curl -s "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" --data-urlencode "chat_id=${{ secrets.TG_CHAT_ID }}" --data-urlencode "text=🎮 Android готов ($T): $URL (открой в браузере, выбери emulator-5554)")
           echo "TG RESP: $RESP"
+          RUNEOF
 
       - name: Upload URL artifact (live)
         if: ${{ always() && github.event.inputs.action == 'run' }}
@@ -417,6 +453,20 @@ jobs:
           NEXT_SAVE=$((SECONDS + 600))
           while [ $SECONDS -lt $END ]; do
             sleep 60
+            # health-check tunnel: умер -> переподнять (pinggy -> cf) и уведомить
+            TU=$(cat /tmp/tunnel_url.txt 2>/dev/null)
+            if [ -n "$TU" ] && ! bash -c '. /tmp/tunnel.sh; verify $TU' 2>/dev/null; then
+              echo "=== tunnel dead, re-establishing ==="
+              NU=$(bash -c '. /tmp/tunnel.sh; start_pinggy' 2>/dev/null); NT=pinggy
+              if [ -z "$NU" ] || ! bash -c ". /tmp/tunnel.sh; verify $NU"; then
+                NU=$(bash -c '. /tmp/tunnel.sh; start_cf' 2>/dev/null); NT=cloudflare
+              fi
+              if [ -n "$NU" ]; then
+                echo "$NU" > /tmp/tunnel_url.txt; echo "$NU" > tunnel_url_live.txt
+                echo "new tunnel: $NU ($NT)"
+                bash -c ". /tmp/tunnel.sh; announce '🔄 Туннель переподнят ($NT): $NU'"
+              fi
+            fi
             # сейв по требованию: агент ставит переменную SAVE_NOW=<runid> через gh api
             if [ ! -f /tmp/avd_saving.lock ]; then
               SV=$(gh api repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW --jq '.value' 2>/dev/null || true)
