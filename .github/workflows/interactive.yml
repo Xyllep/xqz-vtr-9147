@@ -490,20 +490,17 @@ jobs:
           $ADB exec-out screencap -p > probe/review_typed.png 2>/dev/null || true
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
-          # === ЗВЁЗДЫ: 5 звёзд (клавиатура не мешает — тапы идут выше неё) ===
-          # === hide_kb: HOME (клава уходит) -> вернуть таск Яндекс Карт командой ===
+          hide_kb
+          # === ЗВЁЗДЫ: 5 звёзд ===
+          # === hide_kb: клик по шапке + переключение IME на пустую nullkb ===
           kb_state() { $ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1; }
-          YMAPS_COMP=$($ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER ru.yandex.yandexmaps | tail -1 | tr -d '\r')
           hide_kb() {
-            ST=$(kb_state); echo "hide_kb state=$ST, maps=$YMAPS_COMP"
+            ST=$(kb_state); echo "hide_kb state=$ST"
             echo "$ST" | grep -q '=true' || { echo "keyboard already hidden"; return 0; }
-            $ADB shell input keyevent 3          # HOME — клавиатура закрывается
-            sleep 2
-            # вернуть Карты на передний план БЕЗ пересоздания и без URL
-            $ADB shell am start --activity-reorder-to-front -n "$YMAPS_COMP" || \
-              $ADB shell monkey -p ru.yandex.yandexmaps -c android.intent.category.LAUNCHER 1
-            sleep 3
-            echo "hide_kb done: $(kb_state)"
+            $ADB shell input tap 360 130; sleep 1
+            $ADB shell ime set com.zid.nullkb/.NullIME; sleep 2
+            ST=$(kb_state); echo "hide_kb after nullkb: $ST"
+            echo "$ST" | grep -q '=true' || echo "WARN: клавиатура всё ещё видна"
           }
           sleep 2
           $ADB shell uiautomator dump /sdcard/ui_stars.xml > /dev/null 2>&1 || true
