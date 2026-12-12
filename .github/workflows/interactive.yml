@@ -488,6 +488,28 @@ jobs:
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
           # === ЗВЁЗДЫ: 5 звёзд ===
+          $ADB shell input keyevent 4
+          sleep 2
+          $ADB shell uiautomator dump /sdcard/ui_stars.xml > /dev/null 2>&1 || true
+          $ADB pull /sdcard/ui_stars.xml /tmp/ui_stars.xml > /dev/null 2>&1 || true
+          printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdGFycy54bWwiLGVuY29kaW5nPSJ1dGYtOCIsZXJyb3JzPSJpZ25vcmUiKS5yZWFkKCkKZm91bmQ9Tm9uZQpwYXRzPVtyJ2NvbnRlbnQtZGVzYz0iW14iXSooPzrQntGG0LXQvdC60LB8UmF0ZXzQl9Cy0LXQt9C0KVteIl0qNVteIl0qIltePl0qYm91bmRzPSJcWyhcZCspLChcZCspXF1cWyhcZCspLChcZCspXF0iJywKICAgICAgcidjb250ZW50LWRlc2M9IjVbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIiddCmZvciBwYXQgaW4gcGF0czoKICAgIG09cmUuZmluZGFsbChwYXQseCkKICAgIGlmIG06CiAgICAgICAgYSxiLGMsZD1tYXAoaW50LG1bMF0pO2ZvdW5kPSgoYStjKS8vMiwoYitkKS8vMik7YnJlYWsKcHJpbnQoZm91bmRbMF0sZm91bmRbMV0pIGlmIGZvdW5kIGVsc2UgcHJpbnQoIiIpCg== | base64 -d > /tmp/star.py
+          STARXY=$($ADB shell python3 /tmp/star.py 2>/dev/null || echo "")
+          # на устройстве нет python3 — парсим на раннере
+          if [ -z "$(echo "$STARXY" | tr -d ' ')" ]; then
+            STARXY=$(python3 /tmp/star.py 2>/dev/null || echo "")
+          fi
+          if [ -n "$(echo "$STARXY" | tr -d ' ')" ]; then
+            SX=$(echo $STARXY | cut -d' ' -f1); SY=$(echo $STARXY | cut -d' ' -f2)
+            echo "5th star via UI dump: $SX $SY"
+            $ADB shell input tap $SX $SY
+          else
+            echo "UI dump не дал ноды — фиксированные координаты 5-й звезды"
+            $ADB shell input tap 400 300
+          fi
+          sleep 3
+          # закрыть клавиатуру снова (фокус вернулся в поле после тапа)
+          $ADB shell input keyevent 4
+          sleep 1
           $ADB shell uiautomator dump /sdcard/ui_as.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_as.xml probe/ui_after_star.xml > /dev/null 2>&1 || true
           $ADB exec-out screencap -p > probe/stars_tapped.png 2>/dev/null || true
