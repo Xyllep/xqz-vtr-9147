@@ -491,16 +491,13 @@ jobs:
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
           # === ЗВЁЗДЫ: 5 звёзд ===
-          # === hide_kb: детерминированно, с проверкой mInputShown ===
-          kb_state() { $ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1; }
+          # === hide_kb: HOME (клава закрывается) -> возврат в Яндекс.Карты по URL ===
           hide_kb() {
-            # главный способ: переключить IME на пустую nullkb — клавиатура исчезает гарантированно
-            ST=$(kb_state); echo "hide_kb state=$ST"
-            echo "$ST" | grep -q '=true' || { echo "keyboard hidden"; return 0; }
-            $ADB shell input tap 360 130; sleep 1
-            $ADB shell ime set com.zid.nullkb/.NullIME; sleep 2
-            ST=$(kb_state); echo "hide_kb after nullkb: $ST"
-            echo "$ST" | grep -q '=true' || echo "WARN: клавиатура всё ещё видна"
+            $ADB shell input keyevent 3
+            sleep 2
+            $ADB shell am start -a android.intent.action.VIEW -d "${{ github.event.inputs.url }}" || true
+            sleep 3
+            echo "returned to Maps, keyboard should be closed"
           }
           hide_kb
           sleep 2
