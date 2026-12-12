@@ -487,6 +487,31 @@ jobs:
           $ADB exec-out screencap -p > probe/review_typed.png 2>/dev/null || true
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
+          # === ЗВЁЗДЫ: 5 звёзд ===
+          $ADB shell input keyevent 4
+          sleep 2
+          $ADB shell uiautomator dump /sdcard/ui_stars.xml > /dev/null 2>&1 || true
+          $ADB pull /sdcard/ui_stars.xml /tmp/ui_stars.xml > /dev/null 2>&1 || true
+          printf 'import re\nx=open("/tmp/ui_stars.xml",encoding="utf-8",errors="ignore").read()\nfound=None\nfor pat in [r\'content-desc="[^"]*(?:Оценка|Rate|Звезд)[^"]*5[^"]*"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"\', r\'content-desc="5[^"]*"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"\']:\n    m=re.findall(pat,x)\n    if m:\n        a,b,c,d=map(int,m[0]);found=((a+c)//2,(b+d)//2);break\nprint(found[0],found[1]) if found else print("")\n' > /tmp/star.py
+          STARXY=$($ADB shell python3 /tmp/star.py 2>/dev/null || echo "")
+          # на устройстве нет python3 — парсим на раннере
+          if [ -z "$(echo "$STARXY" | tr -d ' ')" ]; then
+            STARXY=$(python3 /tmp/star.py 2>/dev/null || echo "")
+          fi
+          if [ -n "$(echo "$STARXY" | tr -d ' ')" ]; then
+            SX=$(echo $STARXY | cut -d' ' -f1); SY=$(echo $STARXY | cut -d' ' -f2)
+            echo "5th star via UI dump: $SX $SY"
+            $ADB shell input tap $SX $SY
+          else
+            echo "UI dump не дал ноды — фиксированные координаты 5-й звезды"
+            $ADB shell input tap 400 300
+          fi
+          sleep 3
+          $ADB shell uiautomator dump /sdcard/ui_as.xml > /dev/null 2>&1 || true
+          $ADB pull /sdcard/ui_as.xml probe/ui_after_star.xml > /dev/null 2>&1 || true
+          $ADB exec-out screencap -p > probe/stars_tapped.png 2>/dev/null || true
+          echo "stars done, screenshots saved"
+
       - name: Keep session alive
         if: github.event.inputs.action == 'run'
         run: |
