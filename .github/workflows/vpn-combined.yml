@@ -19,8 +19,10 @@ jobs:
 
       - name: Mutabor cycle
         run: python3 mutabor.py
+        continue-on-error: true
 
       - name: Argent cycle
+        if: always()
         run: python3 argent.py
 
       - name: Merge subscriptions
