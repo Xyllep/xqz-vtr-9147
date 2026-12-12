@@ -507,6 +507,9 @@ jobs:
             $ADB shell input tap 400 300
           fi
           sleep 3
+          # закрыть клавиатуру снова (фокус вернулся в поле после тапа)
+          $ADB shell input keyevent 4
+          sleep 1
           $ADB shell uiautomator dump /sdcard/ui_as.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_as.xml probe/ui_after_star.xml > /dev/null 2>&1 || true
           $ADB exec-out screencap -p > probe/stars_tapped.png 2>/dev/null || true
