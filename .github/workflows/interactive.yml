@@ -488,7 +488,23 @@ jobs:
           echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
           # === ЗВЁЗДЫ: 5 звёзд ===
-          $ADB shell input keyevent 4
+          # === hide_kb: детерминированно, с проверкой mInputShown ===
+          kb_state() { $ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1; }
+          hide_kb() {
+            for M in tap esc back; do
+              ST=$(kb_state)
+              echo "hide_kb method=$M state=$ST"
+              echo "$ST" | grep -q '=true' || { echo "keyboard hidden"; return 0; }
+              case $M in
+                tap)  $ADB shell input tap 360 130 ;;
+                esc)  $ADB shell input keyevent 111 ;;
+                back) $ADB shell input keyevent 4 ;;
+              esac
+              sleep 2
+            done
+            echo "WARN: клавиатура возможно не скрыта"
+          }
+          hide_kb
           sleep 2
           $ADB shell uiautomator dump /sdcard/ui_stars.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_stars.xml /tmp/ui_stars.xml > /dev/null 2>&1 || true
@@ -507,16 +523,8 @@ jobs:
             $ADB shell input tap 400 300
           fi
           sleep 3
-          # закрыть клавиатуру снова (ESC, не BACK — BACK уводит на предыдущий экран)
-          $ADB shell input keyevent 111
-          sleep 1
-          SHOWN=$($ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1)
-          echo "keyboard after ESC: $SHOWN"
-          if echo "$SHOWN" | grep -q 'true'; then
-            $ADB shell input keyevent 111
-            sleep 1
-            echo "keyboard retry: $($ADB shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' | head -1)"
-          fi
+          # закрыть клавиатуру после тапа по звезде
+          hide_kb
           $ADB shell uiautomator dump /sdcard/ui_as.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_as.xml probe/ui_after_star.xml > /dev/null 2>&1 || true
           $ADB exec-out screencap -p > probe/stars_tapped.png 2>/dev/null || true
