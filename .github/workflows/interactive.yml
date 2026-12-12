@@ -529,7 +529,7 @@ jobs:
               sleep 2
               $ADB pull /sdcard/ui_submit$TRY.xml /tmp/ui_submit.xml > /dev/null 2>&1 || true
               cp /tmp/ui_submit.xml probe/ui_submit_try$TRY.xml 2>/dev/null || true
-              printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdWJtaXQueG1sIixlbmNvZGluZz0idXRmLTgiLGVycm9ycz0iaWdub3JlIikucmVhZCgpCmZvdW5kPU5vbmUKbT1yZS5maW5kYWxsKHInKD86Y29udGVudC1kZXNjfHRleHQpPSJbXiJdKtCe0YLQv9GA0LDQstC40YJbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicseCkKaWYgbToKICAgIGEsYixjLGQ9bWFwKGludCxtWzBdKTtmb3VuZD0oKGErYykvLzIsKGIrZCkvLzIpCnByaW50KGZvdW5kWzBdLGZvdW5kWzFdKSBpZiBmb3VuZCBlbHNlIHByaW50KCIiKQo= | base64 -d
+              printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdWJtaXQueG1sIixlbmNvZGluZz0idXRmLTgiLGVycm9ycz0iaWdub3JlIikucmVhZCgpCmZvdW5kPU5vbmUKbT1yZS5maW5kYWxsKHInKD86Y29udGVudC1kZXNjfHRleHQpPSJbXiJdKtCe0YLQv9GA0LDQstC40YJbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicseCkKaWYgbToKICAgIGEsYixjLGQ9bWFwKGludCxtWzBdKTtmb3VuZD0oKGErYykvLzIsKGIrZCkvLzIpCnByaW50KGZvdW5kWzBdLGZvdW5kWzFdKSBpZiBmb3VuZCBlbHNlIHByaW50KCIiKQo= | base64 -d > /tmp/submit.py
             XY=$(python3 /tmp/submit.py 2>/dev/null || echo "")
             if [ -n "$(echo "$XY" | tr -d ' ')" ]; then
               SX=$(echo $XY | cut -d' ' -f1); SY=$(echo $XY | cut -d' ' -f2)
