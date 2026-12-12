@@ -566,8 +566,8 @@ jobs:
               fi
               CURL_FAILS=0
             fi
-            # каждые 15 мин или по требованию: штатное выключение Android, tar покойного диска, подъем снова
-            if { [ "$SECONDS" -ge "$NEXT_SAVE" ] || [ -f /tmp/force_save ]; } && [ ! -f /tmp/avd_saving.lock ]; then
+            # автосэйв отключён — только по требованию (SAVE_NOW -> force_save)
+            if [ -f /tmp/force_save ] && [ ! -f /tmp/avd_saving.lock ]; then
               NEXT_SAVE=$((SECONDS + 900))
               touch /tmp/avd_saving.lock
               echo "=== штатный shutdown Android ==="
