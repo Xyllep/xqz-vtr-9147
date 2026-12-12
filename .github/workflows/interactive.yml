@@ -417,7 +417,7 @@ jobs:
           chmod +x /tmp/tunnel.sh
           source /dev/stdin <<'RUNEOF'
           # kill stale tunnels
-          pkill -f 'free.pinggy.io' 2>/dev/null; pkill -f 'tunnel --url' 2>/dev/null
+          pkill -f 'free.pinggy.io' 2>/dev/null || true; pkill -f 'tunnel --url' 2>/dev/null || true
           URL=$(bash -c '. /tmp/tunnel.sh; start_pinggy' 2>/dev/null)
           T=pinggy
           if [ -z "$URL" ] || ! bash -c ". /tmp/tunnel.sh; verify $URL"; then
