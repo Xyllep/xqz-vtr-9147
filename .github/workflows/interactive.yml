@@ -297,8 +297,8 @@ jobs:
           sleep 10
           $ADB shell am start -a android.intent.action.VIEW -d "${{ github.event.inputs.url }}" || echo "am start failed"
 
-      - name: Type review text (ADBKeyboard, кириллица)
-        if: github.event.inputs.review_text != ''
+      - name: Type review text (ADRANNY early — отключён, ввод после туннеля)
+        if: false && github.event.inputs.review_text != ''
         run: |
           # пауза ~3.5 мин: полная прогрузка карты и формы отзыва
           sleep 210
@@ -447,6 +447,45 @@ jobs:
           name: tunnel-url
           path: tunnel_url_live.txt
           if-no-files-found: ignore
+
+      - name: Type review text after tunnel
+        if: github.event.inputs.review_text != ''
+        run: |
+          # ссылка уже открыта в tunnel-шаге; пауза 15 сек на загрузку формы
+          sleep 15
+          curl -sL -o /tmp/adbkey.apk https://github.com/senzhk/ADBKeyBoard/raw/master/ADBKeyboard.apk
+          $ADB install -r -g /tmp/adbkey.apk || echo "adbkey install failed"
+          sleep 8
+          $ADB shell ime enable com.android.adbkeyboard/.AdbIME || true
+          if ! $ADB shell ime list -s | grep -q AdbIME; then
+            $ADB shell settings put secure enabled_input_methods com.android.adbkeyboard/.AdbIME || true
+          fi
+          # тап по полю «Опишите плюсы и минусы» (720x1560)
+          $ADB shell input tap 360 680
+          sleep 3
+          $ADB shell ime set com.android.adbkeyboard/.AdbIME || $ADB shell settings put secure default_input_method com.android.adbkeyboard/.AdbIME
+          sleep 2
+          B64=$(printf '%s' "${{ github.event.inputs.review_text }}" | base64 -w0)
+          FRAG=$(printf '%s' "${{ github.event.inputs.review_text }}" | cut -c1-12)
+          for TRY in 1 2 3; do
+            echo "=== attempt $TRY ==="
+            $ADB shell am broadcast -a ADB_INPUT_B64 --es msg "$B64"
+            sleep 5
+            $ADB shell uiautomator dump /sdcard/ui$TRY.xml > /dev/null 2>&1 || true
+            $ADB pull /sdcard/ui$TRY.xml /tmp/ui$TRY.xml > /dev/null 2>&1 || true
+            if grep -q "$FRAG" /tmp/ui$TRY.xml 2>/dev/null; then
+              echo "OK: текст найден в поле (попытка $TRY)"
+              break
+            fi
+            echo "попытка $TRY: текста нет, перекидываю фокус"
+            $ADB shell input tap 360 680
+            sleep 2
+            $ADB shell ime set com.android.adbkeyboard/.AdbIME
+            sleep 2
+          done
+          mkdir -p probe
+          $ADB exec-out screencap -p > probe/review_typed.png 2>/dev/null || true
+          echo "screenshot: $(stat -c%s probe/review_typed.png 2>/dev/null || echo 0)"
 
       - name: Keep session alive
         if: github.event.inputs.action == 'run'
