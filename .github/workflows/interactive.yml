@@ -492,7 +492,7 @@ jobs:
           sleep 2
           $ADB shell uiautomator dump /sdcard/ui_stars.xml > /dev/null 2>&1 || true
           $ADB pull /sdcard/ui_stars.xml /tmp/ui_stars.xml > /dev/null 2>&1 || true
-          printf 'import re\nx=open("/tmp/ui_stars.xml",encoding="utf-8",errors="ignore").read()\nfound=None\nfor pat in [r\'content-desc="[^"]*(?:Оценка|Rate|Звезд)[^"]*5[^"]*"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"\', r\'content-desc="5[^"]*"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"\']:\n    m=re.findall(pat,x)\n    if m:\n        a,b,c,d=map(int,m[0]);found=((a+c)//2,(b+d)//2);break\nprint(found[0],found[1]) if found else print("")\n' > /tmp/star.py
+          printf %s aW1wb3J0IHJlCng9b3BlbigiL3RtcC91aV9zdGFycy54bWwiLGVuY29kaW5nPSJ1dGYtOCIsZXJyb3JzPSJpZ25vcmUiKS5yZWFkKCkKZm91bmQ9Tm9uZQpwYXRzPVtyJ2NvbnRlbnQtZGVzYz0iW14iXSooPzrQntGG0LXQvdC60LB8UmF0ZXzQl9Cy0LXQt9C0KVteIl0qNVteIl0qIltePl0qYm91bmRzPSJcWyhcZCspLChcZCspXF1cWyhcZCspLChcZCspXF0iJywKICAgICAgcidjb250ZW50LWRlc2M9IjVbXiJdKiJbXj5dKmJvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIiddCmZvciBwYXQgaW4gcGF0czoKICAgIG09cmUuZmluZGFsbChwYXQseCkKICAgIGlmIG06CiAgICAgICAgYSxiLGMsZD1tYXAoaW50LG1bMF0pO2ZvdW5kPSgoYStjKS8vMiwoYitkKS8vMik7YnJlYWsKcHJpbnQoZm91bmRbMF0sZm91bmRbMV0pIGlmIGZvdW5kIGVsc2UgcHJpbnQoIiIpCg== | base64 -d > /tmp/star.py
           STARXY=$($ADB shell python3 /tmp/star.py 2>/dev/null || echo "")
           # на устройстве нет python3 — парсим на раннере
           if [ -z "$(echo "$STARXY" | tr -d ' ')" ]; then
