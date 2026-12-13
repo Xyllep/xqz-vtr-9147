@@ -85,9 +85,7 @@ jobs:
             # выбираем самый свежий полный набор s<ts>_part_*
             NEWEST=$(gh api repos/$GITHUB_REPOSITORY/releases/tags/$TAG --jq '.assets[].name' 2>/dev/null | grep -oE '^s[0-9]+_part_00$' | sed 's/_part_00$//' | sort | tail -1)
             if [ -n "$NEWEST" ]; then
-              # параллельная закачка кусков (2 ядра — качаем всеми потоками разом, сеть один поток не держит)
-              ASSETS=$(gh api repos/$GITHUB_REPOSITORY/releases/tags/$TAG --jq '.assets[].name' 2>/dev/null | grep "^${NEWEST}_part_")
-              echo "$ASSETS" | xargs -P3 -I{} sh -c "gh release download $TAG -R \"$GITHUB_REPOSITORY\" --pattern {} --dir /tmp/avdparts >/dev/null 2>&1" || true
+              gh release download $TAG -R "$GITHUB_REPOSITORY" --pattern "${NEWEST}_part_*" --dir /tmp/avdparts >/dev/null 2>&1 || true
             else
               gh release download $TAG -R "$GITHUB_REPOSITORY" --pattern 'part_*' --dir /tmp/avdparts >/dev/null 2>&1 || true
             fi
@@ -99,15 +97,15 @@ jobs:
               [ -f /tmp/avd-live.tar.gz ] && mv /tmp/avd-live.tar.gz /tmp/avd.tar.gz
               echo "restoring from $TAG legacy single asset"
             fi
-            if [ -s /tmp/avd.tar.gz ] && pigz -t /tmp/avd.tar.gz 2>/dev/null; then
+            if [ -s /tmp/avd.tar.gz ] && gzip -t /tmp/avd.tar.gz 2>/dev/null; then
               mkdir -p "$ANDROID_AVD_HOME"
               rm -rf "$ANDROID_AVD_HOME/pixel6a.avd" "$ANDROID_AVD_HOME/pixel6a.ini" "$ANDROID_AVD_HOME/avd"
               # новый формат: pixel6a.ini + pixel6a.avd; legacy: каталог avd/
-              if pigz -dc /tmp/avd.tar.gz | tar -tf - 2>/dev/null | grep -q "^pixel6a"; then
-                pigz -dc /tmp/avd.tar.gz | tar -xf - -C "$ANDROID_AVD_HOME"
+              if tar tzf /tmp/avd.tar.gz | grep -q "^pixel6a"; then
+                tar xzf /tmp/avd.tar.gz -C "$ANDROID_AVD_HOME"
                 echo "restored snapshot AVD from $TAG (pixel6a layout)"
               else
-                pigz -dc /tmp/avd.tar.gz | tar -xf - -C "$ANDROID_AVD_HOME/.."
+                tar xzf /tmp/avd.tar.gz -C "$ANDROID_AVD_HOME/.."
                 echo "restored snapshot AVD from $TAG (legacy layout)"
               fi
               rm -rf "$ANDROID_AVD_HOME/pixel6a.avd/snapshots" "$ANDROID_AVD_HOME/pixel6a.avd/hardware-qemu.ini" "$ANDROID_AVD_HOME/pixel6a.avd"/*.lock "$ANDROID_AVD_HOME/pixel6a.avd/cache.img"* 2>/dev/null
@@ -365,21 +363,13 @@ jobs:
       - name: Start ws-scrcpy (browser mirror)
         if: github.event.inputs.action == 'run'
         run: |
-          # собранный dist — из Release (собираем ОДИН раз, не на каждом ране); фолбэк — полная пересборка
-          rm -rf /opt/wsscrcpy && mkdir -p /opt/wsscrcpy
-          if gh release download wsscrcpy -R "$GITHUB_REPOSITORY" --pattern 'ws-scrcpy-dist.tar.gz' --dir /opt >/dev/null 2>&1 && [ -f /opt/ws-scrcpy-dist.tar.gz ]; then
-            echo "ws-scrcpy: беру готовый dist из Release"
-            tar xzf /opt/ws-scrcpy-dist.tar.gz -C /opt/wsscrcpy
-          else
-            echo "ws-scrcpy: dist в Release нет — собираю с нуля (clone+npm)"
-            git clone --depth 1 https://github.com/NetrisTV/ws-scrcpy.git /opt/wsscrcpy
-            cd /opt/wsscrcpy
-            npm install --no-audit --no-fund 2>&1 | tail -1
-            npm run dist 2>&1 | tail -2
-          fi
+          git clone --depth 1 https://github.com/NetrisTV/ws-scrcpy.git /opt/wsscrcpy
+          cd /opt/wsscrcpy
+          npm install --no-audit --no-fund 2>&1 | tail -1
+          npm run dist 2>&1 | tail -2
           export PATH=$SDK/platform-tools:$PATH
           $ADB start-server
-          cd /opt/wsscrcpy/dist
+          cd dist
           nohup node index.js > ws.log 2>&1 &
           OK=0
           for i in $(seq 1 45); do
@@ -634,15 +624,6 @@ jobs:
                 FMT=$(qemu-img info "$base" 2>/dev/null | awk -F': ' '/file format:/{print $2}')
                 [ -n "$FMT" ] && qemu-img rebase -u -F "$FMT" -b "$(basename "$base")" "$q" || true
               done
-              # собираем ws-scrcpy dist ОДИН раз и льём в Release — все следующие раны берут готовый
-              if [ -d /opt/wsscrcpy/dist ]; then
-                (cd /opt/wsscrcpy && tar czf /opt/ws-scrcpy-dist.tar.gz dist) >/dev/null 2>&1 || true
-                if [ -s /opt/ws-scrcpy-dist.tar.gz ]; then
-                  gh release create wsscrcpy --title "ws-scrcpy dist" --notes "prebuilt" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
-                  gh release upload wsscrcpy /opt/ws-scrcpy-dist.tar.gz --clobber -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
-                  echo "ws-scrcpy dist uploaded to Release ($(stat -c%s /opt/ws-scrcpy-dist.tar.gz) bytes)"
-                fi
-              fi
               cd "$ANDROID_AVD_HOME" && rm -f /tmp/avd.tar.gz /tmp/part_* /tmp/${TS}_part_* && tar czf /tmp/avd.tar.gz pixel6a.ini pixel6a.avd && cd -
               gzip -t /tmp/avd.tar.gz || { echo "tar битый, сейв пропущен"; rm -f /tmp/avd_saving.lock; }
               if [ -f /tmp/avd_saving.lock ]; then
