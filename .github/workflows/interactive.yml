@@ -571,25 +571,14 @@ jobs:
           while [ $SECONDS -lt $END ]; do
             sleep 60
             # === ПЕРВОЕ ДЕЙСТВИЕ ТИКА: проверка флага сейва ===
-            SV=$(gh api repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW --jq '.value' 2>/dev/null || true)
+            SV=$(gh api repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW --jq '.value' 2>/dev/null || echo "")
+            echo "SAVE_NOW flag: '${SV}' (this run: ${{ github.run_id }})"
             if [ "$SV" = "${{ github.run_id }}" ]; then
-              echo "=== SAVE_NOW detected (first in tick) ==="
+              echo "=== SAVE_NOW detected — manual save this tick ==="
               gh api -X DELETE repos/$GITHUB_REPOSITORY/actions/variables/SAVE_NOW >/dev/null 2>&1 || true
-              SAVE_PENDING=1
-            fi
-            # протухший лок (>25 мин) — прошлый сейв умер, снимаем
-            if [ -f /tmp/avd_saving.lock ]; then
-              AGE=$(( $(date +%s) - $(stat -c %Y /tmp/avd_saving.lock) ))
-              [ "$AGE" -gt 1500 ] && { echo "=== STALE LOCK ($AGE s) — снимаю ==="; rm -f /tmp/avd_saving.lock /tmp/force_save; }
-            fi
-            # сейв по требованию выполняется ДО всего остального
-            # (force_save выставляется ВМЕСТО лока: лок ставит сам блок сейва ниже,
-            #  иначе условие "лока нет" ниже никогда не выполнится — найден баг 13.12)
-            if [ "$SAVE_PENDING" = "1" ] && [ ! -f /tmp/avd_saving.lock ]; then
-              SAVE_PENDING=0
-              NEXT_SAVE=$((SECONDS + 900))
               echo FORCE_SAVE=1 >> /tmp/force_save
             fi
+            # (лок avd_saving.lock больше не участвует в условиях: только маркер внутри сейва)
             # health-check tunnel: 2 неудачи ПОДРЯД -> переподнять (одиночный curl-сбой игнорируем)
             TU=$(cat /tmp/tunnel_url.txt 2>/dev/null)
             if [ -n "$TU" ] && ! bash -c '. /tmp/tunnel.sh; verify $TU' 2>/dev/null; then
@@ -613,9 +602,9 @@ jobs:
               fi
               CURL_FAILS=0
             fi
-            # автосэйв отключён — только по требованию (SAVE_NOW -> force_save)
-            # ВАЖНО: не делать `continue` до этого блока (hiccup), иначе сейв не произойдёт
-            if [ -f /tmp/force_save ] && [ ! -f /tmp/avd_saving.lock ]; then
+            # ручной сейв: force_save создан выше в ЭТОМ тике при совпадении флага
+            if [ -f /tmp/force_save ]; then
+              echo "=== manual save via force_save ==="
               NEXT_SAVE=$((SECONDS + 900))
               touch /tmp/avd_saving.lock
               echo "=== штатный shutdown Android ==="
