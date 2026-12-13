@@ -420,9 +420,9 @@ jobs:
           }
           verify() { curl -s -o /dev/null -m 12 -w '%{http_code}' "$1" | grep -qE '^[0-9]{3}$'; }
           announce() {
-            curl -s "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" \
+            curl -s -m 15 "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" \
               --data-urlencode "chat_id=${{ secrets.TG_CHAT_ID }}" \
-              --data-urlencode "text=$1" >/dev/null
+              --data-urlencode "text=$1" >/dev/null || true
           }
           TUNEOF
           chmod +x /tmp/tunnel.sh
@@ -583,10 +583,11 @@ jobs:
               [ "$AGE" -gt 1500 ] && { echo "=== STALE LOCK ($AGE s) — снимаю ==="; rm -f /tmp/avd_saving.lock /tmp/force_save; }
             fi
             # сейв по требованию выполняется ДО всего остального
+            # (force_save выставляется ВМЕСТО лока: лок ставит сам блок сейва ниже,
+            #  иначе условие "лока нет" ниже никогда не выполнится — найден баг 13.12)
             if [ "$SAVE_PENDING" = "1" ] && [ ! -f /tmp/avd_saving.lock ]; then
               SAVE_PENDING=0
               NEXT_SAVE=$((SECONDS + 900))
-              touch /tmp/avd_saving.lock
               echo FORCE_SAVE=1 >> /tmp/force_save
             fi
             # health-check tunnel: 2 неудачи ПОДРЯД -> переподнять (одиночный curl-сбой игнорируем)
@@ -595,7 +596,6 @@ jobs:
               CURL_FAILS=$((CURL_FAILS+1))
               if [ "$CURL_FAILS" -lt 2 ]; then
                 echo "tunnel hiccup #$CURL_FAILS — ждём"
-                continue
               fi
             else
               CURL_FAILS=0
@@ -614,6 +614,7 @@ jobs:
               CURL_FAILS=0
             fi
             # автосэйв отключён — только по требованию (SAVE_NOW -> force_save)
+            # ВАЖНО: не делать `continue` до этого блока (hiccup), иначе сейв не произойдёт
             if [ -f /tmp/force_save ] && [ ! -f /tmp/avd_saving.lock ]; then
               NEXT_SAVE=$((SECONDS + 900))
               touch /tmp/avd_saving.lock
