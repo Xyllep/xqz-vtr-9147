@@ -321,12 +321,13 @@ jobs:
           $ADB shell ime set com.android.adbkeyboard/.AdbIME || $ADB shell settings put secure default_input_method com.android.adbkeyboard/.AdbIME
           sleep 2
           echo "IME now: $($ADB shell settings get secure default_input_method) IMEs: $($ADB shell ime list -s | tr -d '\r' | tr '\n' ' ')"
-          B64=$(printf '%s' "${{ github.event.inputs.review_text }}" | base64 -w0)
+          printf '%s' "${{ github.event.inputs.review_text }}" > /tmp/review_text.txt
           FRAG=$(printf '%s' "${{ github.event.inputs.review_text }}" | cut -c1-12)
-          # до 3 попыток: broadcast -> проверка uiautomator
+          # human-like ввод: инкрементальные коммиты по словам с паузами (не вставка целиком)
+          printf %s aW1wb3J0IGJhc2U2NCwgcmFuZG9tLCBzdWJwcm9jZXNzLCBzeXMsIHRpbWUKCkFEQiA9IHN5cy5hcmd2WzFdCnRleHQgPSBvcGVuKCIvdG1wL3Jldmlld190ZXh0LnR4dCIsIGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKS5zdHJpcCgpCndvcmRzID0gdGV4dC5zcGxpdCgiICIpCmRlZiBicm9hZGNhc3QoYWNjOiBzdHIpIC0+IE5vbmU6CiAgICBiNjQgPSBiYXNlNjQuYjY0ZW5jb2RlKGFjYy5lbmNvZGUoInV0Zi04IikpLmRlY29kZSgpCiAgICBzdWJwcm9jZXNzLnJ1bihbQURCLCAic2hlbGwiLCAiYW0iLCAiYnJvYWRjYXN0IiwgIi1hIiwgIkFEQl9JTlBVVF9CNjQiLAogICAgICAgICAgICAgICAgICAgICItLWVzIiwgIm1zZyIsIGI2NF0sIGNhcHR1cmVfb3V0cHV0PVRydWUpCgphY2MgPSAiIgpmb3IgaSwgdyBpbiBlbnVtZXJhdGUod29yZHMpOgogICAgYWNjID0gKGFjYyArICIgIiArIHcpIGlmIGFjYyBlbHNlIHcKICAgIGJyb2FkY2FzdChhY2MpCiAgICAjINGH0LXQu9C+0LLQtdGH0LXRgdC60LjQuSDRgtC10LzQvzog0LHQsNC30LAg0L3QsCDRgdC70L7QstC+ICsg0LTQttC40YLRgtC10YAsINC/0LDRg9C30Ysg0L/QvtGB0LvQtSDQv9GD0L3QutGC0YPQsNGG0LjQuAogICAgZCA9IDAuMjIgKyByYW5kb20ucmFuZG9tKCkgKiAwLjQ1CiAgICBpZiB3LmVuZHN3aXRoKCgiLiIsICIhIiwgIj8iKSk6CiAgICAgICAgZCArPSByYW5kb20udW5pZm9ybSgwLjcsIDEuNCkKICAgIGVsaWYgdy5lbmRzd2l0aCgoIiwiLCAiOyIsICI6IikpOgogICAgICAgIGQgKz0gcmFuZG9tLnVuaWZvcm0oMC4zLCAwLjcpCiAgICAjINGA0LXQtNC60LDRjyDCq9C+0L/QtdGH0LDRgtC60LDCuzog0YPQtNCw0LvQuNGC0Ywg0L/QvtGB0LvQtdC00L3QtdC1INGB0LvQvtCy0L4g0YbQtdC70LjQutC+0Lwg0Lgg0L/QtdGA0LXQv9C10YfQsNGC0LDRgtGMINC10LPQvgogICAgaWYgcmFuZG9tLnJhbmRvbSgpIDwgMC4wNDoKICAgICAgICB0eXBvID0gYWNjICsgcmFuZG9tLmNob2ljZSgi0LDQsdCy0LPQtNC10LbQtyIpCiAgICAgICAgYnJvYWRjYXN0KHR5cG8pCiAgICAgICAgdGltZS5zbGVlcChyYW5kb20udW5pZm9ybSgwLjE1LCAwLjM1KSkKICAgICAgICBicm9hZGNhc3QoYWNjKQogICAgICAgIGQgKz0gcmFuZG9tLnVuaWZvcm0oMC4zLCAwLjYpCiAgICB0aW1lLnNsZWVwKGQpCnByaW50KCJodW1hbi10eXBlZCB3b3JkczoiLCBsZW4od29yZHMpKQo= | base64 -d > /tmp/type_human.py
           for TRY in 1 2 3; do
-            echo "=== attempt $TRY ==="
-            $ADB shell am broadcast -a ADB_INPUT_B64 --es msg "$B64"
+            echo "=== human-type attempt $TRY ==="
+            python3 /tmp/type_human.py "$ADB" || true
             sleep 5
             $ADB shell uiautomator dump /sdcard/ui$TRY.xml > /dev/null 2>&1 || true
             $ADB pull /sdcard/ui$TRY.xml /tmp/ui$TRY.xml > /dev/null 2>&1 || true
@@ -463,11 +464,12 @@ jobs:
           fi
           $ADB shell ime set com.android.adbkeyboard/.AdbIME || $ADB shell settings put secure default_input_method com.android.adbkeyboard/.AdbIME
           sleep 2
-          B64=$(printf '%s' "${{ github.event.inputs.review_text }}" | base64 -w0)
+          printf '%s' "${{ github.event.inputs.review_text }}" > /tmp/review_text.txt
           FRAG=$(printf '%s' "${{ github.event.inputs.review_text }}" | cut -c1-12)
+          printf %s aW1wb3J0IGJhc2U2NCwgcmFuZG9tLCBzdWJwcm9jZXNzLCBzeXMsIHRpbWUKCkFEQiA9IHN5cy5hcmd2WzFdCnRleHQgPSBvcGVuKCIvdG1wL3Jldmlld190ZXh0LnR4dCIsIGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKS5zdHJpcCgpCndvcmRzID0gdGV4dC5zcGxpdCgiICIpCmRlZiBicm9hZGNhc3QoYWNjOiBzdHIpIC0+IE5vbmU6CiAgICBiNjQgPSBiYXNlNjQuYjY0ZW5jb2RlKGFjYy5lbmNvZGUoInV0Zi04IikpLmRlY29kZSgpCiAgICBzdWJwcm9jZXNzLnJ1bihbQURCLCAic2hlbGwiLCAiYW0iLCAiYnJvYWRjYXN0IiwgIi1hIiwgIkFEQl9JTlBVVF9CNjQiLAogICAgICAgICAgICAgICAgICAgICItLWVzIiwgIm1zZyIsIGI2NF0sIGNhcHR1cmVfb3V0cHV0PVRydWUpCgphY2MgPSAiIgpmb3IgaSwgdyBpbiBlbnVtZXJhdGUod29yZHMpOgogICAgYWNjID0gKGFjYyArICIgIiArIHcpIGlmIGFjYyBlbHNlIHcKICAgIGJyb2FkY2FzdChhY2MpCiAgICAjINGH0LXQu9C+0LLQtdGH0LXRgdC60LjQuSDRgtC10LzQvzog0LHQsNC30LAg0L3QsCDRgdC70L7QstC+ICsg0LTQttC40YLRgtC10YAsINC/0LDRg9C30Ysg0L/QvtGB0LvQtSDQv9GD0L3QutGC0YPQsNGG0LjQuAogICAgZCA9IDAuMjIgKyByYW5kb20ucmFuZG9tKCkgKiAwLjQ1CiAgICBpZiB3LmVuZHN3aXRoKCgiLiIsICIhIiwgIj8iKSk6CiAgICAgICAgZCArPSByYW5kb20udW5pZm9ybSgwLjcsIDEuNCkKICAgIGVsaWYgdy5lbmRzd2l0aCgoIiwiLCAiOyIsICI6IikpOgogICAgICAgIGQgKz0gcmFuZG9tLnVuaWZvcm0oMC4zLCAwLjcpCiAgICAjINGA0LXQtNC60LDRjyDCq9C+0L/QtdGH0LDRgtC60LDCuzog0YPQtNCw0LvQuNGC0Ywg0L/QvtGB0LvQtdC00L3QtdC1INGB0LvQvtCy0L4g0YbQtdC70LjQutC+0Lwg0Lgg0L/QtdGA0LXQv9C10YfQsNGC0LDRgtGMINC10LPQvgogICAgaWYgcmFuZG9tLnJhbmRvbSgpIDwgMC4wNDoKICAgICAgICB0eXBvID0gYWNjICsgcmFuZG9tLmNob2ljZSgi0LDQsdCy0LPQtNC10LbQtyIpCiAgICAgICAgYnJvYWRjYXN0KHR5cG8pCiAgICAgICAgdGltZS5zbGVlcChyYW5kb20udW5pZm9ybSgwLjE1LCAwLjM1KSkKICAgICAgICBicm9hZGNhc3QoYWNjKQogICAgICAgIGQgKz0gcmFuZG9tLnVuaWZvcm0oMC4zLCAwLjYpCiAgICB0aW1lLnNsZWVwKGQpCnByaW50KCJodW1hbi10eXBlZCB3b3JkczoiLCBsZW4od29yZHMpKQo= | base64 -d > /tmp/type_human.py
           for TRY in 1 2 3; do
-            echo "=== attempt $TRY ==="
-            $ADB shell am broadcast -a ADB_INPUT_B64 --es msg "$B64"
+            echo "=== human-type attempt $TRY ==="
+            python3 /tmp/type_human.py "$ADB" || true
             sleep 5
             $ADB shell uiautomator dump /sdcard/ui$TRY.xml > /dev/null 2>&1 || true
             $ADB pull /sdcard/ui$TRY.xml /tmp/ui$TRY.xml > /dev/null 2>&1 || true
