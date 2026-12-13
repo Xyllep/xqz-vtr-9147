@@ -563,12 +563,12 @@ jobs:
             # === ПЕРВОЕ ДЕЙСТВИЕ ТИКА: проверка флага сейва ===
             # флаг ручного сейва — ФАЙЛ .save-now в репо (Variables API джобу недоступен: 403,
             # permissions у токена только contents). Проверка через contents API.
-            SV=$(gh api "repos/$GITHUB_REPOSITORY/contents/.save-now" --jq '.name' 2>/dev/null || echo "")
-            echo "save flag (.save-now): '${SV}'"
+            SV=$(gh api "repos/$GITHUB_REPOSITORY/contents/.save-now?ref=main" --jq '.name' 2>/dev/null || echo "")
+            echo "save flag (.save-now @main): '${SV}'"
             if [ "$SV" = ".save-now" ]; then
               echo "=== SAVE_NOW detected — manual save this tick ==="
-              SHA=$(gh api "repos/$GITHUB_REPOSITORY/contents/.save-now" --jq '.sha' 2>/dev/null || echo "")
-              [ -n "$SHA" ] && gh api -X DELETE "repos/$GITHUB_REPOSITORY/contents/.save-now" -f message="consume save flag" -f sha="$SHA" >/dev/null 2>&1 || true
+              SHA=$(gh api "repos/$GITHUB_REPOSITORY/contents/.save-now?ref=main" --jq '.sha' 2>/dev/null || echo "")
+              [ -n "$SHA" ] && gh api -X DELETE "repos/$GITHUB_REPOSITORY/contents/.save-now" -f message="consume save flag" -f sha="$SHA" -f branch=main >/dev/null 2>&1 || true
               echo FORCE_SAVE=1 >> /tmp/force_save
             fi
             # (лок avd_saving.lock больше не участвует в условиях: только маркер внутри сейва)
